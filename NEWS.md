@@ -2,7 +2,7 @@
 
 This is a major release with enough noteworthy items that we've broken the
 release notes into sections. The **Building models** section covers the
-compilation redesign. In particular, `cmdstan_model()` now compiles the model
+compilation redesign. In particular, `cmdstan_model()` now compiles the model,
 or reuses an up-to-date executable, before it returns, and the separate
 `$compile()` method is gone (code that calls `$compile()` or passes
 `compile = FALSE` will need to change). **Data and initial values** covers
@@ -50,6 +50,8 @@ file was edited after `cmdstan_model()`, is now an error. Previously the old
 executable ran. This means the Stan file has to exist whenever the model runs.
 To run an executable without its Stan file, create the model with
 `cmdstan_model(exe_file = )`. (#1255)
+* A model object saved with an earlier version of CmdStanR can't run under
+1.0.0. Call `cmdstan_model()` again on the Stan file.
 * The new `$is_current()` method returns `FALSE` when the executable is out of
 date, so you can check before running a model, such as one stored in a saved
 fit. (#1258)
