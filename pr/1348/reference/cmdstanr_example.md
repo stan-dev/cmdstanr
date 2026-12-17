@@ -10,7 +10,7 @@ cmdstanr_example(
   method = c("sample", "optimize", "laplace", "variational", "pathfinder", "diagnose"),
   ...,
   quiet = TRUE,
-  force_recompile = getOption("cmdstanr_force_recompile", default = FALSE)
+  force_recompile = NULL
 )
 
 print_example_program(example = c("logistic", "schools", "schools_ncp"))
@@ -52,9 +52,8 @@ print_example_program(example = c("logistic", "schools", "schools_ncp"))
 
 - force_recompile:
 
-  Passed to the
-  [\$compile()](https://mc-stan.org/cmdstanr/pr/1348/reference/model-method-compile.md)
-  method.
+  Passed to
+  [`cmdstan_model()`](https://mc-stan.org/cmdstanr/pr/1348/reference/cmdstan_model.md).
 
 ## Value
 
@@ -98,18 +97,18 @@ print_example_program("logistic")
 fit_logistic_mcmc <- cmdstanr_example("logistic", chains = 2)
 fit_logistic_mcmc$summary()
 #> # A tibble: 105 × 10
-#>    variable      mean  median     sd   mad       q5      q95  rhat ess_bulk
-#>    <chr>        <dbl>   <dbl>  <dbl> <dbl>    <dbl>    <dbl> <dbl>    <dbl>
-#>  1 lp__       -66.0   -65.7   1.41   1.25  -68.8    -64.3    1.00     1127.
-#>  2 alpha        0.379   0.371 0.221  0.227   0.0253   0.743  1.000    2113.
-#>  3 beta[1]     -0.670  -0.672 0.247  0.249  -1.08    -0.256  1.00     2292.
-#>  4 beta[2]     -0.275  -0.275 0.224  0.223  -0.658    0.0757 1.000    1864.
-#>  5 beta[3]      0.677   0.669 0.268  0.263   0.254    1.13   1.000    1815.
-#>  6 log_lik[1]  -0.516  -0.511 0.0997 0.101  -0.688   -0.364  0.999    2157.
-#>  7 log_lik[2]  -0.403  -0.390 0.146  0.145  -0.672   -0.203  1.00     2133.
-#>  8 log_lik[3]  -0.499  -0.465 0.219  0.204  -0.905   -0.205  1.00     2133.
-#>  9 log_lik[4]  -0.449  -0.430 0.149  0.147  -0.717   -0.241  1.00     1848.
-#> 10 log_lik[5]  -1.18   -1.15  0.286  0.289  -1.69    -0.750  1.00     2161.
+#>    variable      mean  median     sd    mad       q5     q95  rhat ess_bulk
+#>    <chr>        <dbl>   <dbl>  <dbl>  <dbl>    <dbl>   <dbl> <dbl>    <dbl>
+#>  1 lp__       -65.9   -65.6   1.43   1.19   -68.8    -64.3   1.00      979.
+#>  2 alpha        0.381   0.380 0.213  0.211    0.0313   0.732 1.01     2117.
+#>  3 beta[1]     -0.666  -0.654 0.246  0.247   -1.08    -0.273 1.00     2140.
+#>  4 beta[2]     -0.273  -0.274 0.225  0.212   -0.650    0.104 1.00     2060.
+#>  5 beta[3]      0.685   0.680 0.275  0.275    0.240    1.13  1.000    1871.
+#>  6 log_lik[1]  -0.515  -0.509 0.0957 0.0954  -0.682   -0.372 1.01     2178.
+#>  7 log_lik[2]  -0.402  -0.380 0.150  0.145   -0.674   -0.191 1.000    2223.
+#>  8 log_lik[3]  -0.495  -0.458 0.213  0.187   -0.918   -0.208 1.00     2215.
+#>  9 log_lik[4]  -0.449  -0.434 0.148  0.146   -0.720   -0.237 1.00     1876.
+#> 10 log_lik[5]  -1.19   -1.16  0.285  0.281   -1.70    -0.762 1.00     2289.
 #> # ℹ 95 more rows
 #> # ℹ 1 more variable: ess_tail <dbl>
 
@@ -122,7 +121,7 @@ fit_logistic_optim$summary()
 #>  2 alpha         0.364
 #>  3 beta[1]      -0.632
 #>  4 beta[2]      -0.259
-#>  5 beta[3]       0.649
+#>  5 beta[3]       0.648
 #>  6 log_lik[1]   -0.515
 #>  7 log_lik[2]   -0.394
 #>  8 log_lik[3]   -0.469
@@ -135,16 +134,16 @@ fit_logistic_vb$summary()
 #> # A tibble: 106 × 7
 #>    variable       mean  median    sd   mad       q5     q95
 #>    <chr>         <dbl>   <dbl> <dbl> <dbl>    <dbl>   <dbl>
-#>  1 lp__        -66.4   -66.1   1.77  1.59  -69.7    -64.3  
-#>  2 lp_approx__  -2.08   -1.78  1.44  1.29   -4.75    -0.363
-#>  3 alpha         0.427   0.427 0.241 0.249   0.0180   0.811
-#>  4 beta[1]      -0.678  -0.680 0.213 0.223  -1.02    -0.330
-#>  5 beta[2]      -0.324  -0.326 0.295 0.300  -0.804    0.170
-#>  6 beta[3]       0.670   0.658 0.276 0.268   0.214    1.12 
-#>  7 log_lik[1]   -0.501  -0.492 0.107 0.105  -0.696   -0.343
-#>  8 log_lik[2]   -0.436  -0.408 0.175 0.156  -0.760   -0.201
-#>  9 log_lik[3]   -0.539  -0.489 0.288 0.272  -1.08    -0.173
-#> 10 log_lik[4]   -0.453  -0.418 0.173 0.167  -0.777   -0.222
+#>  1 lp__        -66.5   -66.0   1.84  1.62  -70.0    -64.3  
+#>  2 lp_approx__  -2.09   -1.73  1.50  1.36   -4.88    -0.337
+#>  3 alpha         0.375   0.369 0.266 0.247  -0.0664   0.818
+#>  4 beta[1]      -0.643  -0.636 0.245 0.251  -1.03    -0.252
+#>  5 beta[2]      -0.274  -0.271 0.255 0.261  -0.679    0.137
+#>  6 beta[3]       0.699   0.684 0.285 0.294   0.253    1.18 
+#>  7 log_lik[1]   -0.524  -0.516 0.117 0.112  -0.718   -0.348
+#>  8 log_lik[2]   -0.404  -0.385 0.169 0.161  -0.709   -0.172
+#>  9 log_lik[3]   -0.512  -0.468 0.251 0.226  -0.974   -0.189
+#> 10 log_lik[4]   -0.448  -0.426 0.164 0.166  -0.747   -0.221
 #> # ℹ 96 more rows
 
 print_example_program("schools")
@@ -165,25 +164,25 @@ print_example_program("schools")
 #>   target += normal_lpdf(y | theta, sigma);
 #> }
 fit_schools_mcmc <- cmdstanr_example("schools")
-#> Warning: 86 of 4000 (2.0%) transitions ended with a divergence.
+#> Warning: 141 of 4000 (3.5%) transitions ended with a divergence.
 #> See https://mc-stan.org/misc/warnings for details.
-#> Warning: 2 of 4 chains had an E-BFMI less than 0.3.
+#> Warning: 1 of 4 chains had an E-BFMI less than 0.3.
 #> See https://mc-stan.org/misc/warnings for details.
 fit_schools_mcmc$summary()
 #> # A tibble: 11 × 10
-#>    variable   mean median    sd   mad      q5   q95  rhat ess_bulk ess_tail
-#>    <chr>     <dbl>  <dbl> <dbl> <dbl>   <dbl> <dbl> <dbl>    <dbl>    <dbl>
-#>  1 lp__     -58.3  -58.8   5.53  5.32 -66.9   -47.6  1.03     129.     54.9
-#>  2 mu         6.36   6.43  4.30  4.13  -0.806  13.3  1.01     981.   1647. 
-#>  3 tau        5.53   4.70  3.75  3.42   1.03   12.8  1.03     136.     52.5
-#>  4 theta[1]   9.43   8.49  7.12  6.21  -0.535  22.4  1.01    1145.   1668. 
-#>  5 theta[2]   6.86   6.78  5.59  5.13  -2.53   16.2  1.01    1561.   2012. 
-#>  6 theta[3]   5.25   5.64  7.13  5.98  -7.16   15.7  1.01    1576.   2392. 
-#>  7 theta[4]   6.56   6.63  6.02  5.45  -3.47   16.3  1.01    1564.   1942. 
-#>  8 theta[5]   4.36   4.93  5.84  5.30  -5.95   13.0  1.00    1266.   1816. 
-#>  9 theta[6]   5.23   5.57  6.05  5.22  -5.29   14.6  1.00    1480.   2195. 
-#> 10 theta[7]   9.01   8.37  6.22  5.53  -0.116  20.4  1.01     921.   1648. 
-#> 11 theta[8]   6.92   6.60  7.03  5.94  -4.84   19.0  1.01    1797.   2105. 
+#>    variable   mean median    sd   mad     q5   q95  rhat ess_bulk ess_tail
+#>    <chr>     <dbl>  <dbl> <dbl> <dbl>  <dbl> <dbl> <dbl>    <dbl>    <dbl>
+#>  1 lp__     -58.4  -58.9   5.36  5.45 -66.4  -49.5  1.06     78.5    150. 
+#>  2 mu         6.37   6.51  4.31  4.27  -1.18  13.2  1.04    143.     111. 
+#>  3 tau        5.50   4.82  3.60  3.54   1.07  12.1  1.07     64.2     56.8
+#>  4 theta[1]   9.36   8.64  7.41  6.26  -1.71  22.9  1.04     89.2     63.1
+#>  5 theta[2]   6.80   6.78  5.81  5.50  -3.02  16.3  1.03    167.     210. 
+#>  6 theta[3]   5.29   5.77  6.94  6.43  -6.31  16.3  1.01    420.    1962. 
+#>  7 theta[4]   6.50   6.66  6.02  5.66  -3.33  16.2  1.02    250.     199. 
+#>  8 theta[5]   4.30   4.63  5.91  5.73  -5.59  13.3  1.01    663.    1963. 
+#>  9 theta[6]   5.16   5.50  6.12  5.87  -4.76  14.5  1.01    376.    2346. 
+#> 10 theta[7]   9.11   8.75  6.37  5.72  -1.19  20.4  1.04     93.4    145. 
+#> 11 theta[8]   6.98   6.86  7.00  6.33  -3.55  18.6  1.01    397.    2113. 
 
 print_example_program("schools_ncp")
 #> data {
@@ -206,42 +205,44 @@ print_example_program("schools_ncp")
 #>   target += normal_lpdf(y | theta, sigma);
 #> }
 fit_schools_ncp_mcmc <- cmdstanr_example("schools_ncp")
+#> Warning: 1 of 4000 (0.0%) transitions ended with a divergence.
+#> See https://mc-stan.org/misc/warnings for details.
 fit_schools_ncp_mcmc$summary()
 #> # A tibble: 19 × 10
-#>    variable          mean   median    sd   mad        q5    q95  rhat ess_bulk
-#>    <chr>            <dbl>    <dbl> <dbl> <dbl>     <dbl>  <dbl> <dbl>    <dbl>
-#>  1 lp__         -46.8     -46.5    2.43  2.33  -51.3     -43.4  1.00     1494.
-#>  2 mu             6.44      6.47   4.13  4.00   -0.563    13.2  1.00     2857.
-#>  3 tau            4.80      3.97   3.74  3.54    0.408    11.9  1.00     1978.
-#>  4 theta_raw[1]   0.382     0.413  0.962 0.936  -1.24      1.93 1.000    3866.
-#>  5 theta_raw[2]   0.0590    0.0745 0.902 0.869  -1.43      1.52 1.00     4806.
-#>  6 theta_raw[3]  -0.146    -0.139  0.946 0.928  -1.71      1.40 1.00     3499.
-#>  7 theta_raw[4]   0.00587   0.0128 0.894 0.889  -1.46      1.44 1.00     3853.
-#>  8 theta_raw[5]  -0.281    -0.285  0.894 0.891  -1.72      1.20 1.00     3821.
-#>  9 theta_raw[6]  -0.159    -0.143  0.918 0.901  -1.66      1.35 1.00     4295.
-#> 10 theta_raw[7]   0.354     0.387  0.944 0.913  -1.18      1.87 1.00     3724.
-#> 11 theta_raw[8]   0.0737    0.0826 0.951 0.950  -1.49      1.65 1.00     3815.
-#> 12 theta[1]       8.98      8.31   6.73  5.85   -0.627    21.1  1.00     3493.
-#> 13 theta[2]       6.73      6.61   5.57  5.16   -2.25     15.8  1.00     4377.
-#> 14 theta[3]       5.46      5.75   6.42  5.67   -5.60     15.3  1.00     3726.
-#> 15 theta[4]       6.54      6.54   5.55  5.03   -2.37     15.6  1.00     4349.
-#> 16 theta[5]       4.80      5.20   5.57  5.19   -5.31     13.2  1.000    3805.
-#> 17 theta[6]       5.51      5.85   5.85  5.32   -4.43     14.6  1.00     4086.
-#> 18 theta[7]       8.76      8.28   5.94  5.23    0.00215  19.2  1.00     3711.
-#> 19 theta[8]       6.95      6.73   6.47  5.42   -3.25     17.5  1.00     3301.
+#>    variable          mean   median    sd   mad       q5    q95  rhat ess_bulk
+#>    <chr>            <dbl>    <dbl> <dbl> <dbl>    <dbl>  <dbl> <dbl>    <dbl>
+#>  1 lp__         -46.8     -46.5    2.45  2.32  -51.5    -43.3  1.00     1553.
+#>  2 mu             6.47      6.53   4.10  4.14   -0.343   13.3  1.00     2781.
+#>  3 tau            4.82      4.10   3.63  3.51    0.373   11.8  1.00     1893.
+#>  4 theta_raw[1]   0.390     0.403  0.974 0.967  -1.21     2.01 1.00     3412.
+#>  5 theta_raw[2]   0.0222    0.0428 0.919 0.885  -1.50     1.48 1.00     3948.
+#>  6 theta_raw[3]  -0.140    -0.141  0.952 0.909  -1.69     1.45 1.00     3616.
+#>  7 theta_raw[4]  -0.00447   0.0166 0.900 0.873  -1.49     1.45 1.00     3730.
+#>  8 theta_raw[5]  -0.297    -0.286  0.899 0.849  -1.77     1.17 1.000    3503.
+#>  9 theta_raw[6]  -0.144    -0.146  0.897 0.884  -1.62     1.32 1.000    3659.
+#> 10 theta_raw[7]   0.375     0.387  0.925 0.920  -1.20     1.89 1.00     3440.
+#> 11 theta_raw[8]   0.0615    0.0485 0.953 0.960  -1.46     1.60 1.00     3745.
+#> 12 theta[1]       9.17      8.30   6.87  6.02   -0.373   21.9  1.00     3336.
+#> 13 theta[2]       6.70      6.67   5.56  5.37   -2.44    15.7  1.00     4187.
+#> 14 theta[3]       5.38      5.85   6.59  5.57   -6.53    14.9  1.00     3199.
+#> 15 theta[4]       6.51      6.60   5.59  5.22   -2.56    15.5  1.000    3944.
+#> 16 theta[5]       4.77      5.10   5.57  5.17   -5.00    13.3  1.00     3926.
+#> 17 theta[6]       5.54      5.84   5.65  5.27   -4.13    14.1  1.000    3740.
+#> 18 theta[7]       8.90      8.33   6.05  5.66   -0.0152  19.4  1.00     3525.
+#> 19 theta[8]       6.80      6.73   6.49  5.61   -3.69    17.5  1.00     3413.
 #> # ℹ 1 more variable: ess_tail <dbl>
 
 # optimization fails for hierarchical model
 cmdstanr_example("schools", "optimize", quiet = FALSE)
-#> Initial log joint probability = -60.3846 
+#> Initial log joint probability = -56.7189 
 #>     Iter      log prob        ||dx||      ||grad||       alpha      alpha0  # evals  Notes  
-#>       99       111.533      0.204472   1.62779e+09      0.9799      0.9799      169    
+#>       99       131.373     0.0961608   8.99455e+09      0.2878      0.2878      179    
 #>     Iter      log prob        ||dx||      ||grad||       alpha      alpha0  # evals  Notes  
-#>      181       242.889      0.131171   1.31911e+16       1e-12       0.001      368  LS failed, Hessian reset  
+#>      178        249.35     0.0630119   3.81936e+16       1e-12       0.001      371  LS failed, Hessian reset  
 #> Chain 1 Optimization terminated with error: 
 #> Chain 1   Line search failed to achieve a sufficient decrease, no more progress can be made
 #> Warning: Fitting finished unexpectedly! Use the $output() method for more information.
 #> Finished in  0.1 seconds.
-#> Error: Fitting failed. Unable to print.
+#> Error: Optimization failed. There is no output to read.
 # }
 ```

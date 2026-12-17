@@ -53,6 +53,7 @@ have their own (linked) documentation pages.
 | [`$time()`](https://mc-stan.org/cmdstanr/pr/1348/reference/fit-method-time.md) | Report total and process-specific run times. |
 | [`$output()`](https://mc-stan.org/cmdstanr/pr/1348/reference/fit-method-output.md) | Return the stdout and stderr of all chains or pretty print the output for a single chain. |
 | [`$return_codes()`](https://mc-stan.org/cmdstanr/pr/1348/reference/fit-method-return_codes.md) | Return the return codes from the CmdStan runs. |
+| [`$command()`](https://mc-stan.org/cmdstanr/pr/1348/reference/fit-method-command.md) | Return the commands that ran CmdStan. |
 
 ### Expose Stan functions and additional methods to R
 
@@ -67,7 +68,6 @@ have their own (linked) documentation pages.
 | [`$constrain_variables()`](https://mc-stan.org/cmdstanr/pr/1348/reference/fit-method-constrain_variables.md) | Transform a set of unconstrained parameter values to the constrained scale. |
 | [`$unconstrain_variables()`](https://mc-stan.org/cmdstanr/pr/1348/reference/fit-method-unconstrain_variables.md) | Transform a set of parameter values to the unconstrained scale. |
 | [`$unconstrain_draws()`](https://mc-stan.org/cmdstanr/pr/1348/reference/fit-method-unconstrain_draws.md) | Transform all parameter draws to the unconstrained scale. |
-| [`$variable_skeleton()`](https://mc-stan.org/cmdstanr/pr/1348/reference/fit-method-variable_skeleton.md) | Helper function to re-structure a vector of constrained parameter values. |
 
 ## See also
 
@@ -121,7 +121,7 @@ fit_mcmc <- mod_mcmc$sample(data = data, seed = 123, refresh = 0)
 #> 
 #> All 4 chains finished successfully.
 #> Mean chain execution time: 0.0 seconds.
-#> Total execution time: 0.6 seconds.
+#> Total execution time: 0.5 seconds.
 #> 
 
 # stan program for standalone generated quantities

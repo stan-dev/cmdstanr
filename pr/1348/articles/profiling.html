@@ -36,7 +36,7 @@
       cmdstanr
     </a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Unreleased version">0.9.0.9002</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">1.0.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -211,9 +211,9 @@ documentation</a>.</p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">fit</span><span class="op">$</span><span class="fu">profiles</span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <pre><code>[[1]]
-        name       thread_id total_time forward_time reverse_time chain_stack
-1     priors 130568235911040 0.00439208  0.003333362  0.001058718       34414
-2 likelihood 130568235911040 0.57172087  0.438701620  0.133019250       51621
+        name       thread_id  total_time forward_time reverse_time chain_stack
+1     priors 130894984767360 0.002717339  0.001999375  0.000717964       34414
+2 likelihood 130894984767360 0.307499010  0.232176950  0.075322059       51621
   no_chain_stack autodiff_calls no_autodiff_calls
 1          34414          17207                 1
 2       34431207          17207                 1</code></pre>
@@ -260,9 +260,9 @@ like for the previous one.</p>
 <div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">fit_glm</span><span class="op">$</span><span class="fu">profiles</span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <pre><code>[[1]]
-        name       thread_id  total_time forward_time reverse_time chain_stack
-1     priors 128245931628416 0.004146674  0.003173761  0.000972913       34424
-2 likelihood 128245931628416 0.217055050  0.216044540  0.001010514       51636
+        name       thread_id total_time forward_time reverse_time chain_stack
+1     priors 138327091808128 0.00285927  0.002254568  0.000604702       34424
+2 likelihood 138327091808128 0.11846218  0.117792250  0.000669927       51636
   no_chain_stack autodiff_calls no_autodiff_calls
 1          34424          17212                 1
 2          17212          17212                 1</code></pre>
@@ -289,7 +289,7 @@ more stable across runs with different seeds). To compute these, use the
 <code class="sourceCode R"><span><span class="va">profile_chain_1</span> <span class="op">&lt;-</span> <span class="va">fit</span><span class="op">$</span><span class="fu">profiles</span><span class="op">(</span><span class="op">)</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span></span>
 <span><span class="va">per_gradient_timing</span> <span class="op">&lt;-</span> <span class="va">profile_chain_1</span><span class="op">$</span><span class="va">total_time</span> <span class="op">/</span> <span class="va">profile_chain_1</span><span class="op">$</span><span class="va">autodiff_calls</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">per_gradient_timing</span><span class="op">)</span> <span class="co"># two elements for the two profile statements in the model</span></span></code></pre></div>
-<pre><code>[1] 2.552496e-07 3.322606e-05</code></pre>
+<pre><code>[1] 1.579206e-07 1.787058e-05</code></pre>
 </div>
 <div class="section level3">
 <h3 id="accessing-and-saving-the-profile-files">Accessing and saving the profile files<a class="anchor" aria-label="anchor" href="#accessing-and-saving-the-profile-files"></a>
@@ -299,7 +299,7 @@ CmdStan stores the profiling data in CSV files in a temporary location.
 The paths of the profiling CSV files can be retrieved using <a href="https://mc-stan.org/cmdstanr/reference/fit-method-save_output_files.html" class="external-link"><code>$profile_files()</code></a>.</p>
 <div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">fit</span><span class="op">$</span><span class="fu">profile_files</span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<pre><code>[1] "/tmp/RtmpopKSBo/model_4c7df895fdf82ba61c6604cbf28ec9b5-profile-202612141849-01-8ee2f4.csv"</code></pre>
+<pre><code>[1] "/tmp/Rtmpcl6U7t/model_4c7df895fdf82ba61c6604cbf28ec9b5-profile-202612172005-01-8edd79.csv"</code></pre>
 <p>These can be saved to a more permanent location with the <a href="https://mc-stan.org/cmdstanr/reference/fit-method-save_output_files.html" class="external-link"><code>$save_profile_files()</code></a>
 method.</p>
 <div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">

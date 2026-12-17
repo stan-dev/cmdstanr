@@ -6,10 +6,10 @@ in the unconstrained space. When the mode was found with the Jacobian
 adjustment, the draws provide an estimate of the mean and standard
 deviation of the posterior distribution. See the jacobian argument below
 for how this setting relates to the value used when running optimization,
-and the CmdStan User’s Guide
+and the CmdStan User's Guide
 for more details.
 Any argument left as NULL will default to the default value used by the
-installed version of CmdStan. See the CmdStan User’s Guide for more details on the
+installed version of CmdStan. See the CmdStan User's Guide for more details on the
 default arguments. These values are also available via the
 $cmdstan_defaults method."><meta property="og:description" content="The $laplace() method of a CmdStanModel object produces a
 sample from a normal approximation centered at the mode of a distribution
@@ -17,10 +17,10 @@ in the unconstrained space. When the mode was found with the Jacobian
 adjustment, the draws provide an estimate of the mean and standard
 deviation of the posterior distribution. See the jacobian argument below
 for how this setting relates to the value used when running optimization,
-and the CmdStan User’s Guide
+and the CmdStan User's Guide
 for more details.
 Any argument left as NULL will default to the default value used by the
-installed version of CmdStan. See the CmdStan User’s Guide for more details on the
+installed version of CmdStan. See the CmdStan User's Guide for more details on the
 default arguments. These values are also available via the
 $cmdstan_defaults method."><meta property="og:image" content="https://mc-stan.org/cmdstanr/pr/1348/logo.svg"><meta name="robots" content="noindex"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -37,7 +37,7 @@ $cmdstan_defaults method."><meta property="og:image" content="https://mc-stan.or
       cmdstanr
     </a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Unreleased version">0.9.0.9002</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">1.0.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -93,10 +93,10 @@ in the unconstrained space. When the mode was found with the Jacobian
 adjustment, the draws provide an estimate of the mean and standard
 deviation of the posterior distribution. See the <code>jacobian</code> argument below
 for how this setting relates to the value used when running optimization,
-and the <a href="https://mc-stan.org/docs/cmdstan-guide/" class="external-link">CmdStan User’s Guide</a>
+and the <a href="https://mc-stan.org/docs/cmdstan-guide/" class="external-link">CmdStan User's Guide</a>
 for more details.</p>
 <p>Any argument left as <code>NULL</code> will default to the default value used by the
-installed version of CmdStan. See the <a href="https://mc-stan.org/docs/cmdstan-guide/" class="external-link">CmdStan User’s Guide</a> for more details on the
+installed version of CmdStan. See the <a href="https://mc-stan.org/docs/cmdstan-guide/" class="external-link">CmdStan User's Guide</a> for more details on the
 default arguments. These values are also available via the
 <code><a href="model-method-cmdstan_defaults.html">$cmdstan_defaults</a></code> method.</p>
     </div>
@@ -119,7 +119,8 @@ default arguments. These values are also available via the
 <span>  draws <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  show_messages <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  show_exceptions <span class="op">=</span> <span class="cn">TRUE</span>,</span>
-<span>  save_cmdstan_config <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/options.html" class="external-link">getOption</a></span><span class="op">(</span><span class="st">"cmdstanr_save_config"</span>, <span class="cn">FALSE</span><span class="op">)</span></span>
+<span>  save_cmdstan_config <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/options.html" class="external-link">getOption</a></span><span class="op">(</span><span class="st">"cmdstanr_save_config"</span>, <span class="cn">FALSE</span><span class="op">)</span>,</span>
+<span>  compress <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/options.html" class="external-link">getOption</a></span><span class="op">(</span><span class="st">"cmdstanr_compress"</span>, <span class="st">"none"</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -175,7 +176,9 @@ MCMC the list should contain a sublist for each chain, and for Pathfinder it
 should contain a sublist for each path. For other model fitting methods
 there should be just one sublist. The sublists should have named elements
 corresponding to the parameters for which you are specifying initial
-values. See <strong>Examples</strong>.</p></li>
+values. See <strong>Examples</strong>. A tuple parameter is given as an unnamed list
+of its elements and a complex parameter as an R complex value, see
+<code><a href="write_stan_json.html">write_stan_json()</a></code>.</p></li>
 <li><p>A function that returns a single list with names corresponding to the
 parameters for which you are specifying initial values. The function can
 take no arguments or a single argument <code>chain_id</code>. For MCMC and Pathfinder,
@@ -250,7 +253,7 @@ thus an increased usage of disk space.</p></dd>
 
 <dt id="arg-threads">threads<a class="anchor" aria-label="anchor" href="#arg-threads"></a></dt>
 <dd><p>(positive integer) If the model was
-<a href="model-method-compile.html">compiled</a> with threading support, the number of
+compiled with threading support, the number of
 threads to use in parallelized sections (e.g., when
 using the Stan functions <code>reduce_sum()</code> or <code>map_rect()</code>).</p></dd>
 
@@ -258,14 +261,15 @@ using the Stan functions <code>reduce_sum()</code> or <code>map_rect()</code>).<
 <dt id="arg-opencl-ids">opencl_ids<a class="anchor" aria-label="anchor" href="#arg-opencl-ids"></a></dt>
 <dd><p>(integer vector of length 2) The platform and device IDs of
 the OpenCL device to use for fitting. The model must be compiled with
-<code>cpp_options = list(stan_opencl = TRUE)</code> for this argument to have an
-effect.</p></dd>
+<code>cpp_options = list(stan_opencl = TRUE)</code>, otherwise setting this argument
+is an error.</p></dd>
 
 
 <dt id="arg-mode">mode<a class="anchor" aria-label="anchor" href="#arg-mode"></a></dt>
 <dd><p>(multiple options) The mode to center the approximation at. One
 of the following:</p><ul><li><p>A <code><a href="CmdStanMLE.html">CmdStanMLE</a></code> object from a previous run of <code><a href="model-method-optimize.html">$optimize()</a></code>.</p></li>
-<li><p>The path to a CmdStan CSV file from running optimization.</p></li>
+<li><p>The path to a CmdStan CSV file (<code>.csv</code>, <code>.csv.gz</code> or <code>.csv.bz2</code>) from
+running optimization.</p></li>
 <li><p><code>NULL</code>, in which case <a href="model-method-optimize.html">$optimize()</a> will be run
 with <code>jacobian=jacobian</code> (see the <code>jacobian</code> argument below).</p></li>
 </ul><p>In all cases the total time reported by <code><a href="fit-method-time.html">$time()</a></code> will be
@@ -317,6 +321,15 @@ tree and extra information (equivalent to the output CSV file header). The
 default is <code>FALSE</code> but can be set to <code>TRUE</code> for an entire <span style="R">R</span> session by
 <code>options(cmdstanr_save_config = TRUE)</code>.</p></dd>
 
+
+<dt id="arg-compress">compress<a class="anchor" aria-label="anchor" href="#arg-compress"></a></dt>
+<dd><p>(string) Compression to apply to the output CSV files after
+CmdStan finishes (including latent dynamics files, if saved): <code>"none"</code>
+(the default), <code>"gzip"</code>, or <code>"bzip2"</code>. The fit reads compressed files by
+decompressing them to a temporary copy first, which makes each read
+slower in exchange for using less disk space. The <code>cmdstanr_compress</code>
+option sets the default for every fitting method.</p></dd>
+
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
@@ -335,13 +348,14 @@ https://mc-stan.org/docs/cmdstan-guide/</p></li>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
     <div class="dont-index"><p>Other CmdStanModel methods:
+<code><a href="model-method-build_info.html">model-method-build_info</a></code>,
 <code><a href="model-method-check_syntax.html">model-method-check_syntax</a></code>,
 <code><a href="model-method-cmdstan_defaults.html">model-method-cmdstan_defaults</a></code>,
-<code><a href="model-method-compile.html">model-method-compile</a></code>,
 <code><a href="model-method-diagnose.html">model-method-diagnose</a></code>,
 <code><a href="model-method-expose_functions.html">model-method-expose_functions</a></code>,
 <code><a href="model-method-format.html">model-method-format</a></code>,
 <code><a href="model-method-generate-quantities.html">model-method-generate-quantities</a></code>,
+<code><a href="model-method-is_current.html">model-method-is_current</a></code>,
 <code><a href="model-method-model-info.html">model-method-model-info</a></code>,
 <code><a href="model-method-optimize.html">model-method-optimize</a></code>,
 <code><a href="model-method-pathfinder.html">model-method-pathfinder</a></code>,
@@ -371,13 +385,13 @@ https://mc-stan.org/docs/cmdstan-guide/</p></li>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="va">stan_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>N <span class="op">=</span> <span class="fl">10</span>, y <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>,<span class="fl">1</span>,<span class="fl">0</span>,<span class="fl">0</span>,<span class="fl">0</span>,<span class="fl">0</span>,<span class="fl">0</span>,<span class="fl">0</span>,<span class="fl">0</span>,<span class="fl">1</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">fit_mode</span> <span class="op">&lt;-</span> <span class="va">mod</span><span class="op">$</span><span class="fu">optimize</span><span class="op">(</span>data <span class="op">=</span> <span class="va">stan_data</span>, jacobian <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Initial log joint probability = -7.12639 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Initial log joint probability = -18.5224 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     Iter      log prob        ||dx||      ||grad||       alpha      alpha0  # evals  Notes  </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>        4      -6.74802    0.00348588   7.79186e-05           1           1        7    </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>        5      -6.74802   0.000557352   1.00725e-05           1           1        8    </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Optimization terminated normally:  </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   Convergence detected: relative gradient magnitude is below tolerance </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Finished in  0.1 seconds.</span>
-<span class="r-in"><span><span class="va">fit_laplace</span> <span class="op">&lt;-</span> <span class="va">mod</span><span class="op">$</span><span class="fu">laplace</span><span class="op">(</span>data <span class="op">=</span> <span class="va">stan_data</span>, mode <span class="op">=</span> <span class="va">fit_mode</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="va">mod</span><span class="op">$</span><span class="fu">laplace</span><span class="op">(</span>data <span class="op">=</span> <span class="va">stan_data</span>, mode <span class="op">=</span> <span class="va">fit_mode</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Calculating Hessian </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Calculating inverse of Cholesky factor </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Generating draws </span>
@@ -392,51 +406,136 @@ https://mc-stan.org/docs/cmdstan-guide/</p></li>
 <span class="r-out co"><span class="r-pr">#&gt;</span> iteration: 800 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> iteration: 900 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Finished in  0.1 seconds.</span>
-<span class="r-in"><span><span class="va">fit_laplace</span><span class="op">$</span><span class="fu">summary</span><span class="op">(</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">fit</span><span class="op">$</span><span class="fu">summary</span><span class="op">(</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 3 × 7</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   variable      mean median    sd   mad     q5      q95</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>        <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span> lp__        -<span style="color: #BB0000;">7.22</span>  -<span style="color: #BB0000;">6.96</span>  0.679 0.287 -<span style="color: #BB0000;">8.46</span>  -<span style="color: #BB0000;">6.75</span>   </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">2</span> lp_approx__ -<span style="color: #BB0000;">0.477</span> -<span style="color: #BB0000;">0.219</span> 0.666 0.300 -<span style="color: #BB0000;">1.79</span>  -<span style="color: #BB0000;">0.001</span><span style="color: #BB0000; text-decoration: underline;">96</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">3</span> theta        0.267  0.247 0.121 0.113  0.101  0.500  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span> lp__        -<span style="color: #BB0000;">7.22</span>  -<span style="color: #BB0000;">6.96</span>  0.665 0.285 -<span style="color: #BB0000;">8.64</span>  -<span style="color: #BB0000;">6.75</span>   </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">2</span> lp_approx__ -<span style="color: #BB0000;">0.481</span> -<span style="color: #BB0000;">0.207</span> 0.684 0.286 -<span style="color: #BB0000;">1.98</span>  -<span style="color: #BB0000;">0.001</span><span style="color: #BB0000; text-decoration: underline;">47</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">3</span> theta        0.268  0.251 0.120 0.117  0.103  0.496  </span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># if mode isn't specified optimize is run internally first</span></span></span>
-<span class="r-in"><span><span class="va">fit_laplace</span> <span class="op">&lt;-</span> <span class="va">mod</span><span class="op">$</span><span class="fu">laplace</span><span class="op">(</span>data <span class="op">=</span> <span class="va">stan_data</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Initial log joint probability = -6.74804 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     Iter      log prob        ||dx||      ||grad||       alpha      alpha0  # evals  Notes  </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>        2      -6.74802     0.0031365   7.14072e-06           1           1        5    </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Optimization terminated normally:  </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   Convergence detected: relative gradient magnitude is below tolerance </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Finished in  0.1 seconds.</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Calculating Hessian </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Calculating inverse of Cholesky factor </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Generating draws </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> iteration: 0 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> iteration: 100 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> iteration: 200 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> iteration: 300 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> iteration: 400 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> iteration: 500 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> iteration: 600 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> iteration: 700 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> iteration: 800 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> iteration: 900 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Finished in  0.1 seconds.</span>
-<span class="r-in"><span><span class="va">fit_laplace</span><span class="op">$</span><span class="fu">summary</span><span class="op">(</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="co"># If mode isn't specified optimize is run internally first.</span></span></span>
+<span class="r-in"><span><span class="co"># show_messages = FALSE here and below hides CmdStan's output. That's to</span></span></span>
+<span class="r-in"><span><span class="co"># keep these examples short, not a recommendation.</span></span></span>
+<span class="r-in"><span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="va">mod</span><span class="op">$</span><span class="fu">laplace</span><span class="op">(</span>data <span class="op">=</span> <span class="va">stan_data</span>, show_messages <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">fit</span><span class="op">$</span><span class="fu">summary</span><span class="op">(</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 3 × 7</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   variable      mean median    sd   mad      q5      q95</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>        <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span> lp__        -<span style="color: #BB0000;">7.25</span>  -<span style="color: #BB0000;">6.97</span>  0.721 0.297 -<span style="color: #BB0000;">8.70</span>   -<span style="color: #BB0000;">6.75</span>   </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">2</span> lp_approx__ -<span style="color: #BB0000;">0.515</span> -<span style="color: #BB0000;">0.223</span> 0.724 0.300 -<span style="color: #BB0000;">2.00</span>   -<span style="color: #BB0000;">0.002</span><span style="color: #BB0000; text-decoration: underline;">18</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">3</span> theta        0.265  0.240 0.125 0.120  0.097<span style="text-decoration: underline;">8</span>  0.500  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span> lp__        -<span style="color: #BB0000;">7.25</span>  -<span style="color: #BB0000;">6.99</span>  0.745 0.319 -<span style="color: #BB0000;">8.57</span>   -<span style="color: #BB0000;">6.75</span>   </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">2</span> lp_approx__ -<span style="color: #BB0000;">0.514</span> -<span style="color: #BB0000;">0.241</span> 0.748 0.322 -<span style="color: #BB0000;">1.85</span>   -<span style="color: #BB0000;">0.002</span><span style="color: #BB0000; text-decoration: underline;">24</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">3</span> theta        0.271  0.257 0.124 0.127  0.098<span style="text-decoration: underline;">8</span>  0.500  </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># plot approximate posterior</span></span></span>
-<span class="r-in"><span><span class="fu">bayesplot</span><span class="fu">::</span><span class="fu"><a href="https://mc-stan.org/bayesplot/reference/MCMC-distributions.html" class="external-link">mcmc_hist</a></span><span class="op">(</span><span class="va">fit_laplace</span><span class="op">$</span><span class="fu">draws</span><span class="op">(</span><span class="st">"theta"</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">bayesplot</span><span class="fu">::</span><span class="fu"><a href="https://mc-stan.org/bayesplot/reference/MCMC-distributions.html" class="external-link">mcmc_hist</a></span><span class="op">(</span><span class="va">fit</span><span class="op">$</span><span class="fu">draws</span><span class="op">(</span><span class="st">"theta"</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> `stat_bin()` using `bins = 30`. Pick better value `binwidth`.</span>
 <span class="r-plt img"><img src="model-method-laplace-1.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span><span class="co"># }</span></span></span>
+<span class="r-in"><span><span class="co"># \dontrun{</span></span></span>
+<span class="r-in"><span><span class="co"># The rest of these examples work the same way for every fitting method.</span></span></span>
 <span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># Draws as a posterior draws object</span></span></span>
+<span class="r-in"><span><span class="va">fit</span><span class="op">$</span><span class="fu">draws</span><span class="op">(</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> # A draws_matrix: 1000 iterations, 1 chains, and 3 variables</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     variable</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> draw lp__ lp_approx__ theta</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   1  -6.9       -0.13  0.19</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   2  -7.1       -0.34  0.16</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   3  -9.6       -2.44  0.59</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   4  -8.2       -1.27  0.49</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   5  -7.8       -0.97  0.46</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   6  -7.8       -0.95  0.46</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   7  -8.6       -1.58  0.52</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   8  -7.1       -0.45  0.15</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   9  -8.4       -1.40  0.50</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   10 -7.5       -0.89  0.12</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> # ... with 990 more draws</span>
+<span class="r-in"><span><span class="va">fit</span><span class="op">$</span><span class="fu">draws</span><span class="op">(</span><span class="st">"theta"</span>, format <span class="op">=</span> <span class="st">"df"</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> # A draws_df: 1000 iterations, 1 chains, and 1 variables</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    theta</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1   0.19</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2   0.16</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3   0.59</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4   0.49</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5   0.46</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6   0.46</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7   0.52</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8   0.15</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9   0.50</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10  0.12</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> # ... with 990 more draws</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> # ... hidden reserved variables {'.chain', '.iteration', '.draw'}</span>
 <span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># Data as a path to a JSON or R dump file instead of a list</span></span></span>
+<span class="r-in"><span><span class="va">data_file</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span></span></span>
+<span class="r-in"><span>  <span class="fu"><a href="set_cmdstan_path.html">cmdstan_path</a></span><span class="op">(</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>  <span class="st">"examples/bernoulli/bernoulli.data.json"</span></span></span>
+<span class="r-in"><span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="va">mod</span><span class="op">$</span><span class="fu">laplace</span><span class="op">(</span>data <span class="op">=</span> <span class="va">data_file</span>, seed <span class="op">=</span> <span class="fl">123</span>, show_messages <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># Initial values from a function</span></span></span>
+<span class="r-in"><span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="va">mod</span><span class="op">$</span><span class="fu">laplace</span><span class="op">(</span></span></span>
+<span class="r-in"><span>  data <span class="op">=</span> <span class="va">stan_data</span>,</span></span>
+<span class="r-in"><span>  seed <span class="op">=</span> <span class="fl">123</span>,</span></span>
+<span class="r-in"><span>  init <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>theta <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html" class="external-link">runif</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>  show_messages <span class="op">=</span> <span class="cn">FALSE</span></span></span>
+<span class="r-in"><span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">fit</span><span class="op">$</span><span class="fu">init</span><span class="op">(</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [[1]]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [[1]]$theta</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.0959265</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># Initial values from a previous fit (can be a fit from a different method)</span></span></span>
+<span class="r-in"><span><span class="va">fit2</span> <span class="op">&lt;-</span> <span class="va">mod</span><span class="op">$</span><span class="fu">laplace</span><span class="op">(</span></span></span>
+<span class="r-in"><span>  data <span class="op">=</span> <span class="va">stan_data</span>,</span></span>
+<span class="r-in"><span>  seed <span class="op">=</span> <span class="fl">123</span>,</span></span>
+<span class="r-in"><span>  init <span class="op">=</span> <span class="va">fit</span>,</span></span>
+<span class="r-in"><span>  show_messages <span class="op">=</span> <span class="cn">FALSE</span></span></span>
+<span class="r-in"><span><span class="op">)</span></span></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># Initial values from a posterior::draws object</span></span></span>
+<span class="r-in"><span><span class="va">inits</span> <span class="op">&lt;-</span> <span class="va">fit</span><span class="op">$</span><span class="fu">draws</span><span class="op">(</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="va">mod</span><span class="op">$</span><span class="fu">laplace</span><span class="op">(</span></span></span>
+<span class="r-in"><span>  data <span class="op">=</span> <span class="va">stan_data</span>,</span></span>
+<span class="r-in"><span>  seed <span class="op">=</span> <span class="fl">123</span>,</span></span>
+<span class="r-in"><span>  init <span class="op">=</span> <span class="va">inits</span>,</span></span>
+<span class="r-in"><span>  show_messages <span class="op">=</span> <span class="cn">FALSE</span></span></span>
+<span class="r-in"><span><span class="op">)</span></span></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># Suppress output from CmdStan while it runs</span></span></span>
+<span class="r-in"><span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="va">mod</span><span class="op">$</span><span class="fu">laplace</span><span class="op">(</span></span></span>
+<span class="r-in"><span>  data <span class="op">=</span> <span class="va">stan_data</span>,</span></span>
+<span class="r-in"><span>  seed <span class="op">=</span> <span class="fl">123</span>,</span></span>
+<span class="r-in"><span>  show_messages <span class="op">=</span> <span class="cn">FALSE</span>,</span></span>
+<span class="r-in"><span>  show_exceptions <span class="op">=</span> <span class="cn">FALSE</span></span></span>
+<span class="r-in"><span><span class="op">)</span></span></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># The CSV files CmdStan wrote, in a temporary directory by default. Move</span></span></span>
+<span class="r-in"><span><span class="co"># them to keep them past the R session. Replace tempdir below with a</span></span></span>
+<span class="r-in"><span><span class="co"># directory you'll keep.</span></span></span>
+<span class="r-in"><span><span class="va">fit</span><span class="op">$</span><span class="fu">output_files</span><span class="op">(</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "/tmp/RtmpAwp3G5/bernoulli-202612172003-01-04dc83.csv"</span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="va">my_dir</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempdir</a></span><span class="op">(</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">fit</span><span class="op">$</span><span class="fu">save_output_files</span><span class="op">(</span>dir <span class="op">=</span> <span class="va">my_dir</span>, basename <span class="op">=</span> <span class="st">"bernoulli"</span><span class="op">)</span></span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Moved 1 files and set internal paths to new locations:</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> - /tmp/RtmpAwp3G5/bernoulli-202612172003-01-1b61a1.csv</span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># Or use output_dir to have CmdStan write them there in the first place,</span></span></span>
+<span class="r-in"><span><span class="co"># here gzip-compressed to save disk space</span></span></span>
+<span class="r-in"><span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="va">mod</span><span class="op">$</span><span class="fu">laplace</span><span class="op">(</span></span></span>
+<span class="r-in"><span>  data <span class="op">=</span> <span class="va">stan_data</span>,</span></span>
+<span class="r-in"><span>  seed <span class="op">=</span> <span class="fl">123</span>,</span></span>
+<span class="r-in"><span>  output_dir <span class="op">=</span> <span class="va">my_dir</span>,</span></span>
+<span class="r-in"><span>  output_basename <span class="op">=</span> <span class="st">"bernoulli"</span>,</span></span>
+<span class="r-in"><span>  compress <span class="op">=</span> <span class="st">"gzip"</span>,</span></span>
+<span class="r-in"><span>  show_messages <span class="op">=</span> <span class="cn">FALSE</span></span></span>
+<span class="r-in"><span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">fit</span><span class="op">$</span><span class="fu">output_files</span><span class="op">(</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "/tmp/RtmpAwp3G5/bernoulli-01.csv.gz"</span>
+<span class="r-in"><span><span class="co"># }</span></span></span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

@@ -106,8 +106,7 @@ To build the model with OpenCL support, add
 
 # Compile the model with stan_opencl = TRUE
 mod_cl <- cmdstan_model("opencl-files/bernoulli_logit_glm.stan",
-                        cpp_options = list(stan_opencl = TRUE),
-                        force_recompile = TRUE)
+                        cpp_options = list(stan_opencl = TRUE))
 ```
 
 For an integrated GPU, also set `integrated_opencl = TRUE` in
@@ -146,7 +145,7 @@ We’ll also run a version without OpenCL and compare the run times.
 ``` r
 
 # no OpenCL version
-mod <- cmdstan_model("opencl-files/bernoulli_logit_glm.stan", force_recompile = TRUE)
+mod <- cmdstan_model("opencl-files/bernoulli_logit_glm.stan")
 fit_cpu <- mod$sample(data = mdata, seed = 123, chains = 4,
                       parallel_chains = 4, refresh = 0)
 ```

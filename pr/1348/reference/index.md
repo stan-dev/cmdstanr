@@ -31,19 +31,25 @@ Install CmdStan, assuming the necessary C++ toolchain.
 Run CmdStan from R.
 
 - [`cmdstan_model()`](https://mc-stan.org/cmdstanr/pr/1348/reference/cmdstan_model.md)
+  [`compile_stan_file()`](https://mc-stan.org/cmdstanr/pr/1348/reference/cmdstan_model.md)
   : Create a new CmdStanModel object
+
+- [`stan_build_info()`](https://mc-stan.org/cmdstanr/pr/1348/reference/stan_build_info.md)
+  [`print(`*`<stan_build_info>`*`)`](https://mc-stan.org/cmdstanr/pr/1348/reference/stan_build_info.md)
+  : What is known about how a CmdStan executable was built
 
 - [`CmdStanModel`](https://mc-stan.org/cmdstanr/pr/1348/reference/CmdStanModel.md)
   : CmdStanModel objects
 
+- [`build_info()`](https://mc-stan.org/cmdstanr/pr/1348/reference/model-method-build_info.md)
+  : What is known about how the model's executable was built
+
 - [`check_syntax()`](https://mc-stan.org/cmdstanr/pr/1348/reference/model-method-check_syntax.md)
+  [`check_syntax_stan_file()`](https://mc-stan.org/cmdstanr/pr/1348/reference/model-method-check_syntax.md)
   : Check syntax of a Stan program
 
 - [`cmdstan_defaults()`](https://mc-stan.org/cmdstanr/pr/1348/reference/model-method-cmdstan_defaults.md)
   : Get CmdStan default argument values
-
-- [`compile()`](https://mc-stan.org/cmdstanr/pr/1348/reference/model-method-compile.md)
-  : Compile a Stan program
 
 - [`diagnose()`](https://mc-stan.org/cmdstanr/pr/1348/reference/model-method-diagnose.md)
   : Run Stan's diagnose method
@@ -52,10 +58,14 @@ Run CmdStan from R.
   : Expose Stan functions to R
 
 - [`format()`](https://mc-stan.org/cmdstanr/pr/1348/reference/model-method-format.md)
+  [`format_stan_file()`](https://mc-stan.org/cmdstanr/pr/1348/reference/model-method-format.md)
   : Run stanc's auto-formatter on the model code.
 
 - [`generate_quantities()`](https://mc-stan.org/cmdstanr/pr/1348/reference/model-method-generate-quantities.md)
   : Run Stan's standalone generated quantities method
+
+- [`is_current()`](https://mc-stan.org/cmdstanr/pr/1348/reference/model-method-is_current.md)
+  : Check whether the model can run without a rebuild
 
 - [`laplace()`](https://mc-stan.org/cmdstanr/pr/1348/reference/model-method-laplace.md)
   : Run Stan's Laplace algorithm
@@ -78,6 +88,7 @@ Run CmdStan from R.
   : Run Stan's MCMC algorithms with MPI
 
 - [`variables()`](https://mc-stan.org/cmdstanr/pr/1348/reference/model-method-variables.md)
+  [`variables_stan_file()`](https://mc-stan.org/cmdstanr/pr/1348/reference/model-method-variables.md)
   : Input and output variables of a Stan program
 
 - [`variational()`](https://mc-stan.org/cmdstanr/pr/1348/reference/model-method-variational.md)
@@ -118,6 +129,9 @@ Run CmdStan from R.
 
 - [`code()`](https://mc-stan.org/cmdstanr/pr/1348/reference/fit-method-code.md)
   : Return Stan code
+
+- [`command()`](https://mc-stan.org/cmdstanr/pr/1348/reference/fit-method-command.md)
+  : Return the command that ran CmdStan
 
 - [`constrain_variables()`](https://mc-stan.org/cmdstanr/pr/1348/reference/fit-method-constrain_variables.md)
   : Transform a set of unconstrained parameter values to the constrained
@@ -219,11 +233,6 @@ Run CmdStan from R.
 
 - [`unconstrain_variables()`](https://mc-stan.org/cmdstanr/pr/1348/reference/fit-method-unconstrain_variables.md)
   : Transform a set of parameter values to the unconstrained scale
-
-- [`variable_skeleton()`](https://mc-stan.org/cmdstanr/pr/1348/reference/fit-method-variable_skeleton.md)
-  :
-
-  Return the variable skeleton for `relist`
 
 - [`expose_functions()`](https://mc-stan.org/cmdstanr/pr/1348/reference/model-method-expose_functions.md)
   : Expose Stan functions to R

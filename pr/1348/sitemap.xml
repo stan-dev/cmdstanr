@@ -34,6 +34,7 @@
 <url><loc>https://mc-stan.org/cmdstanr/pr/1348/reference/eng_cmdstan.html</loc></url>
 <url><loc>https://mc-stan.org/cmdstanr/pr/1348/reference/fit-method-cmdstan_summary.html</loc></url>
 <url><loc>https://mc-stan.org/cmdstanr/pr/1348/reference/fit-method-code.html</loc></url>
+<url><loc>https://mc-stan.org/cmdstanr/pr/1348/reference/fit-method-command.html</loc></url>
 <url><loc>https://mc-stan.org/cmdstanr/pr/1348/reference/fit-method-constrain_variables.html</loc></url>
 <url><loc>https://mc-stan.org/cmdstanr/pr/1348/reference/fit-method-diagnostic_summary.html</loc></url>
 <url><loc>https://mc-stan.org/cmdstanr/pr/1348/reference/fit-method-draws.html</loc></url>
@@ -62,16 +63,16 @@
 <url><loc>https://mc-stan.org/cmdstanr/pr/1348/reference/fit-method-time.html</loc></url>
 <url><loc>https://mc-stan.org/cmdstanr/pr/1348/reference/fit-method-unconstrain_draws.html</loc></url>
 <url><loc>https://mc-stan.org/cmdstanr/pr/1348/reference/fit-method-unconstrain_variables.html</loc></url>
-<url><loc>https://mc-stan.org/cmdstanr/pr/1348/reference/fit-method-variable_skeleton.html</loc></url>
 <url><loc>https://mc-stan.org/cmdstanr/pr/1348/reference/index.html</loc></url>
 <url><loc>https://mc-stan.org/cmdstanr/pr/1348/reference/install_cmdstan.html</loc></url>
+<url><loc>https://mc-stan.org/cmdstanr/pr/1348/reference/model-method-build_info.html</loc></url>
 <url><loc>https://mc-stan.org/cmdstanr/pr/1348/reference/model-method-check_syntax.html</loc></url>
 <url><loc>https://mc-stan.org/cmdstanr/pr/1348/reference/model-method-cmdstan_defaults.html</loc></url>
-<url><loc>https://mc-stan.org/cmdstanr/pr/1348/reference/model-method-compile.html</loc></url>
 <url><loc>https://mc-stan.org/cmdstanr/pr/1348/reference/model-method-diagnose.html</loc></url>
 <url><loc>https://mc-stan.org/cmdstanr/pr/1348/reference/model-method-expose_functions.html</loc></url>
 <url><loc>https://mc-stan.org/cmdstanr/pr/1348/reference/model-method-format.html</loc></url>
 <url><loc>https://mc-stan.org/cmdstanr/pr/1348/reference/model-method-generate-quantities.html</loc></url>
+<url><loc>https://mc-stan.org/cmdstanr/pr/1348/reference/model-method-is_current.html</loc></url>
 <url><loc>https://mc-stan.org/cmdstanr/pr/1348/reference/model-method-laplace.html</loc></url>
 <url><loc>https://mc-stan.org/cmdstanr/pr/1348/reference/model-method-model-info.html</loc></url>
 <url><loc>https://mc-stan.org/cmdstanr/pr/1348/reference/model-method-optimize.html</loc></url>
@@ -84,6 +85,7 @@
 <url><loc>https://mc-stan.org/cmdstanr/pr/1348/reference/read_cmdstan_csv.html</loc></url>
 <url><loc>https://mc-stan.org/cmdstanr/pr/1348/reference/register_knitr_engine.html</loc></url>
 <url><loc>https://mc-stan.org/cmdstanr/pr/1348/reference/set_cmdstan_path.html</loc></url>
+<url><loc>https://mc-stan.org/cmdstanr/pr/1348/reference/stan_build_info.html</loc></url>
 <url><loc>https://mc-stan.org/cmdstanr/pr/1348/reference/write_stan_file.html</loc></url>
 <url><loc>https://mc-stan.org/cmdstanr/pr/1348/reference/write_stan_json.html</loc></url>
 </urlset>

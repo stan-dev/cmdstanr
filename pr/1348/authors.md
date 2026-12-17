@@ -31,19 +31,22 @@
 
 - **Aki Vehtari**. Contributor.
 
+- **Katrina Brock**. Contributor.
+
+- **Joss Wright**. Contributor.
+
 ## Citation
 
 Source:
 [`DESCRIPTION`](https://github.com/stan-dev/cmdstanr/blob/dependabot/github_actions/marocchino/sticky-pull-request-comment-4/DESCRIPTION)
 
 Gabry J, Češnovar R, Johnson A, Bronder S (2026). *cmdstanr: R Interface
-to 'CmdStan'*. R package version 0.9.0.9002,
-<https://mc-stan.org/cmdstanr/>.
+to 'CmdStan'*. R package version 1.0.0, <https://mc-stan.org/cmdstanr/>.
 
     @Manual{,
       title = {cmdstanr: R Interface to 'CmdStan'},
       author = {Jonah Gabry and Rok Češnovar and Andrew Johnson and Steve Bronder},
       year = {2026},
-      note = {R package version 0.9.0.9002},
+      note = {R package version 1.0.0},
       url = {https://mc-stan.org/cmdstanr/},
     }

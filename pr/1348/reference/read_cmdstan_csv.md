@@ -87,7 +87,18 @@ details.
 `read_cmdstan_csv()` returns a named list with the following components:
 
 - `metadata`: A list of the meta information from the run that produced
-  the CSV file(s). See **Examples** below.
+  the CSV file(s). See **Examples** below. A note about variable names
+  and sizes reported in `metadata`: `stan_variables` lists the Stan
+  variables and `stan_variable_sizes` the shape each one's columns fill.
+  A complex variable gets a trailing dimension of 2 for its real and
+  imaginary parts, and a tuple the dimensions of its outer array only.
+  Column names use `[i,j]` for indices, `[real]` and `[imag]` for the
+  parts of a complex number, and `:` for tuple elements (`tup:2[1,1]` is
+  element `[1,1]` of the matrix in a tuple's second element,
+  `arr_tup[1]:2` the second element of the first tuple in an array of
+  tuples). The posterior package treats everything before the last `[`
+  as the variable name, so it groups the columns of a complex variable
+  but not those of a tuple.
 
 The other components in the returned list depend on the method that
 produced the CSV file(s).
@@ -110,7 +121,9 @@ the returned list also includes the following components:
 - `warmup_draws`: If `save_warmup` was `TRUE` when fitting the model
   then a
   [`draws_array`](https://mc-stan.org/posterior/reference/draws_array.html)
-  (or different format if `format` is specified) of warmup draws.
+  (or different format if `format` is specified) of warmup draws. The
+  `fixed_param` sampler writes no warmup draws, so `warmup_draws` is
+  `NULL` and `metadata$save_warmup` is `0`.
 
 - `post_warmup_draws`: A
   [`draws_array`](https://mc-stan.org/posterior/reference/draws_array.html)
@@ -205,10 +218,10 @@ for locating files created by CmdStanR
 fit1 <- cmdstanr_example("logistic", method = "sample", save_warmup = TRUE)
 csv_files <- fit1$output_files()
 print(csv_files)
-#> [1] "/tmp/RtmpDEJ3pc/logistic-202612141848-01-3d7a94.csv"
-#> [2] "/tmp/RtmpDEJ3pc/logistic-202612141848-02-3d7a94.csv"
-#> [3] "/tmp/RtmpDEJ3pc/logistic-202612141848-03-3d7a94.csv"
-#> [4] "/tmp/RtmpDEJ3pc/logistic-202612141848-04-3d7a94.csv"
+#> [1] "/tmp/RtmpAwp3G5/logistic-202612172004-01-854601.csv"
+#> [2] "/tmp/RtmpAwp3G5/logistic-202612172004-02-854601.csv"
+#> [3] "/tmp/RtmpAwp3G5/logistic-202612172004-03-854601.csv"
+#> [4] "/tmp/RtmpAwp3G5/logistic-202612172004-04-854601.csv"
 
 # Creating fitting model objects with as_cmdstan_fit()
 
@@ -216,11 +229,11 @@ print(csv_files)
 fit2 <- as_cmdstan_fit(csv_files)
 fit2$print("beta")
 #>  variable  mean median   sd  mad    q5   q95 rhat ess_bulk ess_tail
-#>   beta[1] -0.67  -0.67 0.25 0.24 -1.07 -0.27 1.00     4040     3330
-#>   beta[2] -0.27  -0.27 0.23 0.23 -0.65  0.09 1.00     3867     3044
-#>   beta[3]  0.68   0.68 0.27 0.26  0.25  1.12 1.00     3847     3040
+#>   beta[1] -0.67  -0.66 0.25 0.24 -1.09 -0.26 1.00     4033     2814
+#>   beta[2] -0.28  -0.27 0.22 0.22 -0.64  0.08 1.00     4058     2948
+#>   beta[3]  0.68   0.67 0.27 0.27  0.25  1.13 1.00     4282     3141
 str(fit2$draws())
-#>  'draws_array' num [1:1000, 1:4, 1:105] -65.2 -65.6 -65.4 -64.6 -64.6 ...
+#>  'draws_array' num [1:1000, 1:4, 1:105] -66 -64.7 -65.4 -64.3 -64.3 ...
 #>  - attr(*, "dimnames")=List of 3
 #>   ..$ iteration: chr [1:1000] "1" "2" "3" "4" ...
 #>   ..$ chain    : chr [1:4] "1" "2" "3" "4"
@@ -237,7 +250,7 @@ str(x)
 #>   ..$ stan_version_major  : num 2
 #>   ..$ stan_version_minor  : num 40
 #>   ..$ stan_version_patch  : num 0
-#>   ..$ start_datetime      : chr "2026-12-14 18:48:01 UTC"
+#>   ..$ start_datetime      : chr "2026-12-17 20:04:09 UTC"
 #>   ..$ method              : chr "sample"
 #>   ..$ save_warmup         : int 1
 #>   ..$ thin                : num 1
@@ -255,15 +268,15 @@ str(x)
 #>   ..$ num_chains          : int 4
 #>   ..$ id                  : num [1:4] 1 2 3 4
 #>   ..$ init                : num [1:4] 2 2 2 2
-#>   ..$ seed                : num 1.12e+09
+#>   ..$ seed                : num 6.3e+08
 #>   ..$ refresh             : num 100
 #>   ..$ sig_figs            : num 8
-#>   ..$ profile_file        : chr "/tmp/RtmpDEJ3pc/logistic-profile-202612141848-01-0927c2.csv"
+#>   ..$ profile_file        : chr "/tmp/RtmpAwp3G5/logistic-profile-202612172004-01-3a69b6.csv"
 #>   ..$ save_cmdstan_config : int 0
 #>   ..$ stanc_version       : chr "stanc3 v2.40.0"
 #>   ..$ sampler_diagnostics : chr [1:6] "accept_stat__" "stepsize__" "treedepth__" "n_leapfrog__" ...
 #>   ..$ variables           : chr [1:105] "lp__" "alpha" "beta[1]" "beta[2]" ...
-#>   ..$ step_size_adaptation: num [1:4] 0.767 0.727 0.813 0.745
+#>   ..$ step_size_adaptation: num [1:4] 0.761 0.712 0.682 0.65
 #>   ..$ model_name          : chr "logistic_model"
 #>   ..$ adapt_engaged       : int 1
 #>   ..$ adapt_delta         : num 0.8
@@ -274,9 +287,9 @@ str(x)
 #>   ..$ threads_per_chain   : num 1
 #>   ..$ time                :'data.frame': 4 obs. of  4 variables:
 #>   .. ..$ chain_id: num [1:4] 1 2 3 4
-#>   .. ..$ warmup  : num [1:4] 0.047 0.046 0.047 0.047
-#>   .. ..$ sampling: num [1:4] 0.047 0.048 0.046 0.048
-#>   .. ..$ total   : num [1:4] 0.094 0.094 0.093 0.095
+#>   .. ..$ warmup  : num [1:4] 0.025 0.026 0.026 0.026
+#>   .. ..$ sampling: num [1:4] 0.025 0.027 0.029 0.027
+#>   .. ..$ total   : num [1:4] 0.05 0.053 0.055 0.053
 #>   ..$ stan_variable_sizes :List of 4
 #>   .. ..$ lp__   : num 1
 #>   .. ..$ alpha  : num 1
@@ -288,35 +301,35 @@ str(x)
 #>   ..$ total : int NA
 #>   ..$ chains:'data.frame':   4 obs. of  4 variables:
 #>   .. ..$ chain_id: num [1:4] 1 2 3 4
-#>   .. ..$ warmup  : num [1:4] 0.047 0.046 0.047 0.047
-#>   .. ..$ sampling: num [1:4] 0.047 0.048 0.046 0.048
-#>   .. ..$ total   : num [1:4] 0.094 0.094 0.093 0.095
+#>   .. ..$ warmup  : num [1:4] 0.025 0.026 0.026 0.026
+#>   .. ..$ sampling: num [1:4] 0.025 0.027 0.029 0.027
+#>   .. ..$ total   : num [1:4] 0.05 0.053 0.055 0.053
 #>  $ inv_metric                     :List of 4
-#>   ..$ 1: num [1:4] 0.0497 0.0563 0.0466 0.0676
-#>   ..$ 2: num [1:4] 0.0443 0.0589 0.0483 0.0712
-#>   ..$ 3: num [1:4] 0.0499 0.0643 0.0477 0.0681
-#>   ..$ 4: num [1:4] 0.053 0.0598 0.0585 0.0807
+#>   ..$ 1: num [1:4] 0.05 0.064 0.051 0.0655
+#>   ..$ 2: num [1:4] 0.0481 0.0551 0.0536 0.0744
+#>   ..$ 3: num [1:4] 0.0423 0.0692 0.0514 0.0794
+#>   ..$ 4: num [1:4] 0.0443 0.0538 0.0551 0.0765
 #>  $ step_size                      :List of 4
-#>   ..$ 1: num 0.767
-#>   ..$ 2: num 0.727
-#>   ..$ 3: num 0.813
-#>   ..$ 4: num 0.745
-#>  $ warmup_draws                   : 'draws_array' num [1:1000, 1:4, 1:105] -87.9 -87.9 -87.9 -72.2 -65.1 ...
+#>   ..$ 1: num 0.761
+#>   ..$ 2: num 0.712
+#>   ..$ 3: num 0.682
+#>   ..$ 4: num 0.65
+#>  $ warmup_draws                   : 'draws_array' num [1:1000, 1:4, 1:105] -65.9 -65.9 -65.9 -66.5 -65.8 ...
 #>   ..- attr(*, "dimnames")=List of 3
 #>   .. ..$ iteration: chr [1:1000] "1" "2" "3" "4" ...
 #>   .. ..$ chain    : chr [1:4] "1" "2" "3" "4"
 #>   .. ..$ variable : chr [1:105] "lp__" "alpha" "beta[1]" "beta[2]" ...
-#>  $ post_warmup_draws              : 'draws_array' num [1:1000, 1:4, 1:105] -65.2 -65.6 -65.4 -64.6 -64.6 ...
+#>  $ post_warmup_draws              : 'draws_array' num [1:1000, 1:4, 1:105] -66 -64.7 -65.4 -64.3 -64.3 ...
 #>   ..- attr(*, "dimnames")=List of 3
 #>   .. ..$ iteration: chr [1:1000] "1" "2" "3" "4" ...
 #>   .. ..$ chain    : chr [1:4] "1" "2" "3" "4"
 #>   .. ..$ variable : chr [1:105] "lp__" "alpha" "beta[1]" "beta[2]" ...
-#>  $ warmup_sampler_diagnostics     : 'draws_array' num [1:1000, 1:4, 1:6] 1 0 0 1 0.757 ...
+#>  $ warmup_sampler_diagnostics     : 'draws_array' num [1:1000, 1:4, 1:6] 7.45e-01 0.00 2.74e-161 9.88e-01 9.15e-01 ...
 #>   ..- attr(*, "dimnames")=List of 3
 #>   .. ..$ iteration: chr [1:1000] "1" "2" "3" "4" ...
 #>   .. ..$ chain    : chr [1:4] "1" "2" "3" "4"
 #>   .. ..$ variable : chr [1:6] "accept_stat__" "stepsize__" "treedepth__" "n_leapfrog__" ...
-#>  $ post_warmup_sampler_diagnostics: 'draws_array' num [1:1000, 1:4, 1:6] 1 0.982 0.982 0.986 0.93 ...
+#>  $ post_warmup_sampler_diagnostics: 'draws_array' num [1:1000, 1:4, 1:6] 0.992 1 0.829 0.998 0.695 ...
 #>   ..- attr(*, "dimnames")=List of 3
 #>   .. ..$ iteration: chr [1:1000] "1" "2" "3" "4" ...
 #>   .. ..$ chain    : chr [1:4] "1" "2" "3" "4"

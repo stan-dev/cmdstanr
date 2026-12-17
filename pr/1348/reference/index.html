@@ -15,7 +15,7 @@
       cmdstanr
     </a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Unreleased version">0.9.0.9002</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">1.0.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -120,10 +120,17 @@
 
       <dl><dt>
 
-          <code><a href="cmdstan_model.html">cmdstan_model()</a></code>
+          <code><a href="cmdstan_model.html">cmdstan_model()</a></code> <code><a href="cmdstan_model.html">compile_stan_file()</a></code>
 
         </dt>
         <dd>Create a new CmdStanModel object</dd>
+
+        <dt>
+
+          <code><a href="stan_build_info.html">stan_build_info()</a></code> <code><a href="stan_build_info.html">print(<i>&lt;stan_build_info&gt;</i>)</a></code>
+
+        </dt>
+        <dd>What is known about how a CmdStan executable was built</dd>
 
         <dt>
 
@@ -134,7 +141,14 @@
 
         <dt>
 
-          <code><a href="model-method-check_syntax.html">check_syntax()</a></code>
+          <code><a href="model-method-build_info.html">build_info()</a></code>
+
+        </dt>
+        <dd>What is known about how the model's executable was built</dd>
+
+        <dt>
+
+          <code><a href="model-method-check_syntax.html">check_syntax()</a></code> <code><a href="model-method-check_syntax.html">check_syntax_stan_file()</a></code>
 
         </dt>
         <dd>Check syntax of a Stan program</dd>
@@ -145,13 +159,6 @@
 
         </dt>
         <dd>Get CmdStan default argument values</dd>
-
-        <dt>
-
-          <code><a href="model-method-compile.html">compile()</a></code>
-
-        </dt>
-        <dd>Compile a Stan program</dd>
 
         <dt>
 
@@ -169,7 +176,7 @@
 
         <dt>
 
-          <code><a href="model-method-format.html">format()</a></code>
+          <code><a href="model-method-format.html">format()</a></code> <code><a href="model-method-format.html">format_stan_file()</a></code>
 
         </dt>
         <dd>Run stanc's auto-formatter on the model code.</dd>
@@ -180,6 +187,13 @@
 
         </dt>
         <dd>Run Stan's standalone generated quantities method</dd>
+
+        <dt>
+
+          <code><a href="model-method-is_current.html">is_current()</a></code>
+
+        </dt>
+        <dd>Check whether the model can run without a rebuild</dd>
 
         <dt>
 
@@ -225,7 +239,7 @@
 
         <dt>
 
-          <code><a href="model-method-variables.html">variables()</a></code>
+          <code><a href="model-method-variables.html">variables()</a></code> <code><a href="model-method-variables.html">variables_stan_file()</a></code>
 
         </dt>
         <dd>Input and output variables of a Stan program</dd>
@@ -315,6 +329,13 @@
 
         </dt>
         <dd>Return Stan code</dd>
+
+        <dt>
+
+          <code><a href="fit-method-command.html">command()</a></code>
+
+        </dt>
+        <dd>Return the command that ran CmdStan</dd>
 
         <dt>
 
@@ -511,13 +532,6 @@
 
         </dt>
         <dd>Transform a set of parameter values to the unconstrained scale</dd>
-
-        <dt>
-
-          <code><a href="fit-method-variable_skeleton.html">variable_skeleton()</a></code>
-
-        </dt>
-        <dd>Return the variable skeleton for <code>relist</code></dd>
 
         <dt>
 

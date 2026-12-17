@@ -65,19 +65,19 @@ fit_mcmc$output(1)
 #>   file = /home/runner/work/_temp/Library/cmdstanr/logistic.data.json
 #> init = 2 (Default)
 #> random
-#>   seed = 1099664120
+#>   seed = 923159217
 #> output
-#>   file = /tmp/RtmpDEJ3pc/logistic-202612141842-01-24a705.csv
+#>   file = /tmp/RtmpAwp3G5/logistic-202612172001-01-6e424c.csv
 #>   diagnostic_file =  (Default)
 #>   refresh = 100 (Default)
 #>   sig_figs = 8 (Default)
-#>   profile_file = /tmp/RtmpDEJ3pc/logistic-profile-202612141842-01-4dca7c.csv
+#>   profile_file = /tmp/RtmpAwp3G5/logistic-profile-202612172001-01-845cbc.csv
 #>   save_cmdstan_config = false (Default)
 #> num_threads = 1 (Default)
 #> 
 #> 
-#> Gradient evaluation took 6e-06 seconds
-#> 1000 transitions using 10 leapfrog steps per transition would take 0.06 seconds.
+#> Gradient evaluation took 7e-06 seconds
+#> 1000 transitions using 10 leapfrog steps per transition would take 0.07 seconds.
 #> Adjust your expectations accordingly!
 #> 
 #> 
@@ -104,9 +104,9 @@ fit_mcmc$output(1)
 #> Iteration: 1900 / 2000 [ 95%]  (Sampling)
 #> Iteration: 2000 / 2000 [100%]  (Sampling)
 #> 
-#>  Elapsed Time: 0.012 seconds (Warm-up)
-#>                0.047 seconds (Sampling)
-#>                0.059 seconds (Total)
+#>  Elapsed Time: 0.006 seconds (Warm-up)
+#>                0.026 seconds (Sampling)
+#>                0.032 seconds (Total)
 out <- fit_mcmc$output()
 str(out)
 #> List of 4
@@ -137,19 +137,19 @@ fit_optim$output()
 #>   file = /home/runner/work/_temp/Library/cmdstanr/logistic.data.json
 #> init = 2 (Default)
 #> random
-#>   seed = 1792129562
+#>   seed = 1024131367
 #> output
-#>   file = /tmp/RtmpDEJ3pc/logistic-202612141842-01-61716c.csv
+#>   file = /tmp/RtmpAwp3G5/logistic-202612172001-01-9018ab.csv
 #>   diagnostic_file =  (Default)
 #>   refresh = 100 (Default)
 #>   sig_figs = 8 (Default)
-#>   profile_file = /tmp/RtmpDEJ3pc/logistic-profile-202612141842-01-3ca098.csv
+#>   profile_file = /tmp/RtmpAwp3G5/logistic-profile-202612172001-01-42fb4b.csv
 #>   save_cmdstan_config = false (Default)
 #> num_threads = 1 (Default)
 #> 
-#> Initial log joint probability = -124.053
+#> Initial log joint probability = -119.279
 #>     Iter      log prob        ||dx||      ||grad||       alpha      alpha0  # evals  Notes 
-#>        7      -63.9218   0.000438087    0.00107529           1           1       10   
+#>        8      -63.9218   0.000155384   0.000762918           1           1       10   
 #> Optimization terminated normally: 
 #>   Convergence detected: relative gradient magnitude is below tolerance
 
@@ -175,13 +175,13 @@ fit_vb$output()
 #>   file = /home/runner/work/_temp/Library/cmdstanr/logistic.data.json
 #> init = 2 (Default)
 #> random
-#>   seed = 1973439605
+#>   seed = 1076341494
 #> output
-#>   file = /tmp/RtmpDEJ3pc/logistic-202612141842-01-07ccd0.csv
+#>   file = /tmp/RtmpAwp3G5/logistic-202612172001-01-3e6103.csv
 #>   diagnostic_file =  (Default)
 #>   refresh = 100 (Default)
 #>   sig_figs = 8 (Default)
-#>   profile_file = /tmp/RtmpDEJ3pc/logistic-profile-202612141842-01-580f27.csv
+#>   profile_file = /tmp/RtmpAwp3G5/logistic-profile-202612172001-01-35b937.csv
 #>   save_cmdstan_config = false (Default)
 #> num_threads = 1 (Default)
 #> 
@@ -193,8 +193,8 @@ fit_vb$output()
 #> 
 #> 
 #> 
-#> Gradient evaluation took 7e-06 seconds
-#> 1000 transitions using 10 leapfrog steps per transition would take 0.07 seconds.
+#> Gradient evaluation took 8e-06 seconds
+#> 1000 transitions using 10 leapfrog steps per transition would take 0.08 seconds.
 #> Adjust your expectations accordingly!
 #> 
 #> 
@@ -208,9 +208,9 @@ fit_vb$output()
 #> 
 #> Begin stochastic gradient ascent.
 #>   iter             ELBO   delta_ELBO_mean   delta_ELBO_med   notes 
-#>    100          -66.790             1.000            1.000
-#>    200          -66.398             0.503            1.000
-#>    300          -66.186             0.336            0.006   MEDIAN ELBO CONVERGED
+#>    100          -66.113             1.000            1.000
+#>    200          -66.195             0.501            1.000
+#>    300          -66.417             0.335            0.003   MEDIAN ELBO CONVERGED
 #> 
 #> Drawing a sample of size 1000 from the approximate posterior... 
 #> COMPLETED.

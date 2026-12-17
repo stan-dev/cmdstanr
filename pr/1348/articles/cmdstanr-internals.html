@@ -36,7 +36,7 @@
       cmdstanr
     </a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Unreleased version">0.9.0.9002</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">1.0.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -111,9 +111,12 @@ Rok Češnovar</h4>
 started with CmdStanR</em></a> vignette. Please read that first for
 important background. In this document we provide additional details
 about compiling models, passing in data, and how CmdStan output is saved
-and read back into R.</p>
-<p>We will only use the <code>$sample()</code> method in examples, but
-all model fitting methods work in a similar way under the hood.</p>
+and read back into R. We will only use the <code>$sample()</code> method
+in examples, but all model fitting methods work in a similar way under
+the hood.</p>
+<p>If you are developing a package that uses CmdStanR, see the
+recommendations in the <strong>Developing using CmdStanR</strong>
+section.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://mc-stan.org/cmdstanr/" class="external-link">cmdstanr</a></span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/install_cmdstan.html">check_cmdstan_toolchain</a></span><span class="op">(</span>quiet <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
@@ -122,19 +125,21 @@ all model fitting methods work in a similar way under the hood.</p>
 <h2 id="compilation">Compilation<a class="anchor" aria-label="anchor" href="#compilation"></a>
 </h2>
 <div class="section level3">
-<h3 id="immediate-compilation">Immediate compilation<a class="anchor" aria-label="anchor" href="#immediate-compilation"></a>
+<h3 id="compiling-a-stan-program">Compiling a Stan program<a class="anchor" aria-label="anchor" href="#compiling-a-stan-program"></a>
 </h3>
 <p>The <code><a href="../reference/cmdstan_model.html">cmdstan_model()</a></code> function creates a new
-<code>CmdStanModel</code> object. The <code>CmdStanModel</code> object
-stores the path to a Stan program as well as the path to a compiled
-executable.</p>
+<code>CmdStanModel</code> object, which stores the path to a Stan
+program as well as the path to a compiled executable.</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># Copy the example so the vignette does not modify the CmdStan installation.</span></span>
+<code class="sourceCode R"><span><span class="co"># Copy the example to the temporary directory so the vignette doesn't modify</span></span>
+<span><span class="co"># the CmdStan installation</span></span>
 <span><span class="va">example_stan_file</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span></span>
 <span>  <span class="fu"><a href="../reference/set_cmdstan_path.html">cmdstan_path</a></span><span class="op">(</span><span class="op">)</span>, <span class="st">"examples"</span>, <span class="st">"bernoulli"</span>, <span class="st">"bernoulli.stan"</span></span>
 <span><span class="op">)</span></span>
-<span><span class="va">stan_file</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempfile</a></span><span class="op">(</span>pattern <span class="op">=</span> <span class="st">"bernoulli-"</span>, fileext <span class="op">=</span> <span class="st">".stan"</span><span class="op">)</span></span>
+<span><span class="va">stan_file</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempdir</a></span><span class="op">(</span><span class="op">)</span>, <span class="st">"bernoulli.stan"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/invisible.html" class="external-link">invisible</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/files.html" class="external-link">file.copy</a></span><span class="op">(</span><span class="va">example_stan_file</span>, <span class="va">stan_file</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Compile the model</span></span>
 <span><span class="va">mod</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/cmdstan_model.html">cmdstan_model</a></span><span class="op">(</span><span class="va">stan_file</span><span class="op">)</span></span>
 <span><span class="va">mod</span><span class="op">$</span><span class="fu">print</span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <pre><code>data {
@@ -150,44 +155,53 @@ model {
 }</code></pre>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">mod</span><span class="op">$</span><span class="fu">stan_file</span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<pre><code>[1] "/tmp/RtmpAhgrLH/bernoulli-397d7122ef52.stan"</code></pre>
+<pre><code>[1] "/tmp/RtmpWfqL7J/bernoulli.stan"</code></pre>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">mod</span><span class="op">$</span><span class="fu">exe_file</span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<pre><code>[1] "/tmp/RtmpAhgrLH/bernoulli-397d7122ef52"</code></pre>
+<pre><code>[1] "/tmp/RtmpWfqL7J/bernoulli"</code></pre>
 <p>Subsequently, if you create a <code>CmdStanModel</code> object from
 the same Stan file then compilation will be skipped (assuming the file
 hasn’t changed).</p>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">mod</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/cmdstan_model.html">cmdstan_model</a></span><span class="op">(</span><span class="va">stan_file</span><span class="op">)</span></span></code></pre></div>
-<p>Internally, <code><a href="../reference/cmdstan_model.html">cmdstan_model()</a></code> first creates the
-<code>CmdStanModel</code> object from just the Stan file and then calls
-its <a href="https://mc-stan.org/cmdstanr/reference/model-method-compile.html" class="external-link"><code>$compile()</code></a>
-method. Optional arguments to the <code>$compile()</code> method can be
-passed via <code>...</code>.</p>
+<p><code><a href="../reference/cmdstan_model.html">cmdstan_model()</a></code> builds the executable before it returns,
+or reuses one that is already up to date. The arguments that configure
+the build are passed to <code><a href="../reference/cmdstan_model.html">cmdstan_model()</a></code> directly, including
+<code>include_paths</code>, <code>cpp_options</code>, and various other
+arguments. See <code><a href="../reference/cmdstan_model.html">?cmdstan_model</a></code> for details.</p>
 <div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">mod</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/cmdstan_model.html">cmdstan_model</a></span><span class="op">(</span></span>
 <span>  <span class="va">stan_file</span>,</span>
-<span>  force_recompile <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  include_paths <span class="op">=</span> <span class="st">"paths/to/directories/with/included/files"</span>,</span>
+<span>  user_header <span class="op">=</span> <span class="st">"path/to/header/file.hpp"</span>,</span>
 <span>  cpp_options <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>stan_threads <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level3">
-<h3 id="delayed-compilation">Delayed compilation<a class="anchor" aria-label="anchor" href="#delayed-compilation"></a>
+<h3 id="compiling-without-a-model-object">Compiling without a model object<a class="anchor" aria-label="anchor" href="#compiling-without-a-model-object"></a>
 </h3>
-<p>It is also possible to delay compilation when creating the
-<code>CmdStanModel</code> object by specifying
-<code>compile=FALSE</code> and then later calling the
-<code>$compile()</code> method directly.</p>
+<p><code><a href="../reference/cmdstan_model.html">compile_stan_file()</a></code> runs the same build as
+<code><a href="../reference/cmdstan_model.html">cmdstan_model()</a></code> but returns the path to the executable
+instead of a <code>CmdStanModel</code> object. The path can be given to
+<code>cmdstan_model(exe_file = )</code> later, which uses the executable
+as it is. One use case for this is an R package that compiles its Stan
+programs when it is installed and loads them when it runs.</p>
 <div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/unlink.html" class="external-link">unlink</a></span><span class="op">(</span><span class="va">mod</span><span class="op">$</span><span class="fu">exe_file</span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="va">mod</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/cmdstan_model.html">cmdstan_model</a></span><span class="op">(</span><span class="va">stan_file</span>, compile <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
-<span><span class="va">mod</span><span class="op">$</span><span class="fu">exe_file</span><span class="op">(</span><span class="op">)</span> <span class="co"># not yet created</span></span></code></pre></div>
-<pre><code><span><span class="fu"><a href="https://rdrr.io/r/base/character.html" class="external-link">character</a></span><span class="op">(</span><span class="fl">0</span><span class="op">)</span></span></code></pre>
+<span><span class="va">exe_file</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/cmdstan_model.html">compile_stan_file</a></span><span class="op">(</span><span class="va">stan_file</span><span class="op">)</span></span>
+<span><span class="va">exe_file</span></span></code></pre></div>
+<pre><code>[1] "/tmp/RtmpWfqL7J/bernoulli"</code></pre>
 <div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">mod</span><span class="op">$</span><span class="fu">compile</span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="va">mod</span><span class="op">$</span><span class="fu">exe_file</span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<pre><code>[1] "/tmp/RtmpAhgrLH/bernoulli-397d7122ef52"</code></pre>
+<code class="sourceCode R"><span><span class="va">mod_from_exe</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/cmdstan_model.html">cmdstan_model</a></span><span class="op">(</span>exe_file <span class="op">=</span> <span class="va">exe_file</span><span class="op">)</span></span></code></pre></div>
+<p>The <code><a href="https://rdrr.io/r/base/unlink.html" class="external-link">unlink()</a></code> call above deleted the executable that
+<code>mod</code> was created with, and <code><a href="../reference/cmdstan_model.html">compile_stan_file()</a></code>
+built a new one in its place. A <code>CmdStanModel</code> object only
+runs the executable it was created with, so <code>mod</code> would now
+refuse to run and, since the rest of this vignette uses
+<code>mod</code>, we recreate it here. Since the executable is up to
+date, it does not compile again.</p>
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">mod</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/cmdstan_model.html">cmdstan_model</a></span><span class="op">(</span><span class="va">stan_file</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level3">
 <h3 id="pedantic-check">Pedantic check<a class="anchor" aria-label="anchor" href="#pedantic-check"></a>
@@ -224,10 +238,9 @@ mode section</a> in the Stan User’s Guide.</p>
 <p>Pedantic mode is available when compiling the model or when using the
 separate <code>$check_syntax()</code> method of a
 <code>CmdStanModel</code> object. Internally this corresponds to setting
-the <code>stanc</code> (Stan transpiler) option
-<code>warn-pedantic</code>. Here we demonstrate pedantic mode with a
-Stan program that is syntactically correct but is missing a lower bound
-and a prior for a parameter.</p>
+the stanc (Stan transpiler) option <code>warn-pedantic</code>. Here we
+demonstrate pedantic mode with a Stan program that is syntactically
+correct but is missing a lower bound and a prior for a parameter.</p>
 <div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">stan_file_pedantic</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/write_stan_file.html">write_stan_file</a></span><span class="op">(</span><span class="st">"</span></span>
 <span><span class="st">data {</span></span>
@@ -242,48 +255,39 @@ and a prior for a parameter.</p>
 <span><span class="st">  y ~ poisson(lambda);</span></span>
 <span><span class="st">}</span></span>
 <span><span class="st">"</span><span class="op">)</span></span></code></pre></div>
-<p>To turn on pedantic mode at compile time you can set
-<code>pedantic=TRUE</code> in the call to <code><a href="../reference/cmdstan_model.html">cmdstan_model()</a></code>
-(or when calling the <code>$compile()</code> method directly if using
-the delayed compilation approach described above).</p>
+<p>To turn on pedantic mode, set <code>pedantic = TRUE</code> in the
+call to <code><a href="../reference/cmdstan_model.html">cmdstan_model()</a></code>.</p>
 <div class="sourceCode" id="cb15"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" tabindex="-1"></a>mod_pedantic <span class="ot">&lt;-</span> <span class="fu">cmdstan_model</span>(stan_file_pedantic, <span class="at">pedantic =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb15-2"><a href="#cb15-2" tabindex="-1"></a>Warning <span class="cf">in</span> <span class="st">'/tmp/RtmpAhgrLH/model-397d4f44b698.stan'</span>, line <span class="dv">8</span>, column <span class="dv">2</span> to column <span class="dv">14</span><span class="sc">:</span></span>
+<span id="cb15-2"><a href="#cb15-2" tabindex="-1"></a>Warning <span class="cf">in</span> <span class="st">'/tmp/RtmpWfqL7J/model_287cd4f50e093cb87805d29fd774bdf8.stan'</span>, line <span class="dv">8</span>, column <span class="dv">2</span> to column <span class="dv">14</span><span class="sc">:</span></span>
 <span id="cb15-3"><a href="#cb15-3" tabindex="-1"></a>    The parameter lambda has no priors. This means either no prior is</span>
 <span id="cb15-4"><a href="#cb15-4" tabindex="-1"></a>    provided, or the <span class="fu">prior</span>(s) depend on data variables. In the later case,</span>
 <span id="cb15-5"><a href="#cb15-5" tabindex="-1"></a>    this may be a false positive.</span>
-<span id="cb15-6"><a href="#cb15-6" tabindex="-1"></a>Warning <span class="cf">in</span> <span class="st">'/tmp/RtmpAhgrLH/model-397d4f44b698.stan'</span>, line <span class="dv">11</span>, column <span class="dv">14</span> to column <span class="dv">20</span><span class="sc">:</span></span>
+<span id="cb15-6"><a href="#cb15-6" tabindex="-1"></a>Warning <span class="cf">in</span> <span class="st">'/tmp/RtmpWfqL7J/model_287cd4f50e093cb87805d29fd774bdf8.stan'</span>, line <span class="dv">11</span>, column <span class="dv">14</span> to column <span class="dv">20</span><span class="sc">:</span></span>
 <span id="cb15-7"><a href="#cb15-7" tabindex="-1"></a>    A poisson distribution is given parameter lambda as a rate parameter</span>
 <span id="cb15-8"><a href="#cb15-8" tabindex="-1"></a>    (argument <span class="dv">1</span>), but lambda was not constrained to be strictly positive.</span></code></pre></div>
 <p>To turn on pedantic mode separately from compilation use the
 <code>pedantic</code> argument to the <code>$check_syntax()</code>
 method.</p>
 <div class="sourceCode" id="cb16"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" tabindex="-1"></a>mod_pedantic<span class="sc">$</span><span class="fu">check_syntax</span>(<span class="at">pedantic =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb16-2"><a href="#cb16-2" tabindex="-1"></a>Warning <span class="cf">in</span> <span class="st">'/tmp/RtmpAhgrLH/model_287cd4f50e093cb87805d29fd774bdf8.stan'</span>, line <span class="dv">8</span>, column <span class="dv">2</span> to column <span class="dv">14</span><span class="sc">:</span></span>
+<span id="cb16-2"><a href="#cb16-2" tabindex="-1"></a>Warning <span class="cf">in</span> <span class="st">'/tmp/RtmpWfqL7J/model_287cd4f50e093cb87805d29fd774bdf8.stan'</span>, line <span class="dv">8</span>, column <span class="dv">2</span> to column <span class="dv">14</span><span class="sc">:</span></span>
 <span id="cb16-3"><a href="#cb16-3" tabindex="-1"></a>    The parameter lambda has no priors. This means either no prior is</span>
 <span id="cb16-4"><a href="#cb16-4" tabindex="-1"></a>    provided, or the <span class="fu">prior</span>(s) depend on data variables. In the later case,</span>
 <span id="cb16-5"><a href="#cb16-5" tabindex="-1"></a>    this may be a false positive.</span>
-<span id="cb16-6"><a href="#cb16-6" tabindex="-1"></a>Warning <span class="cf">in</span> <span class="st">'/tmp/RtmpAhgrLH/model_287cd4f50e093cb87805d29fd774bdf8.stan'</span>, line <span class="dv">11</span>, column <span class="dv">14</span> to column <span class="dv">20</span><span class="sc">:</span></span>
+<span id="cb16-6"><a href="#cb16-6" tabindex="-1"></a>Warning <span class="cf">in</span> <span class="st">'/tmp/RtmpWfqL7J/model_287cd4f50e093cb87805d29fd774bdf8.stan'</span>, line <span class="dv">11</span>, column <span class="dv">14</span> to column <span class="dv">20</span><span class="sc">:</span></span>
 <span id="cb16-7"><a href="#cb16-7" tabindex="-1"></a>    A poisson distribution is given parameter lambda as a rate parameter</span>
 <span id="cb16-8"><a href="#cb16-8" tabindex="-1"></a>    (argument <span class="dv">1</span>), but lambda was not constrained to be strictly positive.</span>
 <span id="cb16-9"><a href="#cb16-9" tabindex="-1"></a>Stan program is syntactically correct</span></code></pre></div>
-<p>Using <code>pedantic=TRUE</code> via the <code>$check_syntax()</code>
-method also has the advantage that it can be used even if the model
-hasn’t been compiled yet. This can be helpful because the pedantic and
-syntax checks themselves are much faster than compilation.</p>
-<div class="sourceCode" id="cb17"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" tabindex="-1"></a><span class="fu">file.remove</span>(mod_pedantic<span class="sc">$</span><span class="fu">exe_file</span>()) <span class="co"># delete compiled executable</span></span>
-<span id="cb17-2"><a href="#cb17-2" tabindex="-1"></a>[<span class="dv">1</span>] <span class="cn">TRUE</span></span>
-<span id="cb17-3"><a href="#cb17-3" tabindex="-1"></a><span class="fu">rm</span>(mod_pedantic)</span>
-<span id="cb17-4"><a href="#cb17-4" tabindex="-1"></a></span>
-<span id="cb17-5"><a href="#cb17-5" tabindex="-1"></a>mod_pedantic <span class="ot">&lt;-</span> <span class="fu">cmdstan_model</span>(stan_file_pedantic, <span class="at">compile =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb17-6"><a href="#cb17-6" tabindex="-1"></a>mod_pedantic<span class="sc">$</span><span class="fu">check_syntax</span>(<span class="at">pedantic =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb17-7"><a href="#cb17-7" tabindex="-1"></a>Warning <span class="cf">in</span> <span class="st">'/tmp/RtmpAhgrLH/model_287cd4f50e093cb87805d29fd774bdf8.stan'</span>, line <span class="dv">8</span>, column <span class="dv">2</span> to column <span class="dv">14</span><span class="sc">:</span></span>
-<span id="cb17-8"><a href="#cb17-8" tabindex="-1"></a>    The parameter lambda has no priors. This means either no prior is</span>
-<span id="cb17-9"><a href="#cb17-9" tabindex="-1"></a>    provided, or the <span class="fu">prior</span>(s) depend on data variables. In the later case,</span>
-<span id="cb17-10"><a href="#cb17-10" tabindex="-1"></a>    this may be a false positive.</span>
-<span id="cb17-11"><a href="#cb17-11" tabindex="-1"></a>Warning <span class="cf">in</span> <span class="st">'/tmp/RtmpAhgrLH/model_287cd4f50e093cb87805d29fd774bdf8.stan'</span>, line <span class="dv">11</span>, column <span class="dv">14</span> to column <span class="dv">20</span><span class="sc">:</span></span>
-<span id="cb17-12"><a href="#cb17-12" tabindex="-1"></a>    A poisson distribution is given parameter lambda as a rate parameter</span>
-<span id="cb17-13"><a href="#cb17-13" tabindex="-1"></a>    (argument <span class="dv">1</span>), but lambda was not constrained to be strictly positive.</span>
-<span id="cb17-14"><a href="#cb17-14" tabindex="-1"></a>Stan program is syntactically correct</span></code></pre></div>
+<p>To check a program without compiling it, which is much faster, use
+<code><a href="../reference/model-method-check_syntax.html">check_syntax_stan_file()</a></code> on the file itself.</p>
+<div class="sourceCode" id="cb17"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" tabindex="-1"></a><span class="fu">check_syntax_stan_file</span>(stan_file_pedantic, <span class="at">pedantic =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb17-2"><a href="#cb17-2" tabindex="-1"></a>Warning <span class="cf">in</span> <span class="st">'/tmp/RtmpWfqL7J/model_287cd4f50e093cb87805d29fd774bdf8.stan'</span>, line <span class="dv">8</span>, column <span class="dv">2</span> to column <span class="dv">14</span><span class="sc">:</span></span>
+<span id="cb17-3"><a href="#cb17-3" tabindex="-1"></a>    The parameter lambda has no priors. This means either no prior is</span>
+<span id="cb17-4"><a href="#cb17-4" tabindex="-1"></a>    provided, or the <span class="fu">prior</span>(s) depend on data variables. In the later case,</span>
+<span id="cb17-5"><a href="#cb17-5" tabindex="-1"></a>    this may be a false positive.</span>
+<span id="cb17-6"><a href="#cb17-6" tabindex="-1"></a>Warning <span class="cf">in</span> <span class="st">'/tmp/RtmpWfqL7J/model_287cd4f50e093cb87805d29fd774bdf8.stan'</span>, line <span class="dv">11</span>, column <span class="dv">14</span> to column <span class="dv">20</span><span class="sc">:</span></span>
+<span id="cb17-7"><a href="#cb17-7" tabindex="-1"></a>    A poisson distribution is given parameter lambda as a rate parameter</span>
+<span id="cb17-8"><a href="#cb17-8" tabindex="-1"></a>    (argument <span class="dv">1</span>), but lambda was not constrained to be strictly positive.</span>
+<span id="cb17-9"><a href="#cb17-9" tabindex="-1"></a>Stan program is syntactically correct</span></code></pre></div>
 </div>
 <div class="section level3">
 <h3 id="stan-model-variables">Stan model variables<a class="anchor" aria-label="anchor" href="#stan-model-variables"></a>
@@ -291,9 +295,9 @@ syntax checks themselves are much faster than compilation.</p>
 <p>You can obtain the names, types and dimensions of the data,
 parameters, transformed parameters and generated quantities variables of
 a Stan model using the <code>$variables()</code> method of the
-<code>CmdStanModel</code> object. This method works whether or not the
-model has been compiled. Here we use <code>compile = FALSE</code>
-because compilation is not required.</p>
+<code>CmdStanModel</code> object, or with
+<code><a href="../reference/model-method-variables.html">variables_stan_file()</a></code> on the file itself when there is no
+need to compile the program, as in the case below.</p>
 <div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">stan_file_variables</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/write_stan_file.html">write_stan_file</a></span><span class="op">(</span><span class="st">"</span></span>
 <span><span class="st">data {</span></span>
@@ -316,10 +320,8 @@ because compilation is not required.</p>
 <span><span class="st">  target += normal_lpdf(y | theta, sigma);</span></span>
 <span><span class="st">}</span></span>
 <span><span class="st">"</span><span class="op">)</span></span>
-<span><span class="va">mod_v</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/cmdstan_model.html">cmdstan_model</a></span><span class="op">(</span><span class="va">stan_file_variables</span>, compile <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
-<span><span class="va">variables</span> <span class="op">&lt;-</span> <span class="va">mod_v</span><span class="op">$</span><span class="fu">variables</span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<p>The <code>$variables()</code> method returns a list with
-<code>data</code>, <code>parameters</code>,
+<span><span class="va">variables</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/model-method-variables.html">variables_stan_file</a></span><span class="op">(</span><span class="va">stan_file_variables</span><span class="op">)</span></span></code></pre></div>
+<p>The result is a list with <code>data</code>, <code>parameters</code>,
 <code>transformed_parameters</code> and
 <code>generated_quantities</code> elements, each corresponding to
 variables in their respective block of the program. Transformed data
@@ -342,8 +344,12 @@ output.</p>
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">variables</span><span class="op">$</span><span class="va">generated_quantities</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="fu"><a href="https://rdrr.io/r/base/character.html" class="external-link">character</a></span><span class="op">(</span><span class="fl">0</span><span class="op">)</span></span></code></pre>
 <p>Each variable is represented as a list containing the type
-information (currently limited to <code>real</code> or <code>int</code>)
-and the number of dimensions.</p>
+information (<code>real</code>, <code>int</code> or
+<code>complex</code>, or for a tuple a list of its elements’ entries)
+and the number of dimensions. Here “number of dimensions” means the
+number of indexing dimensions in the declared Stan variable (scalar = 0,
+vector = 1, matrix = 2, etc.). See <code><a href="../reference/model-method-variables.html">?variables</a></code> for more
+details.</p>
 <div class="sourceCode" id="cb29"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">variables</span><span class="op">$</span><span class="va">data</span><span class="op">$</span><span class="va">J</span></span></code></pre></div>
 <pre><code>$type
@@ -382,6 +388,107 @@ location with the <code>dir</code> argument.</p>
 <div class="sourceCode" id="cb37"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">mod</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/cmdstan_model.html">cmdstan_model</a></span><span class="op">(</span><span class="va">stan_file</span>, dir <span class="op">=</span> <span class="st">"path/to/directory/for/executable"</span><span class="op">)</span></span></code></pre></div>
 </div>
+<div class="section level3">
+<h3 id="the-build-record">The build record<a class="anchor" aria-label="anchor" href="#the-build-record"></a>
+</h3>
+<p>Starting with v1.0, CmdStanR writes a hidden JSON file next to the
+executable so it can tell whether a rebuild is needed. The file records
+how the executable was built: the Stan file and the files it includes,
+the options passed to stanc and make, the CmdStan installation, and a
+hash of the executable itself. The file is named after the executable,
+so <code>bernoulli</code> is described by
+<code>.bernoulli.cmdstanr.json</code>.</p>
+<div class="sourceCode" id="cb38"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/list.files.html" class="external-link">list.files</a></span><span class="op">(</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/basename.html" class="external-link">dirname</a></span><span class="op">(</span><span class="va">mod</span><span class="op">$</span><span class="fu">exe_file</span><span class="op">(</span><span class="op">)</span><span class="op">)</span>, pattern <span class="op">=</span> <span class="st">"bernoulli.*cmdstanr.json"</span>, all.files <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span><span class="op">)</span></span></code></pre></div>
+<pre><code>[1] ".bernoulli.cmdstanr.json"</code></pre>
+<p>The <code>$build_info()</code> method reads the record back. The
+standalone <code><a href="../reference/stan_build_info.html">stan_build_info()</a></code> function does the same for a
+path to an executable when you don’t have a model object. When there is
+no usable record it says why and reports only what the executable says
+about itself.</p>
+<div class="sourceCode" id="cb40"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">mod</span><span class="op">$</span><span class="fu">build_info</span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<pre><code>Build record: available
+Reported features:
+  stan_threads: FALSE
+  stan_mpi: FALSE
+  stan_opencl: FALSE
+  stan_no_range_checks: FALSE
+  stan_version: 2.40.0
+Configuration:
+  cpp_options: none
+  stanc_options: none
+  stanc_options_from_make: none
+  include_paths: none
+Dependencies:
+  stan_file: /tmp/RtmpWfqL7J/bernoulli.stan
+  make_local: /home/runner/.cmdstan/cmdstan-2.40.0/make/local
+CmdStan 2.40.0 at /home/runner/.cmdstan/cmdstan-2.40.0</code></pre>
+<div class="sourceCode" id="cb42"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># demonstrating stan_build_info even though we can use mod$build_info()</span></span>
+<span><span class="co"># since we have the model object available</span></span>
+<span><span class="fu"><a href="../reference/stan_build_info.html">stan_build_info</a></span><span class="op">(</span><span class="va">mod</span><span class="op">$</span><span class="fu">exe_file</span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<pre><code>Build record: available
+Reported features:
+  stan_threads: FALSE
+  stan_mpi: FALSE
+  stan_opencl: FALSE
+  stan_no_range_checks: FALSE
+  stan_version: 2.40.0
+Configuration:
+  cpp_options: none
+  stanc_options: none
+  stanc_options_from_make: none
+  include_paths: none
+Dependencies:
+  stan_file: /tmp/RtmpWfqL7J/bernoulli.stan
+  make_local: /home/runner/.cmdstan/cmdstan-2.40.0/make/local
+CmdStan 2.40.0 at /home/runner/.cmdstan/cmdstan-2.40.0</code></pre>
+<p>If the directory is under version control, we recommend adding the
+record file beside whatever already excludes the executable in
+<code>.gitignore</code> (the leading dot doesn’t hide the file from
+git). You can ignore all record files using
+<code>.*.cmdstanr.json</code> or ignore them individually by name.</p>
+<p>If the directory is inside an R package, we recommend adding a
+matching regular expression to <code>.Rbuildignore</code>, such as
+<code>\..*\.cmdstanr\.json$</code>.</p>
+<p>If you move the executable, move the build record with it. If a build
+step copies the executable somewhere else, such as a CI artifact, a
+container image or a shared build directory, copy the record with
+it.</p>
+</div>
+<div class="section level3">
+<h3 id="what-the-build-record-does-not-track">What the build record does not track<a class="anchor" aria-label="anchor" href="#what-the-build-record-does-not-track"></a>
+</h3>
+<p><code><a href="../reference/cmdstan_model.html">cmdstan_model()</a></code> rebuilds when the record no longer
+matches the Stan program, the files it includes, the user header, the
+build options, <code>make/local</code> or the CmdStan installation. Some
+things that change a build are not in the record, so changing them does
+not automatically trigger a rebuild and you should manually force
+recompilation:</p>
+<ul>
+<li>the C++ toolchain</li>
+<li>environment variables the compiler or make reads</li>
+<li>CmdStan or the Stan Math library modified in place</li>
+<li>a makefile that <code>make/local</code> includes</li>
+<li>headers that a <code>user_header</code> includes</li>
+</ul>
+<p>For the last two, the build prints a one-line note when it sees the
+<code>include</code> line, since it can tell that there is something it
+does not track. The note only covers what the scan can see. A header of
+your own that the user header includes with angle brackets, as in
+<code>#include &lt;helpers.hpp&gt;</code> with its directory added
+through <code>cpp_options</code>, is not noticed, because the scan
+cannot tell one of your headers from a standard one like
+<code>&lt;vector&gt;</code> without searching the include path. No note
+means nothing was detected, not that every dependency is tracked.</p>
+<p>When one of these has changed, pass
+<code>force_recompile = TRUE</code> to <code><a href="../reference/cmdstan_model.html">cmdstan_model()</a></code> or
+set <code>options(cmdstanr_force_recompile = TRUE)</code> for the
+session.</p>
+</div>
 </div>
 <div class="section level2">
 <h2 id="processing-data">Processing data<a class="anchor" aria-label="anchor" href="#processing-data"></a>
@@ -401,7 +508,7 @@ where the names correspond to variables declared in the data block of
 the Stan program. In the Bernoulli model the data is <code>N</code>, the
 number of data points, and <code>y</code> an integer array of
 observations.</p>
-<div class="sourceCode" id="cb38"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb44"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">mod</span><span class="op">$</span><span class="fu">print</span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <pre><code>data {
   int&lt;lower=0&gt; N;
@@ -414,7 +521,7 @@ model {
   theta ~ beta(1, 1); // uniform prior on interval 0,1
   y ~ bernoulli(theta);
 }</code></pre>
-<div class="sourceCode" id="cb40"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb46"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># data block has 'N' and 'y'</span></span>
 <span><span class="va">data_list</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>N <span class="op">=</span> <span class="fl">10</span>, y <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>,<span class="fl">1</span>,<span class="fl">0</span>,<span class="fl">0</span>,<span class="fl">0</span>,<span class="fl">0</span>,<span class="fl">0</span>,<span class="fl">0</span>,<span class="fl">0</span>,<span class="fl">1</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="va">mod</span><span class="op">$</span><span class="fu">sample</span><span class="op">(</span>data <span class="op">=</span> <span class="va">data_list</span><span class="op">)</span></span></code></pre></div>
@@ -422,7 +529,7 @@ model {
 first write the data to a temporary JSON file using
 <code><a href="../reference/write_stan_json.html">write_stan_json()</a></code>. This happens internally, but it is also
 possible to call <code><a href="../reference/write_stan_json.html">write_stan_json()</a></code> directly.</p>
-<div class="sourceCode" id="cb41"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb47"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">data_list</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>N <span class="op">=</span> <span class="fl">10</span>, y <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>,<span class="fl">1</span>,<span class="fl">0</span>,<span class="fl">0</span>,<span class="fl">0</span>,<span class="fl">0</span>,<span class="fl">0</span>,<span class="fl">0</span>,<span class="fl">0</span>,<span class="fl">1</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">json_file</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempfile</a></span><span class="op">(</span>fileext <span class="op">=</span> <span class="st">".json"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/write_stan_json.html">write_stan_json</a></span><span class="op">(</span><span class="va">data_list</span>, <span class="va">json_file</span><span class="op">)</span></span>
@@ -439,7 +546,7 @@ possible to call <code><a href="../reference/write_stan_json.html">write_stan_js
 file directly to CmdStanR instead of using a list of R objects. For
 example, we could pass in the JSON file we created above using
 <code><a href="../reference/write_stan_json.html">write_stan_json()</a></code>:</p>
-<div class="sourceCode" id="cb43"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb49"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="va">mod</span><span class="op">$</span><span class="fu">sample</span><span class="op">(</span>data <span class="op">=</span> <span class="va">json_file</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level3">
@@ -456,31 +563,31 @@ recommended file format.</p>
 <div class="section level3">
 <h3 id="default-temporary-files">Default temporary files<a class="anchor" aria-label="anchor" href="#default-temporary-files"></a>
 </h3>
-<div class="sourceCode" id="cb44"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb50"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">data_list</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>N <span class="op">=</span> <span class="fl">10</span>, y <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>,<span class="fl">1</span>,<span class="fl">0</span>,<span class="fl">0</span>,<span class="fl">0</span>,<span class="fl">0</span>,<span class="fl">0</span>,<span class="fl">0</span>,<span class="fl">0</span>,<span class="fl">1</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="va">mod</span><span class="op">$</span><span class="fu">sample</span><span class="op">(</span>data <span class="op">=</span> <span class="va">data_list</span><span class="op">)</span></span></code></pre></div>
 <p>When fitting a model, the default behavior is to write the output
 from CmdStan to CSV files in a temporary directory.</p>
-<div class="sourceCode" id="cb45"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb51"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">fit</span><span class="op">$</span><span class="fu">output_files</span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<pre><code>[1] "/tmp/RtmpAhgrLH/bernoulli-397d7122ef52-202612141848-01-5be4b5.csv"
-[2] "/tmp/RtmpAhgrLH/bernoulli-397d7122ef52-202612141848-02-5be4b5.csv"
-[3] "/tmp/RtmpAhgrLH/bernoulli-397d7122ef52-202612141848-03-5be4b5.csv"
-[4] "/tmp/RtmpAhgrLH/bernoulli-397d7122ef52-202612141848-04-5be4b5.csv"</code></pre>
+<pre><code>[1] "/tmp/RtmpWfqL7J/bernoulli-202612172004-01-5bdef0.csv"
+[2] "/tmp/RtmpWfqL7J/bernoulli-202612172004-02-5bdef0.csv"
+[3] "/tmp/RtmpWfqL7J/bernoulli-202612172004-03-5bdef0.csv"
+[4] "/tmp/RtmpWfqL7J/bernoulli-202612172004-04-5bdef0.csv"</code></pre>
 <p>These files will be lost if you end your R session or if you remove
 the <code>fit</code> object and force (or wait for) garbage
 collection.</p>
-<div class="sourceCode" id="cb47"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb53"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">files</span> <span class="op">&lt;-</span> <span class="va">fit</span><span class="op">$</span><span class="fu">output_files</span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/files.html" class="external-link">file.exists</a></span><span class="op">(</span><span class="va">files</span><span class="op">)</span></span></code></pre></div>
 <pre><code>[1] TRUE TRUE TRUE TRUE</code></pre>
-<div class="sourceCode" id="cb49"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb55"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/rm.html" class="external-link">rm</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/gc.html" class="external-link">gc</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<pre><code>          used (Mb) gc trigger (Mb) max used (Mb)
-Ncells 1277822 68.3    2639948  141  1661380 88.8
-Vcells 2198368 16.8    8388608   64  4973821 38.0</code></pre>
-<div class="sourceCode" id="cb51"><pre class="downlit sourceCode r">
+<pre><code>          used (Mb) gc trigger  (Mb) max used (Mb)
+Ncells 1297093 69.3    2687927 143.6  1675542 89.5
+Vcells 2229695 17.1    8388608  64.0  5352136 40.9</code></pre>
+<div class="sourceCode" id="cb57"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/files.html" class="external-link">file.exists</a></span><span class="op">(</span><span class="va">files</span><span class="op">)</span></span></code></pre></div>
 <pre><code>[1] FALSE FALSE FALSE FALSE</code></pre>
 </div>
@@ -491,14 +598,29 @@ Vcells 2198368 16.8    8388608   64  4973821 38.0</code></pre>
 options. You can either specify the <code>output_dir</code> argument to
 <code>mod$sample()</code> or use <code>fit$save_output_files()</code>
 after fitting the model.</p>
-<div class="sourceCode" id="cb53"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb59"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># see ?save_output_files for info on optional arguments</span></span>
 <span><span class="va">fit</span><span class="op">$</span><span class="fu">save_output_files</span><span class="op">(</span>dir <span class="op">=</span> <span class="st">"path/to/directory"</span><span class="op">)</span></span></code></pre></div>
-<div class="sourceCode" id="cb54"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb60"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="va">mod</span><span class="op">$</span><span class="fu">sample</span><span class="op">(</span></span>
 <span>  data <span class="op">=</span> <span class="va">data_list</span>,</span>
 <span>  output_dir <span class="op">=</span> <span class="st">"path/to/directory"</span></span>
 <span><span class="op">)</span></span></code></pre></div>
+</div>
+<div class="section level3">
+<h3 id="compressed-files">Compressed files<a class="anchor" aria-label="anchor" href="#compressed-files"></a>
+</h3>
+<p>Set <code>compress = "gzip"</code> or <code>compress = "bzip2"</code>
+to have CmdStanR compress the CSV files after CmdStan finishes writing
+them, which uses less disk space. CmdStanR still reads them, but each
+read first decompresses a temporary copy, so it is slower than reading
+plain files. <code>fit$save_output_files()</code> keeps the current
+compression unless you set <code>compress</code>. The
+<code>cmdstanr_compress</code> option can be used to set the compression
+for an entire R session.</p>
+<div class="sourceCode" id="cb61"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="va">mod</span><span class="op">$</span><span class="fu">sample</span><span class="op">(</span>data <span class="op">=</span> <span class="va">data_list</span>, compress <span class="op">=</span> <span class="st">"gzip"</span><span class="op">)</span></span>
+<span><span class="va">fit</span><span class="op">$</span><span class="fu">output_files</span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 </div>
 </div>
 <div class="section level2">
@@ -514,7 +636,7 @@ that requires them (e.g., <code>fit$draws()</code>,
 <code>fit</code> object, notice how the <code>Private</code> slot
 <code>draws_</code> is <code>NULL</code>, indicating that the CSV files
 haven’t yet been read into R.</p>
-<div class="sourceCode" id="cb55"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb62"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/str.html" class="external-link">str</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span></span></code></pre></div>
 <pre><code>Classes 'CmdStanMCMC', 'CmdStanFit', 'R6' &lt;CmdStanMCMC&gt;
   Inherits from: &lt;CmdStanFit&gt;
@@ -523,17 +645,18 @@ haven’t yet been read into R.</p>
     cmdstan_diagnose: function () 
     cmdstan_summary: function (flags = NULL) 
     code: function () 
+    command: function () 
     config_files: function (include_failed = FALSE) 
     constrain_variables: function (unconstrained_variables, transformed_parameters = TRUE, 
     data_file: function () 
     diagnostic_summary: function (diagnostics = c("divergences", "treedepth", "ebfmi"), 
     draws: function (variables = NULL, inc_warmup = FALSE, format = getOption("cmdstanr_draws_format", 
-    expose_functions: function (global = FALSE, verbose = FALSE) 
+    expose_functions: function (global = FALSE, verbose = FALSE, quiet = FALSE) 
     functions: environment
     grad_log_prob: function (unconstrained_variables, jacobian = TRUE) 
     hessian: function (unconstrained_variables, jacobian = TRUE) 
     init: function () 
-    init_model_methods: function (seed = 1, verbose = FALSE) 
+    init_model_methods: function (data = NULL, seed = 1, verbose = FALSE, quiet = FALSE) 
     initialize: function (runset) 
     inv_metric: function (matrix = TRUE) 
     latent_dynamics_files: function (include_failed = FALSE) 
@@ -555,17 +678,17 @@ haven’t yet been read into R.</p>
     sampler_diagnostics: function (inc_warmup = FALSE, format = getOption("cmdstanr_draws_format", 
     save_config_files: function (dir = ".", basename = NULL, timestamp = TRUE, random = TRUE) 
     save_data_file: function (dir = ".", basename = NULL, timestamp = TRUE, random = TRUE) 
-    save_latent_dynamics_files: function (dir = ".", basename = NULL, timestamp = TRUE, random = TRUE) 
+    save_latent_dynamics_files: function (dir = ".", basename = NULL, timestamp = TRUE, random = TRUE, 
     save_metric_files: function (dir = ".", basename = NULL, timestamp = TRUE, random = TRUE) 
     save_object: function (file, format = c("rds", "qs2"), ...) 
-    save_output_files: function (dir = ".", basename = NULL, timestamp = TRUE, random = TRUE) 
+    save_output_files: function (dir = ".", basename = NULL, timestamp = TRUE, random = TRUE, 
     save_profile_files: function (dir = ".", basename = NULL, timestamp = TRUE, random = TRUE) 
     summary: function (variables = NULL, ...) 
     time: function () 
     unconstrain_draws: function (files = NULL, draws = NULL, format = getOption("cmdstanr_draws_format", 
     unconstrain_variables: function (variables) 
-    variable_skeleton: function (transformed_parameters = TRUE, generated_quantities = TRUE) 
   Private:
+    csv_files_: function () 
     draws_: NULL
     init_: NULL
     inv_metric_: list
@@ -580,7 +703,7 @@ haven’t yet been read into R.</p>
 <p>After we call a method that requires the draws then if we reexamine
 the structure of the object we will see that the <code>draws_</code>
 slot in <code>Private</code> is no longer empty.</p>
-<div class="sourceCode" id="cb57"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb64"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">draws</span> <span class="op">&lt;-</span> <span class="va">fit</span><span class="op">$</span><span class="fu">draws</span><span class="op">(</span><span class="op">)</span> <span class="co"># force CSVs to be read into R</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/str.html" class="external-link">str</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span></span></code></pre></div>
 <pre><code>Classes 'CmdStanMCMC', 'CmdStanFit', 'R6' &lt;CmdStanMCMC&gt;
@@ -590,17 +713,18 @@ slot in <code>Private</code> is no longer empty.</p>
     cmdstan_diagnose: function () 
     cmdstan_summary: function (flags = NULL) 
     code: function () 
+    command: function () 
     config_files: function (include_failed = FALSE) 
     constrain_variables: function (unconstrained_variables, transformed_parameters = TRUE, 
     data_file: function () 
     diagnostic_summary: function (diagnostics = c("divergences", "treedepth", "ebfmi"), 
     draws: function (variables = NULL, inc_warmup = FALSE, format = getOption("cmdstanr_draws_format", 
-    expose_functions: function (global = FALSE, verbose = FALSE) 
+    expose_functions: function (global = FALSE, verbose = FALSE, quiet = FALSE) 
     functions: environment
     grad_log_prob: function (unconstrained_variables, jacobian = TRUE) 
     hessian: function (unconstrained_variables, jacobian = TRUE) 
     init: function () 
-    init_model_methods: function (seed = 1, verbose = FALSE) 
+    init_model_methods: function (data = NULL, seed = 1, verbose = FALSE, quiet = FALSE) 
     initialize: function (runset) 
     inv_metric: function (matrix = TRUE) 
     latent_dynamics_files: function (include_failed = FALSE) 
@@ -622,17 +746,17 @@ slot in <code>Private</code> is no longer empty.</p>
     sampler_diagnostics: function (inc_warmup = FALSE, format = getOption("cmdstanr_draws_format", 
     save_config_files: function (dir = ".", basename = NULL, timestamp = TRUE, random = TRUE) 
     save_data_file: function (dir = ".", basename = NULL, timestamp = TRUE, random = TRUE) 
-    save_latent_dynamics_files: function (dir = ".", basename = NULL, timestamp = TRUE, random = TRUE) 
+    save_latent_dynamics_files: function (dir = ".", basename = NULL, timestamp = TRUE, random = TRUE, 
     save_metric_files: function (dir = ".", basename = NULL, timestamp = TRUE, random = TRUE) 
     save_object: function (file, format = c("rds", "qs2"), ...) 
-    save_output_files: function (dir = ".", basename = NULL, timestamp = TRUE, random = TRUE) 
+    save_output_files: function (dir = ".", basename = NULL, timestamp = TRUE, random = TRUE, 
     save_profile_files: function (dir = ".", basename = NULL, timestamp = TRUE, random = TRUE) 
     summary: function (variables = NULL, ...) 
     time: function () 
     unconstrain_draws: function (files = NULL, draws = NULL, format = getOption("cmdstanr_draws_format", 
     unconstrain_variables: function (variables) 
-    variable_skeleton: function (transformed_parameters = TRUE, generated_quantities = TRUE) 
   Private:
+    csv_files_: function () 
     draws_: -8.3185164 -6.7572693 -6.9317365 -6.7620212 -6.826149 -6 ...
     init_: NULL
     inv_metric_: list
@@ -656,7 +780,7 @@ already been read in).</p>
 <p>Internally, the <code><a href="../reference/read_cmdstan_csv.html">read_cmdstan_csv()</a></code> function is used to
 read the CmdStan CSV files into R. This function is exposed to users, so
 you can also call it directly.</p>
-<div class="sourceCode" id="cb59"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb66"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># see ?read_cmdstan_csv for info on optional arguments controlling</span></span>
 <span><span class="co"># what information is read in</span></span>
 <span><span class="va">csv_contents</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/read_cmdstan_csv.html">read_cmdstan_csv</a></span><span class="op">(</span><span class="va">fit</span><span class="op">$</span><span class="fu">output_files</span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span>
@@ -666,7 +790,7 @@ you can also call it directly.</p>
   ..$ stan_version_major  : num 2
   ..$ stan_version_minor  : num 40
   ..$ stan_version_patch  : num 0
-  ..$ start_datetime      : chr "2026-12-14 18:48:29 UTC"
+  ..$ start_datetime      : chr "2026-12-17 20:04:31 UTC"
   ..$ method              : chr "sample"
   ..$ save_warmup         : int 0
   ..$ thin                : num 1
@@ -687,13 +811,13 @@ you can also call it directly.</p>
   ..$ seed                : num 31749990
   ..$ refresh             : num 100
   ..$ sig_figs            : num 8
-  ..$ profile_file        : chr "/tmp/RtmpAhgrLH/bernoulli-397d7122ef52-profile-202612141848-01-2c7085.csv"
+  ..$ profile_file        : chr "/tmp/RtmpWfqL7J/bernoulli-profile-202612172004-01-2c6ac0.csv"
   ..$ save_cmdstan_config : int 0
   ..$ stanc_version       : chr "stanc3 v2.40.0"
   ..$ sampler_diagnostics : chr [1:6] "accept_stat__" "stepsize__" "treedepth__" "n_leapfrog__" ...
   ..$ variables           : chr [1:2] "lp__" "theta"
   ..$ step_size_adaptation: num [1:4] 0.906 0.89 0.942 1.225
-  ..$ model_name          : chr "bernoulli_397d7122ef52_model"
+  ..$ model_name          : chr "bernoulli_model"
   ..$ adapt_engaged       : int 1
   ..$ adapt_delta         : num 0.8
   ..$ max_treedepth       : num 10
@@ -703,9 +827,9 @@ you can also call it directly.</p>
   ..$ threads_per_chain   : num 1
   ..$ time                :'data.frame':    4 obs. of  4 variables:
   .. ..$ chain_id: num [1:4] 1 2 3 4
-  .. ..$ warmup  : num [1:4] 0.003 0.003 0.003 0.003
-  .. ..$ sampling: num [1:4] 0.005 0.005 0.005 0.005
-  .. ..$ total   : num [1:4] 0.008 0.008 0.008 0.008
+  .. ..$ warmup  : num [1:4] 0.001 0.001 0.001 0.001
+  .. ..$ sampling: num [1:4] 0.002 0.003 0.002 0.002
+  .. ..$ total   : num [1:4] 0.003 0.004 0.003 0.003
   ..$ stan_variable_sizes :List of 2
   .. ..$ lp__ : num 1
   .. ..$ theta: num 1
@@ -715,9 +839,9 @@ you can also call it directly.</p>
   ..$ total : int NA
   ..$ chains:'data.frame':  4 obs. of  4 variables:
   .. ..$ chain_id: num [1:4] 1 2 3 4
-  .. ..$ warmup  : num [1:4] 0.003 0.003 0.003 0.003
-  .. ..$ sampling: num [1:4] 0.005 0.005 0.005 0.005
-  .. ..$ total   : num [1:4] 0.008 0.008 0.008 0.008
+  .. ..$ warmup  : num [1:4] 0.001 0.001 0.001 0.001
+  .. ..$ sampling: num [1:4] 0.002 0.003 0.002 0.002
+  .. ..$ total   : num [1:4] 0.003 0.004 0.003 0.003
  $ inv_metric                     :List of 4
   ..$ 1: num 0.544
   ..$ 2: num 0.559
@@ -746,7 +870,7 @@ you can also call it directly.</p>
 </h3>
 <p>If you need to manually create fitted model objects from CmdStan CSV
 files use <code><a href="../reference/read_cmdstan_csv.html">as_cmdstan_fit()</a></code>.</p>
-<div class="sourceCode" id="cb61"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb68"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">fit2</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/read_cmdstan_csv.html">as_cmdstan_fit</a></span><span class="op">(</span><span class="va">fit</span><span class="op">$</span><span class="fu">output_files</span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <p>This is pointless in our case since we have the original
 <code>fit</code> object, but this function can be used to create fitted
@@ -763,15 +887,15 @@ hood by Stan’s implementation of dynamic Hamiltonian Monte Carlo.</p>
 <p>CmdStanR does not yet provide a special method for processing these
 files but they can be read into R using R’s standard CSV reading
 functions.</p>
-<div class="sourceCode" id="cb62"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb69"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="va">mod</span><span class="op">$</span><span class="fu">sample</span><span class="op">(</span>data <span class="op">=</span> <span class="va">data_list</span>, save_latent_dynamics <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
-<div class="sourceCode" id="cb63"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb70"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">fit</span><span class="op">$</span><span class="fu">latent_dynamics_files</span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<pre><code>[1] "/tmp/RtmpAhgrLH/bernoulli-397d7122ef52-diagnostic-202612141848-01-05730a.csv"
-[2] "/tmp/RtmpAhgrLH/bernoulli-397d7122ef52-diagnostic-202612141848-02-05730a.csv"
-[3] "/tmp/RtmpAhgrLH/bernoulli-397d7122ef52-diagnostic-202612141848-03-05730a.csv"
-[4] "/tmp/RtmpAhgrLH/bernoulli-397d7122ef52-diagnostic-202612141848-04-05730a.csv"</code></pre>
-<div class="sourceCode" id="cb65"><pre class="downlit sourceCode r">
+<pre><code>[1] "/tmp/RtmpWfqL7J/bernoulli-diagnostic-202612172004-01-056d45.csv"
+[2] "/tmp/RtmpWfqL7J/bernoulli-diagnostic-202612172004-02-056d45.csv"
+[3] "/tmp/RtmpWfqL7J/bernoulli-diagnostic-202612172004-03-056d45.csv"
+[4] "/tmp/RtmpWfqL7J/bernoulli-diagnostic-202612172004-04-056d45.csv"</code></pre>
+<div class="sourceCode" id="cb72"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># read one of the files in</span></span>
 <span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu">utils</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv</a></span><span class="op">(</span><span class="va">fit</span><span class="op">$</span><span class="fu">latent_dynamics_files</span><span class="op">(</span><span class="op">)</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span>, comment.char <span class="op">=</span> <span class="st">"#"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span></code></pre></div>
@@ -796,7 +920,7 @@ functions.</p>
 <code>energy__</code> are also provided by
 <code>fit$sampler_diagnostics()</code>, but there are several columns
 unique to the latent dynamics file.</p>
-<div class="sourceCode" id="cb67"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb74"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">x</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"theta"</span>, <span class="st">"p_theta"</span>, <span class="st">"g_theta"</span><span class="op">)</span><span class="op">]</span><span class="op">)</span></span></code></pre></div>
 <pre><code>       theta    p_theta    g_theta
 1 -0.6338942  0.4400416  1.1595367
@@ -833,8 +957,8 @@ installation from source. Installation-time compilation builds
 executables on the installing system so they can be reused without
 recompilation at runtime. This is different from including compiled
 executables in the source package: compiled artifacts are generally not
-portable across platforms, and <a href="https://cran.r-project.org/web/packages/policies.html#Source-packages" class="external-link">CRAN
-source packages may not contain binary executable code</a>.</p>
+portable across platforms, and <a href="https://cran.r-project.org/web/packages/policies.html" class="external-link">CRAN source
+packages may not contain binary executable code</a>.</p>
 <p>The <a href="https://wlandau.github.io/instantiate/" class="external-link"><code>instantiate</code></a>
 package provides a current workflow for installation-time compilation.
 See the <code>instantiate</code> documentation for requirements,
@@ -848,22 +972,24 @@ more information on how CmdStan is called internally and to see more
 information printed when compiling or running models. This can be
 enabled for an entire R session by setting the option
 <code>"cmdstanr_verbose"</code> to <code>TRUE</code>.</p>
-<div class="sourceCode" id="cb69"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb76"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/options.html" class="external-link">options</a></span><span class="op">(</span>cmdstanr_verbose <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">mod</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/cmdstan_model.html">cmdstan_model</a></span><span class="op">(</span><span class="va">stan_file</span>, force_recompile <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
-<pre><code>Running make /tmp/RtmpAhgrLH/model-397d58b73013 \
-  'STANCFLAGS +=  --name=bernoulli-397d7122ef52_model'
+<pre><code>Recompiling:
+  - `force_recompile = TRUE` was supplied</code></pre>
+<pre><code>Running make /tmp/RtmpWfqL7J/model-33b87a1b925b \
+  'STANCFLAGS +=  --name=bernoulli_model --filename-in-msg=/tmp/RtmpWfqL7J/bernoulli.stan'
 
 --- Translating Stan model to C++ code ---
-bin/stanc --name=bernoulli-397d7122ef52_model --o=/tmp/RtmpAhgrLH/model-397d58b73013.hpp /tmp/RtmpAhgrLH/model-397d58b73013.stan
+bin/stanc --name=bernoulli_model --filename-in-msg=/tmp/RtmpWfqL7J/bernoulli.stan --o=/tmp/RtmpWfqL7J/model-33b87a1b925b.hpp /tmp/RtmpWfqL7J/model-33b87a1b925b.stan
 
 --- Compiling C++ code ---
-g++ -Wno-deprecated-declarations -std=c++17 -pthread -D_REENTRANT -Wno-sign-compare -Wno-ignored-attributes -Wno-class-memaccess      -isystem stan/lib/stan_math/lib/tbb_2020.3/include    -O3 -I src -I stan/src -I stan/lib/rapidjson_1.1.0/ -I lib/CLI11-1.9.1/ -I stan/lib/stan_math/ -isystem stan/lib/stan_math/lib/eigen_5.0.1 -isystem stan/lib/stan_math/lib/boost_1.87.0 -isystem stan/lib/stan_math/lib/sundials_6.1.1/include -isystem stan/lib/stan_math/lib/sundials_6.1.1/src/sundials    -DBOOST_DISABLE_ASSERTS          -c -Wno-ignored-attributes   -x c++ -o /tmp/RtmpAhgrLH/model-397d58b73013.o /tmp/RtmpAhgrLH/model-397d58b73013.hpp
+g++ -Wno-deprecated-declarations -std=c++17 -pthread -D_REENTRANT -Wno-sign-compare -Wno-ignored-attributes -Wno-class-memaccess      -isystem stan/lib/stan_math/lib/tbb_2020.3/include    -O3 -I src -I stan/src -I stan/lib/rapidjson_1.1.0/ -I lib/CLI11-1.9.1/ -I stan/lib/stan_math/ -isystem stan/lib/stan_math/lib/eigen_5.0.1 -isystem stan/lib/stan_math/lib/boost_1.87.0 -isystem stan/lib/stan_math/lib/sundials_6.1.1/include -isystem stan/lib/stan_math/lib/sundials_6.1.1/src/sundials    -DBOOST_DISABLE_ASSERTS          -c -Wno-ignored-attributes   -x c++ -o /tmp/RtmpWfqL7J/model-33b87a1b925b.o /tmp/RtmpWfqL7J/model-33b87a1b925b.hpp
 
 --- Linking model ---
-g++ -Wno-deprecated-declarations -std=c++17 -pthread -D_REENTRANT -Wno-sign-compare -Wno-ignored-attributes -Wno-class-memaccess      -isystem stan/lib/stan_math/lib/tbb_2020.3/include    -O3 -I src -I stan/src -I stan/lib/rapidjson_1.1.0/ -I lib/CLI11-1.9.1/ -I stan/lib/stan_math/ -isystem stan/lib/stan_math/lib/eigen_5.0.1 -isystem stan/lib/stan_math/lib/boost_1.87.0 -isystem stan/lib/stan_math/lib/sundials_6.1.1/include -isystem stan/lib/stan_math/lib/sundials_6.1.1/src/sundials    -DBOOST_DISABLE_ASSERTS               -Wl,-L,"/home/runner/.cmdstan/cmdstan-2.40.0/stan/lib/stan_math/lib/tbb"   -Wl,-rpath,"/home/runner/.cmdstan/cmdstan-2.40.0/stan/lib/stan_math/lib/tbb"      /tmp/RtmpAhgrLH/model-397d58b73013.o src/cmdstan/main.o       -ltbb   stan/lib/stan_math/lib/sundials_6.1.1/lib/libsundials_nvecserial.a stan/lib/stan_math/lib/sundials_6.1.1/lib/libsundials_cvodes.a stan/lib/stan_math/lib/sundials_6.1.1/lib/libsundials_idas.a stan/lib/stan_math/lib/sundials_6.1.1/lib/libsundials_kinsol.a  stan/lib/stan_math/lib/tbb/libtbb.so.2 -o /tmp/RtmpAhgrLH/model-397d58b73013
-rm /tmp/RtmpAhgrLH/model-397d58b73013.o /tmp/RtmpAhgrLH/model-397d58b73013.hpp
+g++ -Wno-deprecated-declarations -std=c++17 -pthread -D_REENTRANT -Wno-sign-compare -Wno-ignored-attributes -Wno-class-memaccess      -isystem stan/lib/stan_math/lib/tbb_2020.3/include    -O3 -I src -I stan/src -I stan/lib/rapidjson_1.1.0/ -I lib/CLI11-1.9.1/ -I stan/lib/stan_math/ -isystem stan/lib/stan_math/lib/eigen_5.0.1 -isystem stan/lib/stan_math/lib/boost_1.87.0 -isystem stan/lib/stan_math/lib/sundials_6.1.1/include -isystem stan/lib/stan_math/lib/sundials_6.1.1/src/sundials    -DBOOST_DISABLE_ASSERTS               -Wl,-L,"/home/runner/.cmdstan/cmdstan-2.40.0/stan/lib/stan_math/lib/tbb"   -Wl,-rpath,"/home/runner/.cmdstan/cmdstan-2.40.0/stan/lib/stan_math/lib/tbb"      /tmp/RtmpWfqL7J/model-33b87a1b925b.o src/cmdstan/main.o       -ltbb   stan/lib/stan_math/lib/sundials_6.1.1/lib/libsundials_nvecserial.a stan/lib/stan_math/lib/sundials_6.1.1/lib/libsundials_cvodes.a stan/lib/stan_math/lib/sundials_6.1.1/lib/libsundials_idas.a stan/lib/stan_math/lib/sundials_6.1.1/lib/libsundials_kinsol.a  stan/lib/stan_math/lib/tbb/libtbb.so.2 -o /tmp/RtmpWfqL7J/model-33b87a1b925b
+rm /tmp/RtmpWfqL7J/model-33b87a1b925b.hpp /tmp/RtmpWfqL7J/model-33b87a1b925b.o
 stan_version_major = 2
 stan_version_minor = 40
 stan_version_patch = 0
@@ -871,7 +997,7 @@ STAN_THREADS=false
 STAN_MPI=false
 STAN_OPENCL=false
 STAN_NO_RANGE_CHECKS=false</code></pre>
-<div class="sourceCode" id="cb71"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb79"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="va">mod</span><span class="op">$</span><span class="fu">sample</span><span class="op">(</span></span>
 <span>  data <span class="op">=</span> <span class="va">data_list</span>,</span>
 <span>  chains <span class="op">=</span> <span class="fl">1</span>,</span>
@@ -880,10 +1006,10 @@ STAN_NO_RANGE_CHECKS=false</code></pre>
 <span><span class="op">)</span></span></code></pre></div>
 <pre><code>Running MCMC with 1 chain...
 
-Running ./bernoulli-397d7122ef52 'id=1' random 'seed=1376020223' data \
-  'file=/tmp/RtmpAhgrLH/standata-397d1470819.json' output \
-  'file=/tmp/RtmpAhgrLH/bernoulli-397d7122ef52-202612141848-01-1e14d7.csv' \
-  'profile_file=/tmp/RtmpAhgrLH/bernoulli-397d7122ef52-profile-202612141848-01-3dccb2.csv' \
+Running ./bernoulli 'id=1' random 'seed=1376020223' data \
+  'file=/tmp/RtmpWfqL7J/standata-33b84edb44d3.json' output \
+  'file=/tmp/RtmpWfqL7J/bernoulli-202612172004-01-1e0f12.csv' \
+  'profile_file=/tmp/RtmpWfqL7J/bernoulli-profile-202612172004-01-3dc6ed.csv' \
   'save_cmdstan_config=0' 'method=sample' 'num_samples=100' 'num_warmup=100' \
   'save_warmup=0' 'algorithm=hmc' 'engine=nuts' adapt 'engaged=1' \
   'save_metric=0'
@@ -915,20 +1041,20 @@ Chain 1         stepsize_jitter = 0 (Default)
 Chain 1     num_chains = 1 (Default) 
 Chain 1 id = 1 (Default) 
 Chain 1 data 
-Chain 1   file = /tmp/RtmpAhgrLH/standata-397d1470819.json 
+Chain 1   file = /tmp/RtmpWfqL7J/standata-33b84edb44d3.json 
 Chain 1 init = 2 (Default) 
 Chain 1 random 
 Chain 1   seed = 1376020223 
 Chain 1 output 
-Chain 1   file = /tmp/RtmpAhgrLH/bernoulli-397d7122ef52-202612141848-01-1e14d7.csv 
+Chain 1   file = /tmp/RtmpWfqL7J/bernoulli-202612172004-01-1e0f12.csv 
 Chain 1   diagnostic_file =  (Default) 
 Chain 1   refresh = 100 (Default) 
 Chain 1   sig_figs = 8 (Default) 
-Chain 1   profile_file = /tmp/RtmpAhgrLH/bernoulli-397d7122ef52-profile-202612141848-01-3dccb2.csv 
+Chain 1   profile_file = /tmp/RtmpWfqL7J/bernoulli-profile-202612172004-01-3dc6ed.csv 
 Chain 1   save_cmdstan_config = false (Default) 
 Chain 1 num_threads = 1 (Default) 
-Chain 1 Gradient evaluation took 2e-06 seconds 
-Chain 1 1000 transitions using 10 leapfrog steps per transition would take 0.02 seconds. 
+Chain 1 Gradient evaluation took 3e-06 seconds 
+Chain 1 1000 transitions using 10 leapfrog steps per transition would take 0.03 seconds. 
 Chain 1 Adjust your expectations accordingly! 
 Chain 1 WARNING: There aren't enough warmup iterations to fit the 
 Chain 1          three stages of adaptation as currently configured. 

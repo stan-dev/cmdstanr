@@ -23,7 +23,7 @@ should typically be followed by calling rebuild_cmdstan().
 The check_cmdstan_toolchain() function attempts to check for the required
 C++ toolchain. It is called internally by install_cmdstan() but can also
 be called directly by the user.
-CmdStan versions older than 2.35.0 are no longer supported. If you need
+CmdStan versions older than 2.37.0 are no longer supported. If you need
 to work with an older CmdStan version we recommend installing an older
 CmdStanR release from GitHub."><meta property="og:description" content="The install_cmdstan() function attempts to download and
 install the latest release of CmdStan.
@@ -48,7 +48,7 @@ should typically be followed by calling rebuild_cmdstan().
 The check_cmdstan_toolchain() function attempts to check for the required
 C++ toolchain. It is called internally by install_cmdstan() but can also
 be called directly by the user.
-CmdStan versions older than 2.35.0 are no longer supported. If you need
+CmdStan versions older than 2.37.0 are no longer supported. If you need
 to work with an older CmdStan version we recommend installing an older
 CmdStanR release from GitHub."><meta property="og:image" content="https://mc-stan.org/cmdstanr/pr/1348/logo.svg"><meta name="robots" content="noindex"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -65,7 +65,7 @@ CmdStanR release from GitHub."><meta property="og:image" content="https://mc-sta
       cmdstanr
     </a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Unreleased version">0.9.0.9002</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">1.0.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -138,7 +138,7 @@ should typically be followed by calling <code>rebuild_cmdstan()</code>.</p>
 <p>The <code>check_cmdstan_toolchain()</code> function attempts to check for the required
 C++ toolchain. It is called internally by <code>install_cmdstan()</code> but can also
 be called directly by the user.</p>
-<p><strong>CmdStan versions older than 2.35.0 are no longer supported.</strong> If you need
+<p><strong>CmdStan versions older than 2.37.0 are no longer supported.</strong> If you need
 to work with an older CmdStan version we recommend installing an older
 CmdStanR release from GitHub.</p>
     </div>
@@ -203,14 +203,16 @@ If <code>TRUE</code> only errors will be printed.</p></dd>
 <dt id="arg-overwrite">overwrite<a class="anchor" aria-label="anchor" href="#arg-overwrite"></a></dt>
 <dd><p>(logical) Should CmdStan still be downloaded and installed
 even if an installation of the same version is found in <code>dir</code>? The default
-is <code>FALSE</code>, in which case an informative error is thrown instead of
-overwriting the user's installation.</p></dd>
+is <code>FALSE</code>, in which case the existing installation is left as it is,
+with a warning.</p></dd>
 
 
 <dt id="arg-timeout">timeout<a class="anchor" aria-label="anchor" href="#arg-timeout"></a></dt>
-<dd><p>(positive real) Timeout (in seconds) for the build stage of
-the installation. The default is 1200 seconds for <code>install_cmdstan()</code> and
-600 seconds for <code>rebuild_cmdstan()</code>.</p></dd>
+<dd><p>(positive real) Time limit (in seconds) for each stage of
+the installation. For <code>install_cmdstan()</code> the stages are the download of
+the CmdStan archive, the build of CmdStan and the build of the example
+model, and the default is 1200 seconds. For <code>rebuild_cmdstan()</code> the only
+stage is the build and the default is 600 seconds.</p></dd>
 
 
 <dt id="arg-version">version<a class="anchor" aria-label="anchor" href="#arg-version"></a></dt>
@@ -223,21 +225,25 @@ is <code>NULL</code>, which downloads the latest stable release from
 <dd><p>(string) The URL for the specific CmdStan release or
 release candidate to install. See <a href="https://github.com/stan-dev/cmdstan/releases" class="external-link">https://github.com/stan-dev/cmdstan/releases</a>.
 The URL should point to the tarball (<code>.tar.gz</code> file) itself, e.g.,
-<code>release_url="https://github.com/stan-dev/cmdstan/releases/download/v2.35.0/cmdstan-2.35.0.tar.gz"</code>.
+<code>release_url="https://github.com/stan-dev/cmdstan/releases/download/v2.37.0/cmdstan-2.37.0.tar.gz"</code>.
 If both <code>version</code> and <code>release_url</code> are specified then <code>version</code> will be used.</p></dd>
 
 
 <dt id="arg-release-file">release_file<a class="anchor" aria-label="anchor" href="#arg-release-file"></a></dt>
 <dd><p>(string) A file path to a CmdStan release tar.gz file
 downloaded from the releases page: <a href="https://github.com/stan-dev/cmdstan/releases" class="external-link">https://github.com/stan-dev/cmdstan/releases</a>.
-For example: <code>release_file="./cmdstan-2.35.0.tar.gz"</code>. If <code>release_file</code> is
+For example: <code>release_file="./cmdstan-2.37.0.tar.gz"</code>. If <code>release_file</code> is
 specified then both <code>release_url</code> and <code>version</code> will be ignored.</p></dd>
 
 
 <dt id="arg-cpp-options">cpp_options<a class="anchor" aria-label="anchor" href="#arg-cpp-options"></a></dt>
 <dd><p>(list) Any makefile flags/variables to be written to
-the <code>make/local</code> file. For example, <code>list("CXX" = "clang++")</code> will force
-the use of clang for compilation.</p></dd>
+the <code>make/local</code> file. For <code>install_cmdstan()</code> they are written before
+CmdStan is built, so no rebuild is needed. A named entry is written as an
+assignment, so <code>list(CXX = "clang++")</code> builds with clang, <code>TRUE</code> turns a
+switch on (<code>list(stan_threads = TRUE)</code> gives <code>STAN_THREADS=true</code>) and
+<code>FALSE</code> turns it off (<code>STAN_THREADS=</code>). An unnamed string is written as
+is, which is how a line like <code>"CXXFLAGS += -march=native"</code> goes in.</p></dd>
 
 
 <dt id="arg-check-toolchain">check_toolchain<a class="anchor" aria-label="anchor" href="#arg-check-toolchain"></a></dt>
@@ -248,7 +254,9 @@ default is <code>TRUE</code>.</p></dd>
 
 <dt id="arg-wsl">wsl<a class="anchor" aria-label="anchor" href="#arg-wsl"></a></dt>
 <dd><p>(logical) Should CmdStan be installed and run through the Windows
-Subsystem for Linux (WSL). The default is <code>FALSE</code>.</p></dd>
+Subsystem for Linux (WSL). The default is <code>FALSE</code>. With <code>wsl = TRUE</code>,
+models run inside the Linux distribution, where Smart App Control does
+not block them.</p></dd>
 
 
 <dt id="arg-copy-make-local">copy_make_local<a class="anchor" aria-label="anchor" href="#arg-copy-make-local"></a></dt>

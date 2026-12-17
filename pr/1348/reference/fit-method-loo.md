@@ -102,9 +102,9 @@ print(loo_result)
 #> Computed from 4000 by 100 log-likelihood matrix.
 #> 
 #>          Estimate  SE
-#> elpd_loo    -63.7 4.1
+#> elpd_loo    -63.6 4.1
 #> p_loo         3.9 0.5
-#> looic       127.4 8.2
+#> looic       127.2 8.3
 #> ------
 #> MCSE of elpd_loo is 0.0.
 #> MCSE and ESS estimates assume independent draws (r_eff=1).

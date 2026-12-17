@@ -7,8 +7,6 @@ used by a given inference method. The returned list uses CmdStanR-style
 argument names (e.g., `iter_sampling` instead of CmdStan's
 `num_samples`).
 
-The model must be compiled before calling this method.
-
 ## Usage
 
 ``` r
@@ -45,12 +43,13 @@ The Stan and CmdStan documentation:
   [mc-stan.org/docs/cmdstan-guide](https://mc-stan.org/docs/cmdstan-guide/)
 
 Other CmdStanModel methods:
+[`model-method-build_info`](https://mc-stan.org/cmdstanr/pr/1348/reference/model-method-build_info.md),
 [`model-method-check_syntax`](https://mc-stan.org/cmdstanr/pr/1348/reference/model-method-check_syntax.md),
-[`model-method-compile`](https://mc-stan.org/cmdstanr/pr/1348/reference/model-method-compile.md),
 [`model-method-diagnose`](https://mc-stan.org/cmdstanr/pr/1348/reference/model-method-diagnose.md),
 [`model-method-expose_functions`](https://mc-stan.org/cmdstanr/pr/1348/reference/model-method-expose_functions.md),
 [`model-method-format`](https://mc-stan.org/cmdstanr/pr/1348/reference/model-method-format.md),
 [`model-method-generate-quantities`](https://mc-stan.org/cmdstanr/pr/1348/reference/model-method-generate-quantities.md),
+[`model-method-is_current`](https://mc-stan.org/cmdstanr/pr/1348/reference/model-method-is_current.md),
 [`model-method-laplace`](https://mc-stan.org/cmdstanr/pr/1348/reference/model-method-laplace.md),
 [`model-method-model-info`](https://mc-stan.org/cmdstanr/pr/1348/reference/model-method-model-info.md),
 [`model-method-optimize`](https://mc-stan.org/cmdstanr/pr/1348/reference/model-method-optimize.md),

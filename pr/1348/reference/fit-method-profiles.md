@@ -65,35 +65,35 @@ fit <- mod_mcmc$sample(data = data, seed = 123, refresh = 0)
 fit$profiles()
 #> [[1]]
 #>         name       thread_id  total_time forward_time reverse_time chain_stack
-#> 1         gq 135785947572096 0.000213695  0.000213695  0.000000000           0
-#> 2 likelihood 135785947572096 0.000766219  0.000536174  0.000230045        6721
+#> 1         gq 131652578383744 0.000093032   9.3032e-05  0.000000000           0
+#> 2 likelihood 131652578383744 0.000493887   3.3761e-04  0.000156277        6721
 #>   no_chain_stack autodiff_calls no_autodiff_calls
 #> 1              0              0              1000
 #> 2           6721           6721                 1
 #> 
 #> [[2]]
 #>         name       thread_id  total_time forward_time reverse_time chain_stack
-#> 1 likelihood 131227427026816 0.000732648  0.000512069  0.000220579        6792
-#> 2         gq 131227427026816 0.000170268  0.000170268  0.000000000           0
+#> 1 likelihood 125446801676160 0.000500206  0.000341195  0.000159011        6792
+#> 2         gq 125446801676160 0.000092784  0.000092784  0.000000000           0
 #>   no_chain_stack autodiff_calls no_autodiff_calls
 #> 1           6792           6792                 1
 #> 2              0              0              1000
 #> 
 #> [[3]]
 #>         name       thread_id  total_time forward_time reverse_time chain_stack
-#> 1 likelihood 127197225797504 0.000807597  0.000566749  0.000240848        7427
-#> 2         gq 127197225797504 0.000149954  0.000149954  0.000000000           0
+#> 1         gq 140349978130304 0.000096658  0.000096658  0.000000000           0
+#> 2 likelihood 140349978130304 0.000558042  0.000380293  0.000177749        7427
 #>   no_chain_stack autodiff_calls no_autodiff_calls
-#> 1           7427           7427                 1
-#> 2              0              0              1000
+#> 1              0              0              1000
+#> 2           7427           7427                 1
 #> 
 #> [[4]]
 #>         name       thread_id  total_time forward_time reverse_time chain_stack
-#> 1 likelihood 123295446550400 0.000817867  0.000591472  0.000226395        6929
-#> 2         gq 123295446550400 0.000154380  0.000154380  0.000000000           0
+#> 1         gq 129897249724288 0.000097799   9.7799e-05  0.000000000           0
+#> 2 likelihood 129897249724288 0.000513917   3.5145e-04  0.000162467        6929
 #>   no_chain_stack autodiff_calls no_autodiff_calls
-#> 1           6929           6929                 1
-#> 2              0              0              1000
+#> 1              0              0              1000
+#> 2           6929           6929                 1
 #> 
 # }
 ```

@@ -36,7 +36,7 @@
       cmdstanr
     </a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Unreleased version">0.9.0.9002</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">1.0.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -242,13 +242,13 @@ document’s cache directory.</p>
 <div class="section level2">
 <h2 id="running-interactively">Running interactively<a class="anchor" aria-label="anchor" href="#running-interactively"></a>
 </h2>
-<p>When running chunks interactively in RStudio (e.g. when using <a href="https://bookdown.org/yihui/rmarkdown/notebook.html" class="external-link">R
-Notebooks</a>), it has been observed that the built-in, RStan-based
-engine is used for <code>stan</code> chunks even when CmdStanR’s engine
-has been registered in the session as the engine for <code>stan</code>.
-As a workaround, when running chunks <em>interactively</em>, it is
-recommended to use the <code>override = FALSE</code> option and change
-<code>stan</code> chunks to be <code>cmdstan</code> chunks.</p>
+<p>When running chunks interactively in RStudio (e.g. when using <a href="https://pkg.yihui.org/rmarkdown-book/notebook" class="external-link">R Notebooks</a>),
+it has been observed that the built-in, RStan-based engine is used for
+<code>stan</code> chunks even when CmdStanR’s engine has been registered
+in the session as the engine for <code>stan</code>. As a workaround,
+when running chunks <em>interactively</em>, it is recommended to use the
+<code>override = FALSE</code> option and change <code>stan</code> chunks
+to be <code>cmdstan</code> chunks.</p>
 <p>Do not worry: if the template you use supports syntax highlighting
 for the Stan language, that syntax highlighting will be applied to
 <code>cmdstan</code> chunks when the document is knit/rendered.</p>

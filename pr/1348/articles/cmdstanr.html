@@ -36,7 +36,7 @@
       cmdstanr
     </a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Unreleased version">0.9.0.9002</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">1.0.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -107,8 +107,8 @@ Rok Češnovar, and Andrew Johnson</h4>
 <div class="section level2">
 <h2 id="introduction">Introduction<a class="anchor" aria-label="anchor" href="#introduction"></a>
 </h2>
-<p>CmdStanR (Command Stan R) is a lightweight interface to <a href="https://mc-stan.org/" class="external-link">Stan</a> for R users that provides an
-alternative to the traditional <a href="https://mc-stan.org/rstan/" class="external-link">RStan</a> interface. See the <a href="#comparison-with-rstan"><em>Comparison with RStan</em></a> section
+<p>CmdStanR (Command Stan R) is an interface to <a href="https://mc-stan.org/" class="external-link">Stan</a> for R users and an alternative to
+the <a href="https://mc-stan.org/rstan/" class="external-link">RStan</a> interface. See the <a href="#comparison-with-rstan"><em>Comparison with RStan</em></a> section
 later in this vignette for more details on how the two interfaces
 differ.</p>
 <p>Using CmdStanR requires installing the <strong>cmdstanr</strong> R
@@ -129,7 +129,7 @@ to use later in examples.</p>
 <div class="section level2">
 <h2 id="installing-cmdstan">Installing CmdStan<a class="anchor" aria-label="anchor" href="#installing-cmdstan"></a>
 </h2>
-<p>CmdStanR requires a working installation of version 2.35 or later of
+<p>CmdStanR requires a working installation of version 2.37 or later of
 <a href="https://mc-stan.org/users/interfaces/cmdstan.html" class="external-link">CmdStan</a>,
 the command line interface to Stan. If you don’t have CmdStan installed,
 CmdStanR can install it for you, assuming you have a suitable C++
@@ -161,7 +161,7 @@ installation is not located in the default directory that would have
 been used by <code><a href="../reference/install_cmdstan.html">install_cmdstan()</a></code> (see #2).</p></li>
 <li><p>If no environment variable is found when loaded but any directory
 in the form <code>".cmdstan/cmdstan-[version]"</code>, for example
-<code>".cmdstan/cmdstan-2.35.0"</code>, exists in the user’s home
+<code>".cmdstan/cmdstan-2.37.0"</code>, exists in the user’s home
 directory (<code>Sys.getenv("HOME")</code>, <em>not</em> the current
 working directory) then the path to the CmdStan with the largest version
 number will be set as the path to CmdStan for the R session. This is the
@@ -478,7 +478,7 @@ warning messages we’ll use one of the CmdStanR example models that
 suffers from divergences.</p>
 <div class="sourceCode" id="cb41"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">fit_with_warning</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/cmdstanr_example.html">cmdstanr_example</a></span><span class="op">(</span><span class="st">"schools"</span><span class="op">)</span></span></code></pre></div>
-<pre><code>Warning: 106 of 4000 (3.0%) transitions ended with a divergence.
+<pre><code>Warning: 106 of 4000 (2.6%) transitions ended with a divergence.
 See https://mc-stan.org/misc/warnings for details.</code></pre>
 <pre><code>Warning: 1 of 4 chains had an E-BFMI less than 0.3.
 See https://mc-stan.org/misc/warnings for details.</code></pre>
@@ -487,7 +487,7 @@ regenerate this warning message later using
 <code>fit_with_warning$diagnostic_summary()</code>.</p>
 <div class="sourceCode" id="cb44"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">diagnostics</span> <span class="op">&lt;-</span> <span class="va">fit_with_warning</span><span class="op">$</span><span class="fu">diagnostic_summary</span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<pre><code>Warning: 106 of 4000 (3.0%) transitions ended with a divergence.
+<pre><code>Warning: 106 of 4000 (2.6%) transitions ended with a divergence.
 See https://mc-stan.org/misc/warnings for details.</code></pre>
 <pre><code>Warning: 1 of 4 chains had an E-BFMI less than 0.3.
 See https://mc-stan.org/misc/warnings for details.</code></pre>
@@ -638,8 +638,8 @@ EXPERIMENTAL ALGORITHM:
   This procedure has not been thoroughly tested and may be unstable 
   or buggy. The interface is subject to change. 
 ------------------------------------------------------------ 
-Gradient evaluation took 2e-06 seconds 
-1000 transitions using 10 leapfrog steps per transition would take 0.02 seconds. 
+Gradient evaluation took 3e-06 seconds 
+1000 transitions using 10 leapfrog steps per transition would take 0.03 seconds. 
 Adjust your expectations accordingly! 
 Begin eta adaptation. 
 Iteration:   1 / 250 [  0%]  (Adaptation) 
@@ -749,8 +749,8 @@ example.</p>
 </h2>
 <p>The <a href="https://mc-stan.org/cmdstanr/reference/fit-method-save_object.html" class="external-link"><code>$save_object()</code></a>
 method provided by CmdStanR is the most convenient way to save a fitted
-model object to disk and ensure that all of the contents are available
-when reading the object back into R. By default,
+model object to disk and ensure that all of the draws and diagnostics
+are available when reading the object back into R. By default,
 <code>fit$save_object()</code> will use the <code>RDS</code> format to
 save the object. The saved object can then be read back into R using
 <code><a href="https://rdrr.io/r/base/readRDS.html" class="external-link">readRDS()</a></code>.</p>
@@ -761,7 +761,7 @@ save the object. The saved object can then be read back into R using
 <p>But if your model object is large, then
 <code>fit$save_object()</code> can take a long time if saving in the
 default RDS format. For large objects, we recommend using the much
-faster <a href="https://github.com/traversc/qs2" class="external-link"><code>qs2</code></a>
+faster <a href="https://github.com/qsbase/qs2" class="external-link"><code>qs2</code></a>
 format. The saved object can then be read back into R using
 <code><a href="https://rdrr.io/pkg/qs2/man/qs_read.html" class="external-link">qs2::qs_read()</a></code>.</p>
 <div class="sourceCode" id="cb80"><pre class="downlit sourceCode r">

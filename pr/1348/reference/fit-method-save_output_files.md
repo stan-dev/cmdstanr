@@ -2,12 +2,12 @@
 
 Fitted model objects returned directly by a
 [`CmdStanModel`](https://mc-stan.org/cmdstanr/pr/1348/reference/CmdStanModel.md)
-method have methods for saving (moving to a specified location) files
-created by CmdStanR, including CmdStan output CSV files and input data
-files. These methods move the files from their current location
-(possibly the temporary directory) to a user-specified location. **The
-paths stored in the fitted model object will also be updated to point to
-the new file locations.**
+method have methods for saving files created by CmdStanR, including
+CmdStan output CSV files and input data files. These methods move the
+CSV files from their current location (possibly the temporary directory)
+to a user-specified location, and copy the data file. **The paths stored
+in the fitted model object will also be updated to point to the new file
+locations.**
 
 The versions without the `save_` prefix (e.g., `$output_files()`) return
 the current file paths without moving any files.
@@ -23,13 +23,20 @@ documentation for details.
 ## Usage
 
 ``` r
-save_output_files(dir = ".", basename = NULL, timestamp = TRUE, random = TRUE)
+save_output_files(
+  dir = ".",
+  basename = NULL,
+  timestamp = TRUE,
+  random = TRUE,
+  compress = NULL
+)
 
 save_latent_dynamics_files(
   dir = ".",
   basename = NULL,
   timestamp = TRUE,
-  random = TRUE
+  random = TRUE,
+  compress = NULL
 )
 
 save_profile_files(dir = ".", basename = NULL, timestamp = TRUE, random = TRUE)
@@ -74,6 +81,13 @@ metric_files(include_failed = FALSE)
   (logical) Should a six-character random hexadecimal suffix be added to
   the file name(s)? Defaults to `TRUE`. See **Details**.
 
+- compress:
+
+  (string) Compression for the saved CSV files: `"none"`, `"gzip"`, or
+  `"bzip2"`. If `NULL` (the default), the files keep their current
+  compression. Only applies to `$save_output_files()` and
+  `$save_latent_dynamics_files()`.
+
 - include_failed:
 
   (logical) Should CmdStan runs that failed also be included? The
@@ -93,7 +107,8 @@ file paths without moving any files.
 ## Details
 
 For `$save_output_files()` the files moved to `dir` will have names of
-the form `basename-timestamp-id-random.csv`, where
+the form `basename-timestamp-id-random.csv` (`.csv.gz` or `.csv.bz2` if
+compressed), where
 
 - `basename` is the user's provided `basename` argument or, if `NULL`,
   the model name;
@@ -106,9 +121,9 @@ the form `basename-timestamp-id-random.csv`, where
 - `random` contains six random hexadecimal characters.
 
 `$save_latent_dynamics_files()` uses the pattern
-`basename-diagnostic-timestamp-id-random.csv`. The
-`$latent_dynamics_files()` and `$save_latent_dynamics_files()` methods
-apply only to
+`basename-diagnostic-timestamp-id-random.csv` (`.csv.gz` or `.csv.bz2`
+if compressed). The `$latent_dynamics_files()` and
+`$save_latent_dynamics_files()` methods apply only to
 [`CmdStanMCMC`](https://mc-stan.org/cmdstanr/pr/1348/reference/CmdStanMCMC.md)
 and
 [`CmdStanVB`](https://mc-stan.org/cmdstanr/pr/1348/reference/CmdStanVB.md)
@@ -127,7 +142,8 @@ objects created with `save_latent_dynamics = TRUE`.
 
 `$save_data_file()` uses the pattern `basename-timestamp-random.ext`,
 where `.ext` is the original data file extension. No `id` is included
-because even with multiple MCMC chains the data file is the same.
+because even with multiple MCMC chains the data file is the same. The
+original file is left in place.
 
 ## Examples
 
@@ -135,10 +151,10 @@ because even with multiple MCMC chains the data file is the same.
 # \dontrun{
 fit <- cmdstanr_example()
 fit$output_files()
-#> [1] "/tmp/RtmpDEJ3pc/logistic-202612141842-01-74a311.csv"
-#> [2] "/tmp/RtmpDEJ3pc/logistic-202612141842-02-74a311.csv"
-#> [3] "/tmp/RtmpDEJ3pc/logistic-202612141842-03-74a311.csv"
-#> [4] "/tmp/RtmpDEJ3pc/logistic-202612141842-04-74a311.csv"
+#> [1] "/tmp/RtmpAwp3G5/logistic-202612172001-01-98a97b.csv"
+#> [2] "/tmp/RtmpAwp3G5/logistic-202612172001-02-98a97b.csv"
+#> [3] "/tmp/RtmpAwp3G5/logistic-202612172001-03-98a97b.csv"
+#> [4] "/tmp/RtmpAwp3G5/logistic-202612172001-04-98a97b.csv"
 fit$data_file()
 #> [1] "/home/runner/work/_temp/Library/cmdstanr/logistic.data.json"
 
@@ -146,21 +162,21 @@ fit$data_file()
 my_dir <- tempdir()
 fit$save_output_files(dir = my_dir, basename = "banana")
 #> Moved 4 files and set internal paths to new locations:
-#> - /tmp/RtmpDEJ3pc/banana-202612141842-01-5470c8.csv
-#> - /tmp/RtmpDEJ3pc/banana-202612141842-02-5470c8.csv
-#> - /tmp/RtmpDEJ3pc/banana-202612141842-03-5470c8.csv
-#> - /tmp/RtmpDEJ3pc/banana-202612141842-04-5470c8.csv
+#> - /tmp/RtmpAwp3G5/banana-202612172001-01-90ad2d.csv
+#> - /tmp/RtmpAwp3G5/banana-202612172001-02-90ad2d.csv
+#> - /tmp/RtmpAwp3G5/banana-202612172001-03-90ad2d.csv
+#> - /tmp/RtmpAwp3G5/banana-202612172001-04-90ad2d.csv
 fit$save_output_files(dir = my_dir, basename = "tomato", timestamp = FALSE)
 #> Moved 4 files and set internal paths to new locations:
-#> - /tmp/RtmpDEJ3pc/tomato-01-1f45c7.csv
-#> - /tmp/RtmpDEJ3pc/tomato-02-1f45c7.csv
-#> - /tmp/RtmpDEJ3pc/tomato-03-1f45c7.csv
-#> - /tmp/RtmpDEJ3pc/tomato-04-1f45c7.csv
+#> - /tmp/RtmpAwp3G5/tomato-01-2119f6.csv
+#> - /tmp/RtmpAwp3G5/tomato-02-2119f6.csv
+#> - /tmp/RtmpAwp3G5/tomato-03-2119f6.csv
+#> - /tmp/RtmpAwp3G5/tomato-04-2119f6.csv
 fit$save_output_files(dir = my_dir, basename = "lettuce", timestamp = FALSE, random = FALSE)
 #> Moved 4 files and set internal paths to new locations:
-#> - /tmp/RtmpDEJ3pc/lettuce-01.csv
-#> - /tmp/RtmpDEJ3pc/lettuce-02.csv
-#> - /tmp/RtmpDEJ3pc/lettuce-03.csv
-#> - /tmp/RtmpDEJ3pc/lettuce-04.csv
+#> - /tmp/RtmpAwp3G5/lettuce-01.csv
+#> - /tmp/RtmpAwp3G5/lettuce-02.csv
+#> - /tmp/RtmpAwp3G5/lettuce-03.csv
+#> - /tmp/RtmpAwp3G5/lettuce-04.csv
 # }
 ```

@@ -46,7 +46,7 @@ MCMC algorithm are `"accept_stat__"`, `"stepsize__"`, `"treedepth__"`,
 fit <- cmdstanr_example("logistic")
 sampler_diagnostics <- fit$sampler_diagnostics()
 str(sampler_diagnostics)
-#>  'draws_array' num [1:1000, 1:4, 1:6] 0.991 0.776 0.978 0.949 0.954 ...
+#>  'draws_array' num [1:1000, 1:4, 1:6] 0.818 1 0.761 0.602 0.863 ...
 #>  - attr(*, "dimnames")=List of 3
 #>   ..$ iteration: chr [1:1000] "1" "2" "3" "4" ...
 #>   ..$ chain    : chr [1:4] "1" "2" "3" "4"
@@ -56,16 +56,16 @@ library(posterior)
 as_draws_df(sampler_diagnostics)
 #> # A draws_df: 1000 iterations, 4 chains, and 6 variables
 #>    accept_stat__ stepsize__ treedepth__ n_leapfrog__ divergent__ energy__
-#> 1           0.99       0.76           3            7           0       70
-#> 2           0.78       0.76           2            3           0       67
-#> 3           0.98       0.76           2            3           0       68
-#> 4           0.95       0.76           2            3           0       67
-#> 5           0.95       0.76           2            3           0       68
-#> 6           0.92       0.76           2            3           0       69
-#> 7           0.99       0.76           2            7           0       68
-#> 8           0.81       0.76           3            7           0       67
-#> 9           0.85       0.76           1            3           0       67
-#> 10          0.85       0.76           1            3           0       66
+#> 1           0.82        0.9           2            7           0       69
+#> 2           1.00        0.9           2            3           0       67
+#> 3           0.76        0.9           2            7           0       69
+#> 4           0.60        0.9           2            7           0       71
+#> 5           0.86        0.9           2            3           0       71
+#> 6           0.75        0.9           1            3           0       68
+#> 7           0.88        0.9           2            3           0       67
+#> 8           0.75        0.9           2            3           0       68
+#> 9           0.96        0.9           2            3           0       68
+#> 10          1.00        0.9           2            3           0       67
 #> # ... with 3990 more draws
 #> # ... hidden reserved variables {'.chain', '.iteration', '.draw'}
 
@@ -73,16 +73,16 @@ as_draws_df(sampler_diagnostics)
 fit$sampler_diagnostics(format = "df")
 #> # A draws_df: 1000 iterations, 4 chains, and 6 variables
 #>    accept_stat__ stepsize__ treedepth__ n_leapfrog__ divergent__ energy__
-#> 1           0.99       0.76           3            7           0       70
-#> 2           0.78       0.76           2            3           0       67
-#> 3           0.98       0.76           2            3           0       68
-#> 4           0.95       0.76           2            3           0       67
-#> 5           0.95       0.76           2            3           0       68
-#> 6           0.92       0.76           2            3           0       69
-#> 7           0.99       0.76           2            7           0       68
-#> 8           0.81       0.76           3            7           0       67
-#> 9           0.85       0.76           1            3           0       67
-#> 10          0.85       0.76           1            3           0       66
+#> 1           0.82        0.9           2            7           0       69
+#> 2           1.00        0.9           2            3           0       67
+#> 3           0.76        0.9           2            7           0       69
+#> 4           0.60        0.9           2            7           0       71
+#> 5           0.86        0.9           2            3           0       71
+#> 6           0.75        0.9           1            3           0       68
+#> 7           0.88        0.9           2            3           0       67
+#> 8           0.75        0.9           2            3           0       68
+#> 9           0.96        0.9           2            3           0       68
+#> 10          1.00        0.9           2            3           0       67
 #> # ... with 3990 more draws
 #> # ... hidden reserved variables {'.chain', '.iteration', '.draw'}
 # }

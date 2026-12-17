@@ -2,11 +2,11 @@
 
 ## Introduction
 
-CmdStanR (Command Stan R) is a lightweight interface to
-[Stan](https://mc-stan.org/) for R users that provides an alternative to
-the traditional [RStan](https://mc-stan.org/rstan/) interface. See the
-[*Comparison with RStan*](#comparison-with-rstan) section later in this
-vignette for more details on how the two interfaces differ.
+CmdStanR (Command Stan R) is an interface to
+[Stan](https://mc-stan.org/) for R users and an alternative to the
+[RStan](https://mc-stan.org/rstan/) interface. See the [*Comparison with
+RStan*](#comparison-with-rstan) section later in this vignette for more
+details on how the two interfaces differ.
 
 Using CmdStanR requires installing the **cmdstanr** R package and also
 CmdStan, the command line interface to Stan. First we install the R
@@ -31,7 +31,7 @@ color_scheme_set("brightblue")
 
 ## Installing CmdStan
 
-CmdStanR requires a working installation of version 2.35 or later of
+CmdStanR requires a working installation of version 2.37 or later of
 [CmdStan](https://mc-stan.org/users/interfaces/cmdstan.html), the
 command line interface to Stan. If you don’t have CmdStan installed,
 CmdStanR can install it for you, assuming you have a suitable C++
@@ -76,7 +76,7 @@ automate this to avoid having to manually set the path every session:
 
 2.  If no environment variable is found when loaded but any directory in
     the form `".cmdstan/cmdstan-[version]"`, for example
-    `".cmdstan/cmdstan-2.35.0"`, exists in the user’s home directory
+    `".cmdstan/cmdstan-2.37.0"`, exists in the user’s home directory
     (`Sys.getenv("HOME")`, *not* the current working directory) then the
     path to the CmdStan with the largest version number will be set as
     the path to CmdStan for the R session. This is the same as the
@@ -481,7 +481,7 @@ suffers from divergences.
 fit_with_warning <- cmdstanr_example("schools")
 ```
 
-    Warning: 106 of 4000 (3.0%) transitions ended with a divergence.
+    Warning: 106 of 4000 (2.6%) transitions ended with a divergence.
     See https://mc-stan.org/misc/warnings for details.
 
     Warning: 1 of 4 chains had an E-BFMI less than 0.3.
@@ -496,7 +496,7 @@ regenerate this warning message later using
 diagnostics <- fit_with_warning$diagnostic_summary()
 ```
 
-    Warning: 106 of 4000 (3.0%) transitions ended with a divergence.
+    Warning: 106 of 4000 (2.6%) transitions ended with a divergence.
     See https://mc-stan.org/misc/warnings for details.
 
     Warning: 1 of 4 chains had an E-BFMI less than 0.3.
@@ -691,8 +691,8 @@ fit_vb <- mod$variational(
       This procedure has not been thoroughly tested and may be unstable 
       or buggy. The interface is subject to change. 
     ------------------------------------------------------------ 
-    Gradient evaluation took 2e-06 seconds 
-    1000 transitions using 10 leapfrog steps per transition would take 0.02 seconds. 
+    Gradient evaluation took 3e-06 seconds 
+    1000 transitions using 10 leapfrog steps per transition would take 0.03 seconds. 
     Adjust your expectations accordingly! 
     Begin eta adaptation. 
     Iteration:   1 / 250 [  0%]  (Adaptation) 
@@ -835,10 +835,10 @@ example.
 The
 [`$save_object()`](https://mc-stan.org/cmdstanr/reference/fit-method-save_object.html)
 method provided by CmdStanR is the most convenient way to save a fitted
-model object to disk and ensure that all of the contents are available
-when reading the object back into R. By default, `fit$save_object()`
-will use the `RDS` format to save the object. The saved object can then
-be read back into R using
+model object to disk and ensure that all of the draws and diagnostics
+are available when reading the object back into R. By default,
+`fit$save_object()` will use the `RDS` format to save the object. The
+saved object can then be read back into R using
 [`readRDS()`](https://rdrr.io/r/base/readRDS.html).
 
 ``` r
@@ -850,7 +850,7 @@ fit2 <- readRDS("fit.RDS")
 
 But if your model object is large, then `fit$save_object()` can take a
 long time if saving in the default RDS format. For large objects, we
-recommend using the much faster [`qs2`](https://github.com/traversc/qs2)
+recommend using the much faster [`qs2`](https://github.com/qsbase/qs2)
 format. The saved object can then be read back into R using
 [`qs2::qs_read()`](https://rdrr.io/pkg/qs2/man/qs_read.html).
 

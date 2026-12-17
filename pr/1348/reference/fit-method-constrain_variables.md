@@ -31,8 +31,13 @@ constrain_variables(
 
 ## Value
 
-A named list of constrained parameter values and, if requested,
-transformed parameters and generated quantities.
+A named list with one element per variable. A scalar is a number, an
+indexed variable an array with its dimensions, a complex variable an R
+complex value, a tuple an unnamed list of its elements, and an array of
+tuples a list of those, with a `dim` when the array has more than one
+dimension. A zero-size variable has no columns in CmdStan's output and
+is omitted here, as it is from `$draws()`. A tuple element with no
+columns comes back as `numeric(0)`, whatever shape it was declared with.
 
 ## See also
 
@@ -40,7 +45,6 @@ transformed parameters and generated quantities.
 [`grad_log_prob()`](https://mc-stan.org/cmdstanr/pr/1348/reference/fit-method-grad_log_prob.md),
 [`unconstrain_variables()`](https://mc-stan.org/cmdstanr/pr/1348/reference/fit-method-unconstrain_variables.md),
 [`unconstrain_draws()`](https://mc-stan.org/cmdstanr/pr/1348/reference/fit-method-unconstrain_draws.md),
-[`variable_skeleton()`](https://mc-stan.org/cmdstanr/pr/1348/reference/fit-method-variable_skeleton.md),
 [`hessian()`](https://mc-stan.org/cmdstanr/pr/1348/reference/fit-method-hessian.md)
 
 ## Examples
@@ -102,7 +106,8 @@ fit_mcmc$constrain_variables(unconstrained_variables = c(0.5, 1.2, 1.1, 2.2))
 #>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
 #>       |                                ^
 #> ../tbb_2020.3/include/tbb/atomic.h:460:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   460 | __TBB_DECL_ATOMIC(unsigned long)
+#>   460 | __TBB_DECL_ATO
+#> MIC(unsigned long)
 #>       | ^~~~~~~~~~~~~~~~~
 #> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
 #>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
@@ -139,7 +144,8 @@ fit_mcmc$constrain_variables(unconstrained_variables = c(0.5, 1.2, 1.1, 2.2))
 #>       |                                ^
 #> ../tbb_2020.3/include/tbb/atomic.h:495:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
 #>   495 | __TBB_DECL_ATOMIC(unsigned short)
-#>       | ^~~~~~~~~~~~~~~~~
+#>       | ^~~~~~
+#> ~~~~~~~~~~~
 #> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
 #>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
 #>       |                                ^
@@ -198,7 +204,8 @@ fit_mcmc$constrain_variables(unconstrained_variables = c(0.5, 1.2, 1.1, 2.2))
 #>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
 #>       |                                ^
 #> ../tbb_2020.3/include/tbb/atomic.h:502:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   502 | __TBB_DECL_ATOMIC(wchar_t)
+#>   502 | __TBB_DECL_ATOMIC(wcha
+#> r_t)
 #>       | ^~~~~~~~~~~~~~~~~
 #> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
 #>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
@@ -257,8 +264,7 @@ fit_mcmc$constrain_variables(unconstrained_variables = c(0.5, 1.2, 1.1, 2.2))
 #>       | ^~~~~~~~~~~~~~~~~
 #> ../tbb_2020.3/include/tbb/internal/../atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
 #>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                
-#>                 ^
+#>       |                                ^
 #> ../tbb_2020.3/include/tbb/internal/../atomic.h:459:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
 #>   459 | __TBB_DECL_ATOMIC(long)
 #>       | ^~~~~~~~~~~~~~~~~
@@ -295,8 +301,7 @@ fit_mcmc$constrain_variables(unconstrained_variables = c(0.5, 1.2, 1.1, 2.2))
 #> ../tbb_2020.3/include/tbb/internal/../atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
 #>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
 #>       |                                ^
-#> ../tbb_2020.3/incl
-#> ude/tbb/internal/../atomic.h:492:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#> ../tbb_2020.3/include/tbb/internal/../atomic.h:492:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
 #>   492 | __TBB_DECL_ATOMIC(int)
 #>       | ^~~~~~~~~~~~~~~~~
 #> ../tbb_2020.3/include/tbb/internal/../atomic.h:437:32: note: remove the ‘< >’
@@ -344,8 +349,7 @@ fit_mcmc$constrain_variables(unconstrained_variables = c(0.5, 1.2, 1.1, 2.2))
 #> ../tbb_2020.3/include/tbb/internal/../atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
 #>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
 #>       |                                ^
-#> ../tbb_2020.3/include/tbb/internal/../atom
-#> ic.h:498:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#> ../tbb_2020.3/include/tbb/internal/../atomic.h:498:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
 #>   498 | __TBB_DECL_ATOMIC(signed char)
 #>       | ^~~~~~~~~~~~~~~~~
 #> ../tbb_2020.3/include/tbb/internal/../atomic.h:437:32: note: remove the ‘< >’
@@ -467,7 +471,8 @@ fit_mcmc$constrain_variables(unconstrained_variables = c(0.5, 1.2, 1.1, 2.2))
 #>       |                                ^
 #> ../tbb_2020.3/include/tbb/atomic.h:492:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
 #>   492 | __TBB_DECL_ATOMIC(int)
-#>       | ^~~~~~~~~~~~~~~~~
+#>      
+#>  | ^~~~~~~~~~~~~~~~~
 #> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
 #>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
 #>       |                                ^
@@ -503,7 +508,8 @@ fit_mcmc$constrain_variables(unconstrained_variables = c(0.5, 1.2, 1.1, 2.2))
 #>       |                                ^
 #> ../tbb_2020.3/include/tbb/atomic.h:497:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
 #>   497 | __TBB_DECL_ATOMIC(char)
-#>       | ^~~~~~~~~~~~~~~~~
+#>       | 
+#> ^~~~~~~~~~~~~~~~~
 #> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
 #>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
 #>       |                                ^
@@ -538,7 +544,8 @@ fit_mcmc$constrain_variables(unconstrained_variables = c(0.5, 1.2, 1.1, 2.2))
 #>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
 #>       |                                ^
 #> ../tbb_2020.3/include/tbb/atomic.h:502:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   502 | __TBB_DECL_ATOMIC(wchar_t)
+#>   502 | __TBB_DECL_ATOMIC(wcha
+#> r_t)
 #>       | ^~~~~~~~~~~~~~~~~
 #> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
 #>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
@@ -689,8 +696,7 @@ fit_mcmc$constrain_variables(unconstrained_variables = c(0.5, 1.2, 1.1, 2.2))
 #>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
 #>       |                                ^
 #> ../tbb_2020.3/include/tbb/atomic.h:502:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   502 | __TBB_DECL_ATOMIC(wcha
-#> r_t)
+#>   502 | __TBB_DECL_ATOMIC(wchar_t)
 #>       | ^~~~~~~~~~~~~~~~~
 #> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
 #>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
@@ -701,2045 +707,6 @@ fit_mcmc$constrain_variables(unconstrained_variables = c(0.5, 1.2, 1.1, 2.2))
 #> cc1plus: note: unrecognized command-line option ‘-Wno-unknown-warning-option’ may have been intended to silence earlier diagnostics
 #> In file included from ../tbb_2020.3/src/tbb/tbb_misc.h:22,
 #>                  from ../tbb_2020.3/src/tbb/cache_aligned_allocator.cpp:21:
-#> ../tbb_2020.3/include/tbb/atomic.h:422:24: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   422 |     constexpr atomic<T>(const atomic<T>& rhs): internal::atomic_impl<T>(rhs) {}
-#>       |                        ^
-#> ../tbb_2020.3/include/tbb/atomic.h:422:24: note: remove the ‘< >’
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:454:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   454 | __TBB_DECL_ATOMIC(__TBB_LONG_LONG)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:454:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   454 | __TBB_DECL_ATOMIC(__TBB_LONG_LONG)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:455:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   455 | __TBB_DECL_ATOMIC(unsigned __TBB_LONG_LONG)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:455:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   455 | __TBB_DECL_ATOMIC(unsigned __TBB_LONG_LONG)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:459:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   459 | __TBB_DECL_ATOMIC(long)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:459:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   459 | __TBB_DECL_ATOMIC(long)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:460:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   460 | __TBB_DECL_ATO
-#> MIC(unsigned long)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:460:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   460 | __TBB_DECL_ATOMIC(unsigned long)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:491:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   491 | __TBB_DECL_ATOMIC(unsigned)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:491:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   491 | __TBB_DECL_ATOMIC(unsigned)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:492:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   492 | __TBB_DECL_ATOMIC(int)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:492:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   492 | __TBB_DECL_ATOMIC(int)
-#>       | ^~~~~~~~~~~~~~~~~
-#> .
-#> ./tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:495:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   495 | __TBB_DECL_ATOMIC(unsigned short)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:495:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   495 | __TBB_DECL_ATOMIC(unsigned short)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:496:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   496 | __TBB_DECL_ATOMIC(short)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:496:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   496 | __TBB_DECL_ATOMIC(short)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:497:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   497 | __TBB_DECL_ATOMIC(char)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:497:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   497 | __TBB_DECL_ATOMIC(char)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:498:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   498 | __TBB_DECL_ATOMIC(signed char)
-#>       | ^~~~~~~~~~~~~
-#> ~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:498:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   498 | __TBB_DECL_ATOMIC(signed char)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:499:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   499 | __TBB_DECL_ATOMIC(unsigned char)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:499:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   499 | __TBB_DECL_ATOMIC(unsigned char)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:502:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   502 | __TBB_DECL_ATOMIC(wchar_t)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:502:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   502 | __TBB_DECL_ATOMIC(wchar_t)
-#>       | ^~~~~~~~~~~~~~~~~
-#> cc1plus: note: unrecognized command-line option ‘-Wno-unknown-warning-option’ may have been intended to silence earlier diagnostics
-#> In file included from ../tbb_2020.3/include/tbb/pipeline.h:23,
-#>                  from ../tbb_2020.3/src/tbb/pipeline.cpp:17:
-#> ../tbb_2020.3/include/tbb/atomic.h:422:24: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   422 |     constexpr atomic<T>(const atomic<T>& rhs): internal::atomic_impl<T>(rhs) {}
-#>       |                        ^
-#> ../tbb_2020.3/include/tbb/atomic.h:422:24: note: remove the ‘< >’
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:454:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   454 | __TBB_DECL_ATOMIC(__TBB_LONG_LONG)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:454:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   454 | __TBB_DECL_ATOMIC(__TBB_LONG_LONG)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:455:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   455 | __TBB_DECL_ATOMIC(unsigned __TBB_LONG_LONG)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:455:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   455 | __TBB_DECL_ATOMIC(unsigned __TBB_LONG_LONG)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:459:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   459 | __TBB_DECL_ATOMIC(long)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:459:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   459 | __TBB_DECL_ATOMIC(long)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:460:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   460 | __TBB_DECL_ATOMIC(unsigned long)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:460:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   460 | __TBB_DECL_ATOMIC(unsigned long)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:491:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   491 | __TBB_DECL_ATOMIC(unsigned)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:491:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   491 | __TBB_DECL_ATOMIC(unsigned)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:492:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   492 | __TBB_DECL_ATOMIC(int)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:492:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   492 | __TBB_DECL_ATOMIC(int)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:495:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   495 | __TBB_DECL_ATOMIC(unsigned short)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:495:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   495 | __TBB_DECL_ATOMIC(unsigned short)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:496:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   496 | __TBB_DECL_ATOMIC(short)
-#>       | ^~~
-#> ~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:496:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   496 | __TBB_DECL_ATOMIC(short)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:497:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   497 | __TBB_DECL_ATOMIC(char)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:497:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   497 | __TBB_DECL_ATOMIC(char)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:498:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   498 | __TBB_DECL_ATOMIC(signed char)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:498:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   498 | __TBB_DECL_ATOMIC(signed char)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: war
-#> ning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:499:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   499 | __TBB_DECL_ATOMIC(unsigned char)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:499:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   499 | __TBB_DECL_ATOMIC(unsigned char)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:502:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   502 | __TBB_DECL_ATOMIC(wchar_t)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:502:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   502 | __TBB_DECL_ATOMIC(wchar_t)
-#>       | ^~~~~~~~~~~~~~~~~
-#> cc1plus: note: unrecognized command-line option ‘-Wno-unknown-warning-option’ may have been intended to silence earlier diagnostics
-#> In file included from ../tbb_2020.3/include/tbb/queuing_mutex.h:24,
-#>                  from ../tbb_2020.3/src/tbb/queuing_mutex.cpp:17:
-#> ../tbb_2020.3/include/tbb/atomic.h:422:24: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   422 |     constexpr atomic<T>(const atomic<T>& rhs): internal::atomic_impl<T>(rhs) {}
-#>       |                        ^
-#> ../tbb_2020.3/include/tbb/atomic.h:422:24: note: remove the ‘< >’
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:454:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   454 | __TBB_DECL_ATOMIC(__TBB_LONG_LONG)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:454:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   454 | __TBB_DECL_ATOMIC(__TBB_LONG_LONG)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:455:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   455 | __TBB_DECL_ATOMIC(unsigned __TBB_LONG_LONG)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:455:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   455 | __TBB_DECL_ATOMIC(unsigned __TBB_LONG_LONG)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:459:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   459 | __TBB_DECL_ATOMIC(long)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:459:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   459 | __TBB_DECL_ATOMIC(long)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:460:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   460 | __TBB_DECL_ATOMIC(unsigned long)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:460:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   460 | __TBB_DECL_ATOMIC(unsigned long)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:491:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   491 | __TBB_DECL_ATOMIC(unsigned)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:491:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   491 | __TBB_DECL_ATOMIC(unsigned)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:492:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   492 | __TBB_DECL_ATOMIC(int)
-#>      
-#>  | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:492:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   492 | __TBB_DECL_ATOMIC(int)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:495:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   495 | __TBB_DECL_ATOMIC(unsigned short)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:495:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   495 | __TBB_DECL_ATOMIC(unsigned short)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:496:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   496 | __TBB_DECL_ATOMIC(short)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:496:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   496 | __TBB_DECL_ATOMIC(short)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:497:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   497 | __TBB_DECL_ATOMIC(char)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:497:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   497 | __TBB_DECL_ATOMIC(char)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:498:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   498 | __TBB_DECL_ATOMIC(signed char)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:498:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   498 | __TBB_DECL_ATOMIC(signed char)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:499:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   499 | __TBB_DECL_ATOMIC(unsigned char)
-#>       |
-#>  ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:499:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   499 | __TBB_DECL_ATOMIC(unsigned char)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:502:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   502 | __TBB_DECL_ATOMIC(wchar_t)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:502:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   502 | __TBB_DECL_ATOMIC(wchar_t)
-#>       | ^~~~~~~~~~~~~~~~~
-#> cc1plus: note: unrecognized command-line option ‘-Wno-unknown-warning-option’ may have been intended to silence earlier diagnostics
-#> In file included from ../tbb_2020.3/include/tbb/queuing_rw_mutex.h:24,
-#>                  from ../tbb_2020.3/src/tbb/queuing_rw_mutex.cpp:21:
-#> ../tbb_2020.3/include/tbb/atomic.h:422:24: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   422 |     constexpr atomic<T>(const atomic<T>& rhs): internal::atomic_impl<T>(rhs) {}
-#>       |                        ^
-#> ../tbb_2020.3/include/tbb/atomic.h:422:24: note: remove the ‘< >’
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:454:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   454 | __TBB_DECL_ATOMIC(__TBB_LONG_LONG)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:454:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   454 | __TBB_DECL_ATOMIC(__TBB_LONG_LONG)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:455:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   455 | __TBB_DECL_ATOMIC(unsigned __TBB_LONG_LONG)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:455:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   455 | __TBB_DECL_ATOMIC(unsigned __TBB_LONG_LONG)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:459:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   459 | __TBB_DECL_ATOMIC(long)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:459:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   459 | __TBB_DECL_ATOMIC(long)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:460:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   460 | __TBB_DECL_ATOMIC(unsigned long)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:460:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   460 | __TBB_DECL_ATOMIC(unsigned long)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:491:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   491 | __TBB_DECL_ATOMIC(unsigned)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:491:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   491 | __TBB_DECL_ATOMIC(unsigned)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:492:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   492 | __TBB_DECL_ATOMIC(int)
-#>      
-#>  | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:492:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   492 | __TBB_DECL_ATOMIC(int)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:495:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   495 | __TBB_DECL_ATOMIC(unsigned short)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:495:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   495 | __TBB_DECL_ATOMIC(unsigned short)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:496:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   496 | __TBB_DECL_ATOMIC(short)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:496:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   496 | __TBB_DECL_ATOMIC(short)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:497:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   497 | __TBB_DECL_ATOMIC(char)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:497:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   497 | __TBB_DECL_ATOMIC(char)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:498:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   498 | __TBB_DECL_ATOMIC(signed char)
-#>       | ^~~~~~~~~~~~~
-#> ~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:498:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   498 | __TBB_DECL_ATOMIC(signed char)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:499:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   499 | __TBB_DECL_ATOMIC(unsigned char)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:499:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   499 | __TBB_DECL_ATOMIC(unsigned char)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:502:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   502 | __TBB_DECL_ATOMIC(wchar_t)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:502:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   502 | __TBB_DECL_ATOMIC(wchar_t)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h: In instantiation of ‘tbb::atomic<T>& tbb::internal::as_atomic(T&) [with T = unsigned char]’:
-#> ../tbb_2020.3/src/tbb/queuing_rw_mutex.cpp:52:21:   required from here
-#>    52 |     return as_atomic(my_internal_lock).compare_and_swap<tbb::acquire>(ACQUIRED,RELEASED) == RELEASED;
-#>       |            ~~~~~~~~~^~~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:573:12: warning: casting ‘unsigned char’ to ‘tbb::atomic<unsigned char>&’ does not use ‘constexpr tbb::atomic<unsigned char>::atomic(unsigned char)’ [-Wcast-user-defined]
-#>   573 |     return (atomic<T>&)t;
-#>       |            ^~~~~~~~~~~~~
-#> cc1plus: note: unrecognized command-line option ‘-Wno-unknown-warning-option’ may have been intended to silence earlier diagnostics
-#> In file included from ../tbb_2020.3/include/tbb/tbb_thread.h:56,
-#>                  from ../tbb_2020.3/include/tbb/reader_writer_lock.h:34,
-#>                  from ../tbb_2020.3/src/tbb/reader_writer_lock.cpp:17:
-#> ../tbb_2020.3/include/tbb/atomic.h:422:24: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   422 |     constexpr atomic<T>(const atomic<T>& rhs): internal::atomic_impl<T>(rhs) {}
-#>       |                        ^
-#> ../tbb_2020.3/include/tbb/atomic.h:422:24: note: remove the ‘< >’
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:454:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   454 | __TBB_DECL_ATOMIC(__TBB_LONG_LONG)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:454:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   454 | __TBB_DECL_ATOMIC(__TBB_LONG_LONG)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:455:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   455 | __TBB_DECL_ATOMIC(unsigned __TBB_LONG_LONG)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:455:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   455 | __TBB_DECL_ATOMIC(unsigned __TBB_LONG_LONG)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:459:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   459 | __TBB_DECL_ATOMIC(long)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:459:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   459 | __TBB_DECL_ATOMIC(long)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:460:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   460 | __TBB_DECL_ATOMIC(unsigned long)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:460:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   460 | __TBB_DECL_ATOMIC(unsigned long)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:491:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   491 | __TBB_DECL_ATOMIC(unsigned)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:491:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   491 | __TBB_DECL_ATOMIC(unsigned)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:492:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   492 | __TBB_DECL_ATOMIC(int)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:492:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   492 | __TBB_DECL_ATOMIC(int)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:495:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   495 | __TBB_DECL_ATOMIC(unsigned short)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:495:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   495 | __TBB_DECL_ATOMIC(unsigned short)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:496:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   496 | __TBB_DECL_ATOMIC(short)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:496:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   496 | __TBB_DECL_ATOMIC(short)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:497:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   497 | __TBB_DECL_ATOMIC(char)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:497:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   497 | __TBB_DECL_ATOMIC(char)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:498:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   498 | __TBB_DECL_ATOMIC(signed char)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:498:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   498 | __TBB_DECL_ATOMIC(signed char)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:499:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   499 | __TBB_DECL_ATOMIC(unsigned char)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:499:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   499 | __TBB_DECL_ATOMIC(unsigned char)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:502:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   502 | __TBB_DECL_ATOMIC(wchar_t)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:502:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   502 | __TBB_DECL_ATOMIC(wchar_t)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h: In instantiation of ‘tbb::atomic<T>& tbb::internal::as_atomic(T&) [with T = long unsigned int]’:
-#> ../tbb_2020.3/include/tbb/tbb_thread.h:265:29:   required from here
-#>   265 |             return as_atomic(location.my_id).compare_and_swap(value.my_id, comparand.my_id);
-#>       |                    ~~~~~~~~~^~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:573:12: warning: casting ‘long unsigned int’ to ‘tbb::atomic<long unsigned int>&’ does not use ‘constexpr tbb::atomic<long unsigned int>::atomic(long unsigned int)’ [-Wcast-user-defined]
-#>   573 |     return (atomic<T>&)t;
-#>       |            ^~~~~~~~~~~~~
-#> cc1plus: note: unrecognized command-line option ‘-Wno-unknown-warning-option’ may have been intended to silence earlier diagnostics
-#> In file included from ../tbb_2020.3/include/tbb/tbb_profiling.h:123,
-#>                  from ../tbb_2020.3/include/tbb/spin_rw_mutex.h:22,
-#>                  from ../tbb_2020.3/src/tbb/spin_rw_mutex.cpp:17:
-#> ../tbb_2020.3/include/tbb/atomic.h:422:24: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   422 |     constexpr atomic<T>(const atomic<T>& rhs): internal::atomic_impl<T>(rhs) {}
-#>       |                        ^
-#> ../tbb_2020.3/include/tbb/atomic.h:422:24: note: remove the ‘< >’
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:454:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   454 | __TBB_DECL_ATOMIC(__TBB_LONG_LONG)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:454:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   454 | __TBB_DECL_ATOMIC(__TBB_LONG_LONG)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:455:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   455 | __TBB_DECL_ATOMIC(unsigned __TBB_LONG_LONG)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:455:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   455 | __TBB_DECL_ATOMIC(unsigned __TBB_LONG_LONG)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:459:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   459 | __TBB_DECL_ATOMIC(long)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:459:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   459 | __TBB_DECL_ATOMIC(long)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:460:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   460 | __TBB_DECL_ATOMIC(unsigned long)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:460:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   460 | __TBB_DECL_ATOMIC(unsigned long)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:491:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   491 | __TBB_DECL_ATOMIC(unsigned)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:491:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   491 | __TBB_DECL_ATOMIC(unsigned)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:492:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   492 | __TBB_DECL_ATOMIC(int)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:492:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   492 | __TBB_DECL_ATOMIC(int)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:495:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   495 | __TBB_DECL_ATOMIC(unsigned short)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:495:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   495 | __TBB_DECL_ATOMIC(unsigned short)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:496:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   496 | __TBB_DECL_ATOMIC(short)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:496:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   496 | __TBB_DECL_ATOMIC(short)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:497:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   497 | __TBB_DECL_ATOMIC(char)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:497:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   497 | __TBB_DECL_ATOMIC(char)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:498:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   498 | __TBB_DECL_ATOMIC(signed char)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:498:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   498 | __TBB_DECL_ATOMIC(signed char)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:499:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   499 | __TBB_DECL_ATOMIC(unsigned char)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:499:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   499 | __TBB_DECL_ATOMIC(unsigned char)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:502:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   502 | __TBB_DECL_ATOMIC(wchar_t)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:502:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   502 | __TBB_DECL_ATOMIC(wchar_t)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h: In instantiation of ‘tbb::atomic<T>& tbb::internal::as_atomic(T&) [with T = volatile long int]’:
-#> ../tbb_2020.3/src/tbb/spin_rw_mutex.cpp:33:36:   required from ‘T tbb::CAS(volatile T&, T, T) [with T = long int]’
-#>    33 |     return tbb::internal::as_atomic(addr).compare_and_swap( newv, oldv );
-#>       |            ~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~
-#> ../tbb_2020.3/src/tbb/spin_rw_mutex.cpp:43:20:   required from here
-#>    43 |             if( CAS(state, WRITER, s)==s )
-#>       |                 ~~~^~~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:573:12: warning: casting ‘volatile long int’ to ‘tbb::atomic<volatile long int>&’ does not use ‘constexpr tbb::atomic<T>::atomic(T) [with T = volatile long int]’ [-Wcast-user-defined]
-#>   573 |     return (atomic<T>&)t;
-#>       |            ^~~~~~~~~~~~~
-#> cc1plus: note: unrecognized command-line option ‘-Wno-unknown-warning-option’ may have been intended to silence earlier diagnostics
-#> In file included from ../tbb_2020.3/include/tbb/tbb_profiling.h:123,
-#>                  from ../tbb_2020.3/include/tbb/spin_rw_mutex.h:22,
-#>                  from ../tbb_2020.3/src/tbb/x86_rtm_rw_mutex.cpp:19:
-#> ../tbb_2020.3/include/tbb/atomic.h:422:24: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   422 |     constexpr atomic<T>(const atomic<T>& rhs): internal::atomic_impl<T>(rhs) {}
-#>       |                        ^
-#> ../tbb_2020.3/include/tbb/atomic.h:422:24: note: remove the ‘< >’
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:454:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   454 | __TBB_DECL_ATOMIC(__TBB_LONG_LONG)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:454:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   454 | __TBB_DECL_ATOMIC(__TBB_LONG_LONG)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:455:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   455 | __TBB_DECL_ATOMIC(unsigned __TBB_LONG_LONG)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:455:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   455 | __TBB_DECL_ATOMIC(unsigned __TBB_LONG_LONG)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:459:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   459 | __TBB_DECL_ATOMIC(long)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:459:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   459 | __TBB_DECL_ATOMIC(long)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:460:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   460 | __TBB_DECL_ATOMIC(unsigned long)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:460:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   460 | __TBB_DECL_ATOMIC(unsigned long)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:491:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   491 | __TBB_DECL_ATOMIC(unsigned)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:491:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   491 | __TBB_DECL_ATOMIC(unsigned)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:492:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   492 | __TBB_DECL_ATOMIC(int)
-#>      
-#>  | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:492:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   492 | __TBB_DECL_ATOMIC(int)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:495:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   495 | __TBB_DECL_ATOMIC(unsigned short)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:495:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   495 | __TBB_DECL_ATOMIC(unsigned short)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:496:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   496 | __TBB_DECL_ATOMIC(short)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:496:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   496 | __TBB_DECL_ATOMIC(short)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:497:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   497 | __TBB_DECL_ATOMIC(char)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:497:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   497 | __TBB_DECL_ATOMIC(char)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:498:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   498 | __TBB_DECL_ATOMIC(signed char)
-#>       | ^~~~~~~~~~~~~
-#> ~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:498:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   498 | __TBB_DECL_ATOMIC(signed char)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:499:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   499 | __TBB_DECL_ATOMIC(unsigned char)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:499:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   499 | __TBB_DECL_ATOMIC(unsigned char)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:502:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   502 | __TBB_DECL_ATOMIC(wchar_t)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:502:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   502 | __TBB_DECL_ATOMIC(wchar_t)
-#>       | ^~~~~~~~~~~~~~~~~
-#> cc1plus: note: unrecognized command-line option ‘-Wno-unknown-warning-option’ may have been intended to silence earlier diagnostics
-#> In file included from ../tbb_2020.3/include/tbb/tbb_profiling.h:123,
-#>                  from ../tbb_2020.3/include/tbb/spin_mutex.h:28,
-#>                  from ../tbb_2020.3/src/tbb/spin_mutex.cpp:18:
-#> ../tbb_2020.3/include/tbb/atomic.h:422:24: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   422 |     constexpr atomic<T>(const atomic<T>& rhs): internal::atomic_impl<T>(rhs) {}
-#>       |                        ^
-#> ../tbb_2020.3/include/tbb/atomic.h:422:24: note: remove the ‘< >’
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:454:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   454 | __TBB_DECL_ATOMIC(__TBB_LONG_LONG)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:454:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   454 | __TBB_DECL_ATOMIC(__TBB_LONG_LONG)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:455:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   455 | __TBB_DECL_ATOMIC(unsigned __TBB_LONG_LONG)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:455:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   455 | __TBB_DECL_ATOMIC(unsigned __TBB_LONG_LONG)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:459:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   459 | __TBB_DECL_ATOMIC(long)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:459:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   459 | __TBB_DECL_ATOMIC(long)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:460:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   460 | __TBB_DECL_ATOMIC(unsigned long)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:460:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   460 | __TBB_DECL_ATOMIC(unsigned long)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:491:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   491 | __TBB_DECL_ATOMIC(unsigned)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:491:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   491 | __TBB_DECL_ATOMIC(unsigned)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:492:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   492 | __TBB_DECL_ATOMIC(int)
-#>      
-#>  | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:492:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   492 | __TBB_DECL_ATOMIC(int)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:495:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   495 | __TBB_DECL_ATOMIC(unsigned short)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:495:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   495 | __TBB_DECL_ATOMIC(unsigned short)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:496:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   496 | __TBB_DECL_ATOMIC(short)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:496:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   496 | __TBB_DECL_ATOMIC(short)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:497:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   497 | __TBB_DECL_ATOMIC(char)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:497:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   497 | __TBB_DECL_ATOMIC(char)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:498:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   498 | __TBB_DECL_ATOMIC(signed char)
-#>       | ^~~~~~~~~~~~~
-#> ~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:498:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   498 | __TBB_DECL_ATOMIC(signed char)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:499:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   499 | __TBB_DECL_ATOMIC(unsigned char)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:499:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   499 | __TBB_DECL_ATOMIC(unsigned char)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:502:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   502 | __TBB_DECL_ATOMIC(wchar_t)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:502:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   502 | __TBB_DECL_ATOMIC(wchar_t)
-#>       | ^~~~~~~~~~~~~~~~~
-#> cc1plus: note: unrecognized command-line option ‘-Wno-unknown-warning-option’ may have been intended to silence earlier diagnostics
-#> In file included from ../tbb_2020.3/include/tbb/tbb_thread.h:56,
-#>                  from ../tbb_2020.3/include/tbb/critical_section.h:42,
-#>                  from ../tbb_2020.3/src/tbb/critical_section.cpp:17:
-#> ../tbb_2020.3/include/tbb/atomic.h:422:24: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   422 |     constexpr atomic<T>(const atomic<T>& rhs): internal::atomic_impl<T>(rhs) {}
-#>       |                        ^
-#> ../tbb_2020.3/include/tbb/atomic.h:422:24: note: remove the ‘< >’
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:454:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   454 | __TBB_DECL_ATOMIC(__TBB_LONG_LONG)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:454:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   454 | __TBB_DECL_ATOMIC(__TBB_LONG_LONG)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:455:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   455 | __TBB_DECL_ATOMIC(unsigned __TBB_LONG_LONG)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:455:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   455 | __TBB_DECL_ATOMIC(unsigned __TBB_LONG_LONG)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:459:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   459 | __TBB_DECL_ATOMIC(long)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:459:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   459 | __TBB_DECL_ATOMIC(long)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:460:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   460 | __TBB_DECL_ATOMIC(unsigned long)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:460:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   460 | __TBB_DECL_ATOMIC(unsigned long)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:491:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   491 | __TBB_DECL_ATOMIC(unsigned)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:491:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   491 | __TBB_DECL_ATOMIC(unsigned)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:492:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   492 | __TBB_DECL_ATOMIC(int)
-#>      
-#>  | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:492:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   492 | __TBB_DECL_ATOMIC(int)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:495:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   495 | __TBB_DECL_ATOMIC(unsigned short)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:495:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   495 | __TBB_DECL_ATOMIC(unsigned short)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:496:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   496 | __TBB_DECL_ATOMIC(short)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:496:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   496 | __TBB_DECL_ATOMIC(short)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:497:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   497 | __TBB_DECL_ATOMIC(char)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:497:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   497 | __TBB_DECL_ATOMIC(char)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:498:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   498 | __TBB_DECL_ATOMIC(signed char)
-#>       | ^~~~~~~~~~~~~
-#> ~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:498:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   498 | __TBB_DECL_ATOMIC(signed char)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:499:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   499 | __TBB_DECL_ATOMIC(unsigned char)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:499:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   499 | __TBB_DECL_ATOMIC(unsigned char)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:502:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   502 | __TBB_DECL_ATOMIC(wchar_t)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:502:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   502 | __TBB_DECL_ATOMIC(wchar_t)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h: In instantiation of ‘tbb::atomic<T>& tbb::internal::as_atomic(T&) [with T = long unsigned int]’:
-#> ../tbb_2020.3/include/tbb/tbb_thread.h:265:29:   required from here
-#>   265 |             return as_atomic(location.my_id).compare_and_swap(value.my_id, comparand.my_id);
-#>       |                    ~~~~~~~~~^~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:573:12: warning: casting ‘long unsigned int’ to ‘tbb::atomic<long unsigned int>&’ does not use ‘constexpr tbb::atomic<long unsigned int>::atomic(long unsigned int)’ [-Wcast-user-defined]
-#>   573 |     return (atomic<T>&)t;
-#>       |            ^~~~~~~~~~~~~
-#> cc1plus: note: unrecognized command-line option ‘-Wno-unknown-warning-option’ may have been intended to silence earlier diagnostics
-#> In file included from ../tbb_2020.3/include/tbb/tbb_profiling.h:123,
-#>                  from ../tbb_2020.3/include/tbb/mutex.h:43,
-#>                  from ../tbb_2020.3/src/tbb/mutex.cpp:20:
-#> ../tbb_2020.3/include/tbb/atomic.h:422:24: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   422 |     constexpr atomic<T>(const atomic<T>& rhs): internal::atomic_impl<T>(rhs) {}
-#>       |                        ^
-#> ../tbb_2020.3/include/tbb/atomic.h:422:24: note: remove the ‘< >’
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:454:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   454 | __TBB_DECL_ATOMIC(__TBB_LONG_LONG)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:454:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   454 | __TBB_DECL_ATOMIC(__TBB_LONG_LONG)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:455:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   455 | __TBB_DECL_ATOMIC(unsigned __TBB_LONG_LONG)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:455:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   455 | __TBB_DECL_ATOMIC(unsigned __TBB_LONG_LONG)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:459:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   459 | __TBB_DECL_ATOMIC(long)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:459:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   459 | __TBB_DECL_ATOMIC(long)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:460:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   460 | __TBB_DECL_ATOMIC(unsigned long)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:460:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   460 | __TBB_DECL_ATOMIC(unsigned long)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:491:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   491 | __TBB_DECL_ATOMIC(unsigned)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:491:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   491 | __TBB_DECL_ATOMIC(unsigned)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:492:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   492 | __TBB_DECL_ATOMIC(int)
-#>      
-#>  | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:492:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   492 | __TBB_DECL_ATOMIC(int)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:495:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   495 | __TBB_DECL_ATOMIC(unsigned short)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:495:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   495 | __TBB_DECL_ATOMIC(unsigned short)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:496:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   496 | __TBB_DECL_ATOMIC(short)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:496:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   496 | __TBB_DECL_ATOMIC(short)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:497:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   497 | __TBB_DECL_ATOMIC(char)
-#>       | 
-#> ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:497:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   497 | __TBB_DECL_ATOMIC(char)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:498:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   498 | __TBB_DECL_ATOMIC(signed char)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:498:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   498 | __TBB_DECL_ATOMIC(signed char)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:499:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   499 | __TBB_DECL_ATOMIC(unsigned char)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:499:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   499 | __TBB_DECL_ATOMIC(unsigned char)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:502:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   502 | __TBB_DECL_ATOMIC(wchar_t)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:502:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   502 | __TBB_DECL_ATOMIC(wchar_t)
-#>       | ^~~~~~~~~~~~~~~~~
-#> cc1plus: note: unrecognized command-line option ‘-Wno-unknown-warning-option’ may have been intended to silence earlier diagnostics
-#> In file included from ../tbb_2020.3/include/tbb/tbb_profiling.h:123,
-#>                  from ../tbb_2020.3/include/tbb/recursive_mutex.h:43,
-#>                  from ../tbb_2020.3/src/tbb/recursive_mutex.cpp:17:
-#> ../tbb_2020.3/include/tbb/atomic.h:422:24: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   422 |     constexpr atomic<T>(const atomic<T>& rhs): internal::atomic_impl<T>(rhs) {}
-#>       |                        ^
-#> ../tbb_2020.3/include/tbb/atomic.h:422:24: note: remove the ‘< >’
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:454:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   454 | __TBB_DECL_ATOMIC(__TBB_LONG_LONG)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:454:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   454 | __TBB_DECL_ATOMIC(__TBB_LONG_LONG)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:455:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   455 | __TBB_DECL_ATOMIC(unsigned __TBB_LONG_LONG)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:455:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   455 | __TBB_DECL_ATOMIC(unsigned __TBB_LONG_LONG)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:459:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   459 | __TBB_DECL_ATOMIC(long)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:459:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   459 | __TBB_DECL_ATOMIC(long)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:460:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   460 | __TBB_DECL_ATOMIC(unsigned long)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:460:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   460 | __TBB_DECL_ATOMIC(unsigned long)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:491:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   491 | __TBB_DECL_ATOMIC(unsigned)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:491:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   491 | __TBB_DECL_ATOMIC(unsigned)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:492:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   492 | __TBB_DECL_ATOMIC(int)
-#>      
-#>  | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:492:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   492 | __TBB_DECL_ATOMIC(int)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:495:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   495 | __TBB_DECL_ATOMIC(unsigned short)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:495:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   495 | __TBB_DECL_ATOMIC(unsigned short)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:496:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   496 | __TBB_DECL_ATOMIC(short)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:496:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   496 | __TBB_DECL_ATOMIC(short)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:497:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   497 | __TBB_DECL_ATOMIC(char)
-#>       | 
-#> ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:497:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   497 | __TBB_DECL_ATOMIC(char)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:498:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   498 | __TBB_DECL_ATOMIC(signed char)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:498:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   498 | __TBB_DECL_ATOMIC(signed char)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:499:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   499 | __TBB_DECL_ATOMIC(unsigned char)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:499:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   499 | __TBB_DECL_ATOMIC(unsigned char)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:502:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   502 | __TBB_DECL_ATOMIC(wchar_t)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:502:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   502 | __TBB_DECL_ATOMIC(wchar_t)
-#>       | ^~~~~~~~~~~~~~~~~
-#> cc1plus: note: unrecognized command-line option ‘-Wno-unknown-warning-option’ may have been intended to silence earlier diagnostics
-#> In file included from ../tbb_2020.3/include/tbb/compat/../tbb_profiling.h:123,
-#>                  from ../tbb_2020.3/include/tbb/compat/../mutex.h:43,
-#>                  from ../tbb_2020.3/include/tbb/compat/condition_variable:71,
-#>                  from ../tbb_2020.3/src/tbb/condition_variable.cpp:18:
-#> ../tbb_2020.3/include/tbb/compat/../atomic.h:422:24: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   422 |     constexpr atomic<T>(const atomic<T>& rhs): internal::atomic_impl<T>(rhs) {}
-#>       |                        ^
-#> ../tbb_2020.3/include/tbb/compat/../atomic.h:422:24: note: remove the ‘< >’
-#> ../tbb_2020.3/include/tbb/compat/../atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/compat/../atomic.h:454:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   454 | __TBB_DECL_ATOMIC(__TBB_LONG_LONG)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/compat/../atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/compat/../atomic.h:454:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   454 | __TBB_DECL_ATOMIC(__TBB_LONG_LONG)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/compat/../atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/compat/../atomic.h:455:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   455 | __TBB_DECL_ATOMIC(unsigned __TBB_LONG_LONG)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/compat/../atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/compat/../atomic.h:455:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   455 | __TBB_DECL_ATOMIC(unsigned __TBB_LONG_LONG)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/compat/../atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/compat/../atomic.h:459:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   459 | __TBB_DECL_ATOMIC(long)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/compat/../atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/compat/../atomic.h:459:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   459 | __TBB_DECL_ATOMIC(long)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/compat/../atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/compat/../atomic.h:460:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   460 | __TBB_DECL_ATOMIC(unsigned long)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/compat/../atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/compat/../atomic.h:460:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   460 | __TBB_DECL_ATOMIC(unsigned long)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/compat/../atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/compat/../atomic.h:491:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   491 | __TBB_DECL_ATOMIC(unsigned)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/compat/../atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/compat/../atomic.h:491:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   491 | __TBB_DECL_ATOMIC(unsigned)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/compat/../atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/compat/../atomic.h:492:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   492 | __TBB_DECL_ATOMIC(int)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/compat/../atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/compat/../atomic.h:492:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   492 | __TBB_DECL_ATOMIC(int)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/compat/../atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/compat/../atomic.h:495:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   495 | __TBB_DECL_ATOMIC(unsigned short)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/compat/../atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/compat/../atomic.h:495:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   495 | __TBB_DECL_ATOMIC(unsigned short)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/compat/../atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/compat/../atomic.h:496:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   496 | __TBB_DECL_ATOMIC(short)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/compat/../atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/compat/../atomic.h:496:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   496 | __TBB_DECL_ATOMIC(short)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/compat/../atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/compat/../atomic.h:497:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   497 | __TBB_DECL_ATOMIC(char)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/compat/../atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/compat/../atomic.h:497:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   497 | __TBB_DECL_ATOMIC(char)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/compat/../atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/compat/../atomic.h:498:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   498 | __TBB_DECL_ATOMIC(signed char)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/compat/../atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/compat/../atomic.h:498:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   498 | __TBB_DECL_ATOMIC(signed char)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/compat/../atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/compat/../atomic.h:499:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   499 | __TBB_DECL_ATOMIC(unsigned char)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/compat/../atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/compat/../atomic.h:499:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   499 | __TBB_DECL_ATOMIC(unsigned char)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/compat/../atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/compat/../atomic.h:502:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   502 | __TBB_DECL_ATOMIC(wchar_t)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/compat/../atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/compat/../atomic.h:502:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   502 | __TBB_DECL_ATOMIC(wchar_t)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/compat/../atomic.h: In instantiation of ‘tbb::atomic<T>& tbb::internal::as_atomic(T&) [with T = long unsigned int]’:
-#> ../tbb_2020.3/include/tbb/compat/../tbb_thread.h:265:29:   required from here
-#>   265 |             return as_atomic(location.my_id).compare_and_swap(value.my_id, comparand.my_id);
-#>       |                    ~~~~~~~~~^~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/compat/../atomic.h:573:12: warning: casting ‘long unsigned int’ to ‘tbb::atomic<long unsigned int>&’ does not use ‘constexpr tbb::atomic<long unsigned int>::atomic(long unsigned int)’ [-Wcast-user-defined]
-#>   573 |     return (atomic<T>&)t;
-#>       |            ^~~~~~~~~~~~~
-#> cc1plus: note: unrecognized command-line option ‘-Wno-unknown-warning-option’ may have been intended to silence earlier diagnostics
-#> In file included from ../tbb_2020.3/src/tbb/tbb_misc.h:22,
-#>                  from ../tbb_2020.3/src/tbb/tbb_thread.cpp:21:
-#> ../tbb_2020.3/include/tbb/atomic.h:422:24: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   422 |     constexpr atomic<T>(const atomic<T>& rhs): internal::atomic_impl<T>(rhs) {}
-#>       |                        ^
-#> ../tbb_2020.3/include/tbb/atomic.h:422:24: note: remove the ‘< >’
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:454:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   454 | __TBB_DECL_ATOMIC(__TBB_LONG_LONG)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:454:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   454 | __TBB_DECL_ATOMIC(__TBB_LONG_LONG)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:455:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   455 | __TBB_DECL_ATOMIC(unsigned __TBB_LONG_LONG)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:455:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   455 | __TBB_DECL_ATOMIC(unsigned __TBB_LONG_LONG)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:459:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   459 | __TBB_DECL_ATOMIC(long)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:459:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   459 | __TBB_DECL_ATOMIC(long)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:460:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   460 | __TBB_DECL_ATOMIC(unsigned long)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:460:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   460 | __TBB_DECL_ATOMIC(unsigned long)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:491:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   491 | __TBB_DECL_ATOMIC(unsigned)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:491:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   491 | __TBB_DECL_ATOMIC(unsigned)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:
-#> 437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:492:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   492 | __TBB_DECL_ATOMIC(int)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:492:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   492 | __TBB_DECL_ATOMIC(int)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:495:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   495 | __TBB_DECL_ATOMIC(unsigned short)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:495:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   495 | __TBB_DECL_ATOMIC(unsigned short)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:496:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   496 | __TBB_DECL_ATOMIC(short)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:496:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   496 | __TBB_DECL_ATOMIC(short)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:497:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   497 | __TBB_DECL_ATOMIC(char)
-#>       | 
-#> ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:497:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   497 | __TBB_DECL_ATOMIC(char)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:498:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   498 | __TBB_DECL_ATOMIC(signed char)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:498:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   498 | __TBB_DECL_ATOMIC(signed char)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:499:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   499 | __TBB_DECL_ATOMIC(unsigned char)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:499:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   499 | __TBB_DECL_ATOMIC(unsigned char)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:502:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   502 | __TBB_DECL_ATOMIC(wcha
-#> r_t)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
-#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
-#>       |                                ^
-#> ../tbb_2020.3/include/tbb/atomic.h:502:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   502 | __TBB_DECL_ATOMIC(wchar_t)
-#>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h: In instantiation of ‘tbb::atomic<T>& tbb::internal::as_atomic(T&) [with T = long unsigned int]’:
-#> ../tbb_2020.3/include/tbb/tbb_thread.h:265:29:   required from here
-#>   265 |             return as_atomic(location.my_id).compare_and_swap(value.my_id, comparand.my_id);
-#>       |                    ~~~~~~~~~^~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:573:12: warning: casting ‘long unsigned int’ to ‘tbb::atomic<long unsigned int>&’ does not use ‘constexpr tbb::atomic<long unsigned int>::atomic(long unsigned int)’ [-Wcast-user-defined]
-#>   573 |     return (atomic<T>&)t;
-#>       |            ^~~~~~~~~~~~~
-#> cc1plus: note: unrecognized command-line option ‘-Wno-unknown-warning-option’ may have been intended to silence earlier diagnostics
-#> In file included from ../tbb_2020.3/src/tbb/concurrent_monitor.h:21,
-#>                  from ../tbb_2020.3/src/tbb/concurrent_monitor.cpp:17:
 #> ../tbb_2020.3/include/tbb/atomic.h:422:24: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
 #>   422 |     constexpr atomic<T>(const atomic<T>& rhs): internal::atomic_impl<T>(rhs) {}
 #>       |                        ^
@@ -2892,8 +859,958 @@ fit_mcmc$constrain_variables(unconstrained_variables = c(0.5, 1.2, 1.1, 2.2))
 #>   502 | __TBB_DECL_ATOMIC(wchar_t)
 #>       | ^~~~~~~~~~~~~~~~~
 #> cc1plus: note: unrecognized command-line option ‘-Wno-unknown-warning-option’ may have been intended to silence earlier diagnostics
-#> In file included from ../tbb_2020.3/src/tbb/semaphore.h:20,
-#>                  from ../tbb_2020.3/src/tbb/semaphore.cpp:17:
+#> In file included from ../tbb_2020.3/include/tbb/pipeline.h:23,
+#>                  from ../tbb_2020.3/src/tbb/pipeline.cpp:17:
+#> ../tbb_2020.3/include/tbb/atomic.h:422:24: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   422 |     constexpr atomic<T>(const atomic<T>& rhs): internal::atomic_impl<T>(rhs) {}
+#>       |                        ^
+#> ../tbb_2020.3/include/tbb/atomic.h:422:24: note: remove the ‘< >’
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:454:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   454 | __TBB_DECL_ATOMIC(__TBB_LONG_LONG)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:454:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   454 | __TBB_DECL_ATOMIC(__TBB_LONG_LONG)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:455:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   455 | __TBB_DECL_ATOMIC(unsigned __TBB_LONG_LONG)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:455:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   455 | __TBB_DECL_ATOMIC(unsigned __TBB_LONG_LONG)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:459:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   459 | __TBB_DECL_ATOMIC(long)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:459:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   459 | __TBB_DECL_ATOMIC(long)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:460:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   460 | __TBB_DECL_ATO
+#> MIC(unsigned long)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:460:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   460 | __TBB_DECL_ATOMIC(unsigned long)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:491:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   491 | __TBB_DECL_ATOMIC(unsigned)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:491:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   491 | __TBB_DECL_ATOMIC(unsigned)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:492:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   492 | __TBB_DECL_ATOMIC(int)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:492:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   492 | __TBB_DECL_ATOMIC(int)
+#>       | ^~~~~~~~~~~~~~~~~
+#> .
+#> ./tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:495:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   495 | __TBB_DECL_ATOMIC(unsigned short)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:495:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   495 | __TBB_DECL_ATOMIC(unsigned short)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:496:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   496 | __TBB_DECL_ATOMIC(short)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:496:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   496 | __TBB_DECL_ATOMIC(short)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:497:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   497 | __TBB_DECL_ATOMIC(char)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:497:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   497 | __TBB_DECL_ATOMIC(char)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:498:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   498 | __TBB_DECL_ATOMIC(signed char)
+#>       | ^~~~~~~~~~~~~
+#> ~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:498:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   498 | __TBB_DECL_ATOMIC(signed char)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:499:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   499 | __TBB_DECL_ATOMIC(unsigned char)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:499:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   499 | __TBB_DECL_ATOMIC(unsigned char)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:502:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   502 | __TBB_DECL_ATOMIC(wchar_t)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:502:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   502 | __TBB_DECL_ATOMIC(wchar_t)
+#>       | ^~~~~~~~~~~~~~~~~
+#> cc1plus: note: unrecognized command-line option ‘-Wno-unknown-warning-option’ may have been intended to silence earlier diagnostics
+#> In file included from ../tbb_2020.3/include/tbb/queuing_mutex.h:24,
+#>                  from ../tbb_2020.3/src/tbb/queuing_mutex.cpp:17:
+#> ../tbb_2020.3/include/tbb/atomic.h:422:24: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   422 |     constexpr atomic<T>(const atomic<T>& rhs): internal::atomic_impl<T>(rhs) {}
+#>       |                        ^
+#> ../tbb_2020.3/include/tbb/atomic.h:422:24: note: remove the ‘< >’
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:454:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   454 | __TBB_DECL_ATOMIC(__TBB_LONG_LONG)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:454:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   454 | __TBB_DECL_ATOMIC(__TBB_LONG_LONG)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:455:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   455 | __TBB_DECL_ATOMIC(unsigned __TBB_LONG_LONG)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:455:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   455 | __TBB_DECL_ATOMIC(unsigned __TBB_LONG_LONG)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:459:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   459 | __TBB_DECL_ATOMIC(long)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:459:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   459 | __TBB_DECL_ATOMIC(long)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:460:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   460 | __TBB_DECL_ATO
+#> MIC(unsigned long)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:460:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   460 | __TBB_DECL_ATOMIC(unsigned long)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:491:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   491 | __TBB_DECL_ATOMIC(unsigned)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:491:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   491 | __TBB_DECL_ATOMIC(unsigned)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:492:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   492 | __TBB_DECL_ATOMIC(int)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:492:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   492 | __TBB_DECL_ATOMIC(int)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:495:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   495 | __TBB_DECL_ATOMIC(unsigned short)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:495:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   495 | __TBB_DECL_ATOMIC(unsigned short)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:496:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   496 | __TBB_DECL_ATOMIC(short)
+#>       | ^~~
+#> ~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:496:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   496 | __TBB_DECL_ATOMIC(short)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:497:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   497 | __TBB_DECL_ATOMIC(char)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:497:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   497 | __TBB_DECL_ATOMIC(char)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:498:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   498 | __TBB_DECL_ATOMIC(signed char)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:498:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   498 | __TBB_DECL_ATOMIC(signed char)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomi
+#> c.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:499:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   499 | __TBB_DECL_ATOMIC(unsigned char)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:499:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   499 | __TBB_DECL_ATOMIC(unsigned char)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:502:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   502 | __TBB_DECL_ATOMIC(wchar_t)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:502:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   502 | __TBB_DECL_ATOMIC(wchar_t)
+#>       | ^~~~~~~~~~~~~~~~~
+#> cc1plus: note: unrecognized command-line option ‘-Wno-unknown-warning-option’ may have been intended to silence earlier diagnostics
+#> In file included from ../tbb_2020.3/include/tbb/queuing_rw_mutex.h:24,
+#>                  from ../tbb_2020.3/src/tbb/queuing_rw_mutex.cpp:21:
+#> ../tbb_2020.3/include/tbb/atomic.h:422:24: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   422 |     constexpr atomic<T>(const atomic<T>& rhs): internal::atomic_impl<T>(rhs) {}
+#>       |                        ^
+#> ../tbb_2020.3/include/tbb/atomic.h:422:24: note: remove the ‘< >’
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:454:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   454 | __TBB_DECL_ATOMIC(__TBB_LONG_LONG)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:454:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   454 | __TBB_DECL_ATOMIC(__TBB_LONG_LONG)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:455:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   455 | __TBB_DECL_ATOMIC(unsigned __TBB_LONG_LONG)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:455:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   455 | __TBB_DECL_ATOMIC(unsigned __TBB_LONG_LONG)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:459:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   459 | __TBB_DECL_ATOMIC(long)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:459:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   459 | __TBB_DECL_ATOMIC(long)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:460:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   460 | __TBB_DECL_ATOMIC(unsigned long)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:460:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   460 | __TBB_DECL_ATOMIC(unsigned long)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:491:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   491 | __TBB_DECL_ATOMIC(unsigned)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:491:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   491 | __TBB_DECL_ATOMIC(unsigned)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:492:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   492 | __TBB_DECL_ATOMIC(int)
+#>      
+#>  | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:492:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   492 | __TBB_DECL_ATOMIC(int)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:495:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   495 | __TBB_DECL_ATOMIC(unsigned short)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:495:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   495 | __TBB_DECL_ATOMIC(unsigned short)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:496:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   496 | __TBB_DECL_ATOMIC(short)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:496:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   496 | __TBB_DECL_ATOMIC(short)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:497:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   497 | __TBB_DECL_ATOMIC(char)
+#>       | 
+#> ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:497:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   497 | __TBB_DECL_ATOMIC(char)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:498:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   498 | __TBB_DECL_ATOMIC(signed char)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:498:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   498 | __TBB_DECL_ATOMIC(signed char)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:499:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   499 | __TBB_DECL_ATOMIC(unsigned char)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:499:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   499 | __TBB_DECL_ATOMIC(unsigned char)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:502:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   502 | __TBB_DECL_ATOMIC(wchar_t)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:502:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   502 | __TBB_DECL_ATOMIC(wchar_t)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h: In instantiation of ‘tbb::atomic<T>& tbb::internal::as_atomic(T&) [with T = unsigned char]’:
+#> ../tbb_2020.3/src/tbb/queuing_rw_mutex.cpp:52:21:   required from here
+#>    52 |     return as_atomic(my_internal_lock).compare_and_swap<tbb::acquire>(ACQUIRED,RELEASED) == RELEASED;
+#>       |            ~~~~~~~~~^~~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:573:12: warning: casting ‘unsigned char’ to ‘tbb::atomic<unsigned char>&’ does not use ‘constexpr tbb::atomic<unsigned char>::atomic(unsigned char)’ [-Wcast-user-defined]
+#>   573 |     return (atomic<T>&)t;
+#>       |            ^~~~~~~~~~~~~
+#> cc1plus: note: unrecognized command-line option ‘-Wno-unknown-warning-option’ may have been intended to silence earlier diagnostics
+#> In file included from ../tbb_2020.3/include/tbb/tbb_thread.h:56,
+#>                  from ../tbb_2020.3/include/tbb/reader_writer_lock.h:34,
+#>                  from ../tbb_2020.3/src/tbb/reader_writer_lock.cpp:17:
+#> ../tbb_2020.3/include/tbb/atomic.h:422:24: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   422 |     constexpr atomic<T>(const atomic<T>& rhs): internal::atomic_impl<T>(rhs) {}
+#>       |                        ^
+#> ../tbb_2020.3/include/tbb/atomic.h:422:24: note: remove the ‘< >’
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:454:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   454 | __TBB_DECL_ATOMIC(__TBB_LONG_LONG)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:454:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   454 | __TBB_DECL_ATOMIC(__TBB_LONG_LONG)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:455:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   455 | __TBB_DECL_ATOMIC(unsigned __TBB_LONG_LONG)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:455:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   455 | __TBB_DECL_ATOMIC(unsigned __TBB_LONG_LONG)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:459:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   459 | __TBB_DECL_ATOMIC(long)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:459:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   459 | __TBB_DECL_ATOMIC(long)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:460:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   460 | __TBB_DECL_ATO
+#> MIC(unsigned long)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:460:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   460 | __TBB_DECL_ATOMIC(unsigned long)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:491:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   491 | __TBB_DECL_ATOMIC(unsigned)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:491:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   491 | __TBB_DECL_ATOMIC(unsigned)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:492:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   492 | __TBB_DECL_ATOMIC(int)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:492:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   492 | __TBB_DECL_ATOMIC(int)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:495:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   495 | __TBB_DECL_ATOMIC(unsigned short)
+#>       | ^~~~~~
+#> ~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:495:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   495 | __TBB_DECL_ATOMIC(unsigned short)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:496:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   496 | __TBB_DECL_ATOMIC(short)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:496:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   496 | __TBB_DECL_ATOMIC(short)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:497:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   497 | __TBB_DECL_ATOMIC(char)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:497:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   497 | __TBB_DECL_ATOMIC(char)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:43
+#> 7:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:498:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   498 | __TBB_DECL_ATOMIC(signed char)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:498:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   498 | __TBB_DECL_ATOMIC(signed char)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:499:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   499 | __TBB_DECL_ATOMIC(unsigned char)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:499:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   499 | __TBB_DECL_ATOMIC(unsigned char)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:502:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   502 | __TBB_DECL_ATOMIC(wchar_t)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:502:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   502 | __TBB_DECL_ATOMIC(wchar_t)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h: In instantiation of ‘tbb::atomic<T>& tbb::internal::as_atomic(T&) [with T = long unsigned int]’:
+#> ../tbb_2020.3/include/tbb/tbb_thread.h:265:29:   required from here
+#>   265 |             return as_atomic(location.my_id).compare_and_swap(value.my_id, comparand.my_id);
+#>       |                    ~~~~~~~~~^~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:573:12: warning: casting ‘long unsigned int’ to ‘tbb::atomic<long unsigned int>&’ does not use ‘constexpr tbb::atomic<long unsigned int>::atomic(long unsigned int)’ [-Wcast-user-defined]
+#>   573 |     return (atomic<T>&)t;
+#>       |            ^~~~~~~~~~~~~
+#> cc1plus: note: unrecognized command-line option ‘-Wno-unknown-warning-option’ may have been intended to silence earlier diagnostics
+#> In file included from ../tbb_2020.3/include/tbb/tbb_profiling.h:123,
+#>                  from ../tbb_2020.3/include/tbb/spin_rw_mutex.h:22,
+#>                  from ../tbb_2020.3/src/tbb/spin_rw_mutex.cpp:17:
+#> ../tbb_2020.3/include/tbb/atomic.h:422:24: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   422 |     constexpr atomic<T>(const atomic<T>& rhs): internal::atomic_impl<T>(rhs) {}
+#>       |                        ^
+#> ../tbb_2020.3/include/tbb/atomic.h:422:24: note: remove the ‘< >’
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:454:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   454 | __TBB_DECL_ATOMIC(__TBB_LONG_LONG)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:454:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   454 | __TBB_DECL_ATOMIC(__TBB_LONG_LONG)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:455:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   455 | __TBB_DECL_ATOMIC(unsigned __TBB_LONG_LONG)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:455:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   455 | __TBB_DECL_ATOMIC(unsigned __TBB_LONG_LONG)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:459:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   459 | __TBB_DECL_ATOMIC(long)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:459:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   459 | __TBB_DECL_ATOMIC(long)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:460:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   460 | __TBB_DECL_ATO
+#> MIC(unsigned long)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:460:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   460 | __TBB_DECL_ATOMIC(unsigned long)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:491:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   491 | __TBB_DECL_ATOMIC(unsigned)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:491:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   491 | __TBB_DECL_ATOMIC(unsigned)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:492:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   492 | __TBB_DECL_ATOMIC(int)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:492:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   492 | __TBB_DECL_ATOMIC(int)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:495:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   495 | __TBB_DECL_ATOMIC(unsigned short)
+#>       | ^~~~~~
+#> ~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:495:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   495 | __TBB_DECL_ATOMIC(unsigned short)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:496:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   496 | __TBB_DECL_ATOMIC(short)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:496:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   496 | __TBB_DECL_ATOMIC(short)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:497:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   497 | __TBB_DECL_ATOMIC(char)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:497:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   497 | __TBB_DECL_ATOMIC(char)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:498:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   498 | __TBB_DECL_ATOMIC(signed char)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:498:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   498 | __TBB_DECL_ATOMIC(signed char)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:499:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   499 | __TBB_DECL_ATOMIC(unsigned char)
+#>       |
+#>  ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:499:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   499 | __TBB_DECL_ATOMIC(unsigned char)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:502:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   502 | __TBB_DECL_ATOMIC(wchar_t)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:502:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   502 | __TBB_DECL_ATOMIC(wchar_t)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h: In instantiation of ‘tbb::atomic<T>& tbb::internal::as_atomic(T&) [with T = volatile long int]’:
+#> ../tbb_2020.3/src/tbb/spin_rw_mutex.cpp:33:36:   required from ‘T tbb::CAS(volatile T&, T, T) [with T = long int]’
+#>    33 |     return tbb::internal::as_atomic(addr).compare_and_swap( newv, oldv );
+#>       |            ~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~
+#> ../tbb_2020.3/src/tbb/spin_rw_mutex.cpp:43:20:   required from here
+#>    43 |             if( CAS(state, WRITER, s)==s )
+#>       |                 ~~~^~~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:573:12: warning: casting ‘volatile long int’ to ‘tbb::atomic<volatile long int>&’ does not use ‘constexpr tbb::atomic<T>::atomic(T) [with T = volatile long int]’ [-Wcast-user-defined]
+#>   573 |     return (atomic<T>&)t;
+#>       |            ^~~~~~~~~~~~~
+#> cc1plus: note: unrecognized command-line option ‘-Wno-unknown-warning-option’ may have been intended to silence earlier diagnostics
+#> In file included from ../tbb_2020.3/include/tbb/tbb_profiling.h:123,
+#>                  from ../tbb_2020.3/include/tbb/spin_rw_mutex.h:22,
+#>                  from ../tbb_2020.3/src/tbb/x86_rtm_rw_mutex.cpp:19:
+#> ../tbb_2020.3/include/tbb/atomic.h:422:24: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   422 |     constexpr atomic<T>(const atomic<T>& rhs): internal::atomic_impl<T>(rhs) {}
+#>       |                        ^
+#> ../tbb_2020.3/include/tbb/atomic.h:422:24: note: remove the ‘< >’
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:454:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   454 | __TBB_DECL_ATOMIC(__TBB_LONG_LONG)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:454:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   454 | __TBB_DECL_ATOMIC(__TBB_LONG_LONG)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:455:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   455 | __TBB_DECL_ATOMIC(unsigned __TBB_LONG_LONG)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:455:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   455 | __TBB_DECL_ATOMIC(unsigned __TBB_LONG_LONG)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:459:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   459 | __TBB_DECL_ATOMIC(long)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:459:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   459 | __TBB_DECL_ATOMIC(long)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:460:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   460 | __TBB_DECL_ATOMIC(unsigned long)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:460:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   460 | __TBB_DECL_ATOMIC(unsigned long)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:491:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   491 | __TBB_DECL_ATOMIC(unsigned)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:491:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   491 | __TBB_DECL_ATOMIC(unsigned)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:492:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   492 | __TBB_DECL_ATOMIC(int)
+#>      
+#>  | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:492:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   492 | __TBB_DECL_ATOMIC(int)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:495:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   495 | __TBB_DECL_ATOMIC(unsigned short)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:495:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   495 | __TBB_DECL_ATOMIC(unsigned short)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:496:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   496 | __TBB_DECL_ATOMIC(short)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:496:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   496 | __TBB_DECL_ATOMIC(short)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:497:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   497 | __TBB_DECL_ATOMIC(char)
+#>       | 
+#> ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:497:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   497 | __TBB_DECL_ATOMIC(char)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:498:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   498 | __TBB_DECL_ATOMIC(signed char)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:498:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   498 | __TBB_DECL_ATOMIC(signed char)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:499:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   499 | __TBB_DECL_ATOMIC(unsigned char)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:499:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   499 | __TBB_DECL_ATOMIC(unsigned char)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:502:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   502 | __TBB_DECL_ATOMIC(wchar_t)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:502:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   502 | __TBB_DECL_ATOMIC(wchar_t)
+#>       | ^~~~~~~~~~~~~~~~~
+#> cc1plus: note: unrecognized command-line option ‘-Wno-unknown-warning-option’ may have been intended to silence earlier diagnostics
+#> In file included from ../tbb_2020.3/include/tbb/tbb_profiling.h:123,
+#>                  from ../tbb_2020.3/include/tbb/spin_mutex.h:28,
+#>                  from ../tbb_2020.3/src/tbb/spin_mutex.cpp:18:
 #> ../tbb_2020.3/include/tbb/atomic.h:422:24: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
 #>   422 |     constexpr atomic<T>(const atomic<T>& rhs): internal::atomic_impl<T>(rhs) {}
 #>       |                        ^
@@ -3046,8 +1963,643 @@ fit_mcmc$constrain_variables(unconstrained_variables = c(0.5, 1.2, 1.1, 2.2))
 #>   502 | __TBB_DECL_ATOMIC(wchar_t)
 #>       | ^~~~~~~~~~~~~~~~~
 #> cc1plus: note: unrecognized command-line option ‘-Wno-unknown-warning-option’ may have been intended to silence earlier diagnostics
-#> In file included from ../tbb_2020.3/src/tbb/../rml/server/thread_monitor.h:39,
-#>                  from ../tbb_2020.3/src/tbb/private_server.cpp:18:
+#> In file included from ../tbb_2020.3/include/tbb/tbb_thread.h:56,
+#>                  from ../tbb_2020.3/include/tbb/critical_section.h:42,
+#>                  from ../tbb_2020.3/src/tbb/critical_section.cpp:17:
+#> ../tbb_2020.3/include/tbb/atomic.h:422:24: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   422 |     constexpr atomic<T>(const atomic<T>& rhs): internal::atomic_impl<T>(rhs) {}
+#>       |                        ^
+#> ../tbb_2020.3/include/tbb/atomic.h:422:24: note: remove the ‘< >’
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:454:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   454 | __TBB_DECL_ATOMIC(__TBB_LONG_LONG)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:454:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   454 | __TBB_DECL_ATOMIC(__TBB_LONG_LONG)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:455:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   455 | __TBB_DECL_ATOMIC(unsigned __TBB_LONG_LONG)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:455:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   455 | __TBB_DECL_ATOMIC(unsigned __TBB_LONG_LONG)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:459:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   459 | __TBB_DECL_ATOMIC(long)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:459:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   459 | __TBB_DECL_ATOMIC(long)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:460:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   460 | __TBB_DECL_ATO
+#> MIC(unsigned long)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:460:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   460 | __TBB_DECL_ATOMIC(unsigned long)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:491:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   491 | __TBB_DECL_ATOMIC(unsigned)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:491:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   491 | __TBB_DECL_ATOMIC(unsigned)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:492:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   492 | __TBB_DECL_ATOMIC(int)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:492:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   492 | __TBB_DECL_ATOMIC(int)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:495:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   495 | __TBB_DECL_ATOMIC(unsigned short)
+#>       | ^~~~~~
+#> ~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:495:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   495 | __TBB_DECL_ATOMIC(unsigned short)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:496:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   496 | __TBB_DECL_ATOMIC(short)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:496:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   496 | __TBB_DECL_ATOMIC(short)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:497:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   497 | __TBB_DECL_ATOMIC(char)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:497:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   497 | __TBB_DECL_ATOMIC(char)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:43
+#> 7:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:498:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   498 | __TBB_DECL_ATOMIC(signed char)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:498:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   498 | __TBB_DECL_ATOMIC(signed char)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:499:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   499 | __TBB_DECL_ATOMIC(unsigned char)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:499:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   499 | __TBB_DECL_ATOMIC(unsigned char)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:502:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   502 | __TBB_DECL_ATOMIC(wchar_t)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:502:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   502 | __TBB_DECL_ATOMIC(wchar_t)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h: In instantiation of ‘tbb::atomic<T>& tbb::internal::as_atomic(T&) [with T = long unsigned int]’:
+#> ../tbb_2020.3/include/tbb/tbb_thread.h:265:29:   required from here
+#>   265 |             return as_atomic(location.my_id).compare_and_swap(value.my_id, comparand.my_id);
+#>       |                    ~~~~~~~~~^~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:573:12: warning: casting ‘long unsigned int’ to ‘tbb::atomic<long unsigned int>&’ does not use ‘constexpr tbb::atomic<long unsigned int>::atomic(long unsigned int)’ [-Wcast-user-defined]
+#>   573 |     return (atomic<T>&)t;
+#>       |            ^~~~~~~~~~~~~
+#> cc1plus: note: unrecognized command-line option ‘-Wno-unknown-warning-option’ may have been intended to silence earlier diagnostics
+#> In file included from ../tbb_2020.3/include/tbb/tbb_profiling.h:123,
+#>                  from ../tbb_2020.3/include/tbb/mutex.h:43,
+#>                  from ../tbb_2020.3/src/tbb/mutex.cpp:20:
+#> ../tbb_2020.3/include/tbb/atomic.h:422:24: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   422 |     constexpr atomic<T>(const atomic<T>& rhs): internal::atomic_impl<T>(rhs) {}
+#>       |                        ^
+#> ../tbb_2020.3/include/tbb/atomic.h:422:24: note: remove the ‘< >’
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:454:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   454 | __TBB_DECL_ATOMIC(__TBB_LONG_LONG)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:454:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   454 | __TBB_DECL_ATOMIC(__TBB_LONG_LONG)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:455:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   455 | __TBB_DECL_ATOMIC(unsigned __TBB_LONG_LONG)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:455:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   455 | __TBB_DECL_ATOMIC(unsigned __TBB_LONG_LONG)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:459:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   459 | __TBB_DECL_ATOMIC(long)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:459:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   459 | __TBB_DECL_ATOMIC(long)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:460:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   460 | __TBB_DECL_ATO
+#> MIC(unsigned long)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:460:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   460 | __TBB_DECL_ATOMIC(unsigned long)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:491:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   491 | __TBB_DECL_ATOMIC(unsigned)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:491:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   491 | __TBB_DECL_ATOMIC(unsigned)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:492:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   492 | __TBB_DECL_ATOMIC(int)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:492:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   492 | __TBB_DECL_ATOMIC(int)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:495:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   495 | __TBB_DECL_ATOMIC(unsigned short)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:495:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   495 | __TBB_DECL_ATOMIC(unsigned short)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:496:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   496 | __TBB_DECL_ATOMIC(short)
+#>       | ^~~
+#> ~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:496:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   496 | __TBB_DECL_ATOMIC(short)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:497:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   497 | __TBB_DECL_ATOMIC(char)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:497:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   497 | __TBB_DECL_ATOMIC(char)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:498:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   498 | __TBB_DECL_ATOMIC(signed char)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:498:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   498 | __TBB_DECL_ATOMIC(signed char)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:499:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   499 | __TBB_DECL_ATOMIC(unsigned char)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:499:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   499 | __TBB_DECL_ATOMIC(unsigned char)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:502:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   502 | __TBB_DECL_ATOMIC(wchar_t)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:502:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   502 | __TBB_DECL_ATOMIC(wchar_t)
+#>       | ^~~~~~~~~~~~~~~~~
+#> cc1plus: note: unrecognized command-line option ‘-Wno-unknown-warning-option’ may have been intended to silence earlier diagnostics
+#> In file included from ../tbb_2020.3/include/tbb/tbb_profiling.h:123,
+#>                  from ../tbb_2020.3/include/tbb/recursive_mutex.h:43,
+#>                  from ../tbb_2020.3/src/tbb/recursive_mutex.cpp:17:
+#> ../tbb_2020.3/include/tbb/atomic.h:422:24: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   422 |     constexpr atomic<T>(const atomic<T>& rhs): internal::atomic_impl<T>(rhs) {}
+#>       |                        ^
+#> ../tbb_2020.3/include/tbb/atomic.h:422:24: note: remove the ‘< >’
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:454:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   454 | __TBB_DECL_ATOMIC(__TBB_LONG_LONG)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:454:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   454 | __TBB_DECL_ATOMIC(__TBB_LONG_LONG)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:455:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   455 | __TBB_DECL_ATOMIC(unsigned __TBB_LONG_LONG)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:455:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   455 | __TBB_DECL_ATOMIC(unsigned __TBB_LONG_LONG)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:459:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   459 | __TBB_DECL_ATOMIC(long)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:459:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   459 | __TBB_DECL_ATOMIC(long)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:460:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   460 | __TBB_DECL_ATO
+#> MIC(unsigned long)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:460:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   460 | __TBB_DECL_ATOMIC(unsigned long)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:491:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   491 | __TBB_DECL_ATOMIC(unsigned)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:491:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   491 | __TBB_DECL_ATOMIC(unsigned)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:492:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   492 | __TBB_DECL_ATOMIC(int)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:492:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   492 | __TBB_DECL_ATOMIC(int)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:495:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   495 | __TBB_DECL_ATOMIC(unsigned short)
+#>       | ^~~~~~
+#> ~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:495:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   495 | __TBB_DECL_ATOMIC(unsigned short)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:496:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   496 | __TBB_DECL_ATOMIC(short)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:496:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   496 | __TBB_DECL_ATOMIC(short)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:497:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   497 | __TBB_DECL_ATOMIC(char)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:497:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   497 | __TBB_DECL_ATOMIC(char)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:498:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   498 | __TBB_DECL_ATOMIC(signed char)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:498:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   498 | __TBB_DECL_ATOMIC(signed char)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:499:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   499 | __TBB_DECL_ATOMIC(unsigned char)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:499:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   499 | __TBB_DECL_ATOMIC(unsigned char)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:502:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   502 | __TBB_DECL_ATOMIC(wcha
+#> r_t)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:502:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   502 | __TBB_DECL_ATOMIC(wchar_t)
+#>       | ^~~~~~~~~~~~~~~~~
+#> cc1plus: note: unrecognized command-line option ‘-Wno-unknown-warning-option’ may have been intended to silence earlier diagnostics
+#> In file included from ../tbb_2020.3/include/tbb/compat/../tbb_profiling.h:123,
+#>                  from ../tbb_2020.3/include/tbb/compat/../mutex.h:43,
+#>                  from ../tbb_2020.3/include/tbb/compat/condition_variable:71,
+#>                  from ../tbb_2020.3/src/tbb/condition_variable.cpp:18:
+#> ../tbb_2020.3/include/tbb/compat/../atomic.h:422:24: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   422 |     constexpr atomic<T>(const atomic<T>& rhs): internal::atomic_impl<T>(rhs) {}
+#>       |                        ^
+#> ../tbb_2020.3/include/tbb/compat/../atomic.h:422:24: note: remove the ‘< >’
+#> ../tbb_2020.3/include/tbb/compat/../atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/compat/../atomic.h:454:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   454 | __TBB_DECL_ATOMIC(__TBB_LONG_LONG)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/compat/../atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/compat/../atomic.h:454:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   454 | __TBB_DECL_ATOMIC(__TBB_LONG_LONG)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/compat/../atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/compat/../atomic.h:455:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   455 | __TBB_DECL_ATOMIC(unsigned __TBB_LONG_LONG)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/compat/../atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/compat/../atomic.h:455:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   455 | __TBB_DECL_ATOMIC(unsigned __TBB_LONG_LONG)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/compat/../atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/compat/../atomic.h:459:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   459 | __TBB_DECL_ATOMIC(long)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/compat/../atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/compat/../atomic.h:459:1: note: in expansi
+#> on of macro ‘__TBB_DECL_ATOMIC’
+#>   459 | __TBB_DECL_ATOMIC(long)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/compat/../atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/compat/../atomic.h:460:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   460 | __TBB_DECL_ATOMIC(unsigned long)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/compat/../atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/compat/../atomic.h:460:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   460 | __TBB_DECL_ATOMIC(unsigned long)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/compat/../atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/compat/../atomic.h:491:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   491 | __TBB_DECL_ATOMIC(unsigned)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/compat/../atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/compat/../atomic.h:491:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   491 | __TBB_DECL_ATOMIC(unsigned)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/compat/../atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/compat/../
+#> atomic.h:492:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   492 | __TBB_DECL_ATOMIC(int)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/compat/../atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/compat/../atomic.h:492:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   492 | __TBB_DECL_ATOMIC(int)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/compat/../atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/compat/../atomic.h:495:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   495 | __TBB_DECL_ATOMIC(unsigned short)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/compat/../atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/compat/../atomic.h:495:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   495 | __TBB_DECL_ATOMIC(unsigned short)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/compat/../atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/compat/../atomic.h:496:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   496 | __TBB_DECL_ATOMIC(short)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/compat/../atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/compat/../atomic.h:496:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   496 | __TBB_DECL_ATOMIC(short)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/compat/../atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/compat/../atom
+#> ic.h:497:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   497 | __TBB_DECL_ATOMIC(char)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/compat/../atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/compat/../atomic.h:497:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   497 | __TBB_DECL_ATOMIC(char)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/compat/../atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/compat/../atomic.h:498:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   498 | __TBB_DECL_ATOMIC(signed char)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/compat/../atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/compat/../atomic.h:498:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   498 | __TBB_DECL_ATOMIC(signed char)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/compat/../atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/compat/../atomic.h:499:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   499 | __TBB_DECL_ATOMIC(unsigned char)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/compat/../atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/compat/../atomic.h:499:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   499 | __TBB_DECL_ATOMIC(unsigned char)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/compat/../atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/comp
+#> at/../atomic.h:502:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   502 | __TBB_DECL_ATOMIC(wchar_t)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/compat/../atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/compat/../atomic.h:502:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   502 | __TBB_DECL_ATOMIC(wchar_t)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/compat/../atomic.h: In instantiation of ‘tbb::atomic<T>& tbb::internal::as_atomic(T&) [with T = long unsigned int]’:
+#> ../tbb_2020.3/include/tbb/compat/../tbb_thread.h:265:29:   required from here
+#>   265 |             return as_atomic(location.my_id).compare_and_swap(value.my_id, comparand.my_id);
+#>       |                    ~~~~~~~~~^~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/compat/../atomic.h:573:12: warning: casting ‘long unsigned int’ to ‘tbb::atomic<long unsigned int>&’ does not use ‘constexpr tbb::atomic<long unsigned int>::atomic(long unsigned int)’ [-Wcast-user-defined]
+#>   573 |     return (atomic<T>&)t;
+#>       |            ^~~~~~~~~~~~~
+#> cc1plus: note: unrecognized command-line option ‘-Wno-unknown-warning-option’ may have been intended to silence earlier diagnostics
+#> In file included from ../tbb_2020.3/src/tbb/tbb_misc.h:22,
+#>                  from ../tbb_2020.3/src/tbb/tbb_thread.cpp:21:
 #> ../tbb_2020.3/include/tbb/atomic.h:422:24: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
 #>   422 |     constexpr atomic<T>(const atomic<T>& rhs): internal::atomic_impl<T>(rhs) {}
 #>       |                        ^
@@ -3189,6 +2741,469 @@ fit_mcmc$constrain_variables(unconstrained_variables = c(0.5, 1.2, 1.1, 2.2))
 #>       |                                ^
 #> ../tbb_2020.3/include/tbb/atomic.h:502:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
 #>   502 | __TBB_DECL_ATOMIC(wchar_t)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:502:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   502 | __TBB_DECL_ATOMIC(wchar_t)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h: In instantiation of ‘tbb::atomic<T>& tbb::internal::as_atomic(T&) [with T = long unsigned int]’:
+#> ../tbb_2020.3/include/tbb/tbb_thread.h:265:29:   required from here
+#>   265 |             return as_atomic(location.my_id).compare_and_swap(value.my_id, comparand.my_id);
+#>       |                    ~~~~~~~~~^~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:573:12: warning: casting ‘long unsigned int’ to ‘tbb::atomic<long unsigned int>&’ does not use ‘constexpr tbb::atomic<long unsigned int>::atomic(long unsigned int)’ [-Wcast-user-defined]
+#>   573 |     return (atomic<T>&)t;
+#>       |            ^~~~~~~~~~~~~
+#> cc1plus: note: unrecognized command-line option ‘-Wno-unknown-warning-option’ may have been intended to silence earlier diagnostics
+#> In file included from ../tbb_2020.3/src/tbb/concurrent_monitor.h:21,
+#>                  from ../tbb_2020.3/src/tbb/concurrent_monitor.cpp:17:
+#> ../tbb_2020.3/include/tbb/atomic.h:422:24: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   422 |     constexpr atomic<T>(const atomic<T>& rhs): internal::atomic_impl<T>(rhs) {}
+#>       |                        ^
+#> ../tbb_2020.3/include/tbb/atomic.h:422:24: note: remove the ‘< >’
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:454:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   454 | __TBB_DECL_ATOMIC(__TBB_LONG_LONG)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:454:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   454 | __TBB_DECL_ATOMIC(__TBB_LONG_LONG)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:455:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   455 | __TBB_DECL_ATOMIC(unsigned __TBB_LONG_LONG)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:455:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   455 | __TBB_DECL_ATOMIC(unsigned __TBB_LONG_LONG)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:459:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   459 | __TBB_DECL_ATOMIC(long)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:459:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   459 | __TBB_DECL_ATOMIC(long)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:460:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   460 | __TBB_DECL_ATOMIC(unsigned long)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:460:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   460 | __TBB_DECL_ATOMIC(unsigned long)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:491:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   491 | __TBB_DECL_ATOMIC(unsigned)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:491:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   491 | __TBB_DECL_ATOMIC(unsigned)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:492:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   492 | __TBB_DECL_ATOMIC(int)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:492:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   492 | __TBB_DECL_ATOMIC(int)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:495:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   495 | __TBB_DECL_ATOMIC(unsigned short)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:495:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   495 | __TBB_DECL_ATOMIC(unsigned short)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:496:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   496 | __TBB_DECL_ATOMIC(short)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:496:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   496 | __TBB_DECL_ATOMIC(short)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:497:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   497 | __TBB_DECL_ATOMIC(char)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:497:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   497 | __TBB_DECL_ATOMIC(char)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:498:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   498 | __TBB_DECL_ATOMIC(signed char)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:498:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   498 | __TBB_DECL_ATOMIC(signed char)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:499:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   499 | __TBB_DECL_ATOMIC(unsigned char)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:499:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   499 | __TBB_DECL_ATOMIC(unsigned char)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:502:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   502 | __TBB_DECL_ATOMIC(wchar_t)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:502:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   502 | __TBB_DECL_ATOMIC(wchar_t)
+#>       | ^~~~~~~~~~~~~~~~~
+#> cc1plus: note: unrecognized command-line option ‘-Wno-unknown-warning-option’ may have been intended to silence earlier diagnostics
+#> In file included from ../tbb_2020.3/src/tbb/semaphore.h:20,
+#>                  from ../tbb_2020.3/src/tbb/semaphore.cpp:17:
+#> ../tbb_2020.3/include/tbb/atomic.h:422:24: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   422 |     constexpr atomic<T>(const atomic<T>& rhs): internal::atomic_impl<T>(rhs) {}
+#>       |                        ^
+#> ../tbb_2020.3/include/tbb/atomic.h:422:24: note: remove the ‘< >’
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:454:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   454 | __TBB_DECL_ATOMIC(__TBB_LONG_LONG)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:454:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   454 | __TBB_DECL_ATOMIC(__TBB_LONG_LONG)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:455:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   455 | __TBB_DECL_ATOMIC(unsigned __TBB_LONG_LONG)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:455:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   455 | __TBB_DECL_ATOMIC(unsigned __TBB_LONG_LONG)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:459:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   459 | __TBB_DECL_ATOMIC(long)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:459:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   459 | __TBB_DECL_ATOMIC(long)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:460:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   460 | __TBB_DECL_ATOMIC(unsigned long)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:460:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   460 | __TBB_DECL_ATOMIC(unsigned long)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:491:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   491 | __TBB_DECL_ATOMIC(unsigned)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:491:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   491 | __TBB_DECL_ATOMIC(unsigned)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:492:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   492 | __TBB_DECL_ATOMIC(int)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:492:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   492 | __TBB_DECL_ATOMIC(int)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:495:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   495 | __TBB_DECL_ATOMIC(unsigned short)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:495:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   495 | __TBB_DECL_ATOMIC(unsigned short)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:496:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   496 | __TBB_DECL_ATOMIC(short)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:496:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   496 | __TBB_DECL_ATOMIC(short)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:497:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   497 | __TBB_DECL_ATOMIC(char)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:497:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   497 | __TBB_DECL_ATOMIC(char)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:498:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   498 | __TBB_DECL_ATOMIC(signed char)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:498:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   498 | __TBB_DECL_ATOMIC(signed char)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:499:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   499 | __TBB_DECL_ATOMIC(unsigned char)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:499:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   499 | __TBB_DECL_ATOMIC(unsigned char)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:502:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   502 | __TBB_DECL_ATOMIC(wchar_t)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:502:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   502 | __TBB_DECL_ATOMIC(wchar_t)
+#>       | ^~~~~~~~~~~~~~~~~
+#> cc1plus: note: unrecognized command-line option ‘-Wno-unknown-warning-option’ may have been intended to silence earlier diagnostics
+#> In file included from ../tbb_2020.3/src/tbb/../rml/server/thread_monitor.h:39,
+#>                  from ../tbb_2020.3/src/tbb/private_server.cpp:18:
+#> ../tbb_2020.3/include/tbb/atomic.h:422:24: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   422 |     constexpr atomic<T>(const atomic<T>& rhs): internal::atomic_impl<T>(rhs) {}
+#>       |                        ^
+#> ../tbb_2020.3/include/tbb/atomic.h:422:24: note: remove the ‘< >’
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:454:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   454 | __TBB_DECL_ATOMIC(__TBB_LONG_LONG)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:454:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   454 | __TBB_DECL_ATOMIC(__TBB_LONG_LONG)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:455:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   455 | __TBB_DECL_ATOMIC(unsigned __TBB_LONG_LONG)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:455:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   455 | __TBB_DECL_ATOMIC(unsigned __TBB_LONG_LONG)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:459:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   459 | __TBB_DECL_ATOMIC(long)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:459:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   459 | __TBB_DECL_ATOMIC(long)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:460:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   460 | __TBB_DECL_ATOMIC(unsigned long)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:460:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   460 | __TBB_DECL_ATOMIC(unsigned long)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:491:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   491 | __TBB_DECL_ATOMIC(unsigned)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:491:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   491 | __TBB_DECL_ATOMIC(unsigned)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:492:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   492 | __TBB_DECL_ATOMIC(int)
+#>      
+#>  | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:492:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   492 | __TBB_DECL_ATOMIC(int)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:495:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   495 | __TBB_DECL_ATOMIC(unsigned short)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:495:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   495 | __TBB_DECL_ATOMIC(unsigned short)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:496:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   496 | __TBB_DECL_ATOMIC(short)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:496:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   496 | __TBB_DECL_ATOMIC(short)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:497:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   497 | __TBB_DECL_ATOMIC(char)
+#>       | 
+#> ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:497:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   497 | __TBB_DECL_ATOMIC(char)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:498:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   498 | __TBB_DECL_ATOMIC(signed char)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:498:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   498 | __TBB_DECL_ATOMIC(signed char)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:499:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   499 | __TBB_DECL_ATOMIC(unsigned char)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:499:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   499 | __TBB_DECL_ATOMIC(unsigned char)
+#>       | ^~~~~~~~~~~~~~~~~
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
+#>       |                                ^
+#> ../tbb_2020.3/include/tbb/atomic.h:502:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#>   502 | __TBB_DECL_ATOMIC(wcha
+#> r_t)
 #>       | ^~~~~~~~~~~~~~~~~
 #> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
 #>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
@@ -3396,7 +3411,8 @@ fit_mcmc$constrain_variables(unconstrained_variables = c(0.5, 1.2, 1.1, 2.2))
 #>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
 #>       |                                ^
 #> ../tbb_2020.3/include/tbb/atomic.h:460:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   460 | __TBB_DECL_ATOMIC(unsigned long)
+#>   460 | __TBB_DECL_ATO
+#> MIC(unsigned long)
 #>       | ^~~~~~~~~~~~~~~~~
 #> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
 #>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
@@ -3421,8 +3437,7 @@ fit_mcmc$constrain_variables(unconstrained_variables = c(0.5, 1.2, 1.1, 2.2))
 #>       |                                ^
 #> ../tbb_2020.3/include/tbb/atomic.h:492:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
 #>   492 | __TBB_DECL_ATOMIC(int)
-#>      
-#>  | ^~~~~~~~~~~~~~~~~
+#>       | ^~~~~~~~~~~~~~~~~
 #> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
 #>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
 #>       |                                ^
@@ -3434,7 +3449,8 @@ fit_mcmc$constrain_variables(unconstrained_variables = c(0.5, 1.2, 1.1, 2.2))
 #>       |                                ^
 #> ../tbb_2020.3/include/tbb/atomic.h:495:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
 #>   495 | __TBB_DECL_ATOMIC(unsigned short)
-#>       | ^~~~~~~~~~~~~~~~~
+#>       | ^~~~~~
+#> ~~~~~~~~~~~
 #> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
 #>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
 #>       |                                ^
@@ -3453,8 +3469,7 @@ fit_mcmc$constrain_variables(unconstrained_variables = c(0.5, 1.2, 1.1, 2.2))
 #> ../tbb_2020.3/include/tbb/atomic.h:496:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
 #>   496 | __TBB_DECL_ATOMIC(short)
 #>       | ^~~~~~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h:437:3
-#> 2: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+#> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
 #>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
 #>       |                                ^
 #> ../tbb_2020.3/include/tbb/atomic.h:497:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
@@ -3758,8 +3773,7 @@ fit_mcmc$constrain_variables(unconstrained_variables = c(0.5, 1.2, 1.1, 2.2))
 #>       |                                ^
 #> ../tbb_2020.3/include/tbb/atomic.h:492:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
 #>   492 | __TBB_DECL_ATOMIC(int)
-#>      
-#>  | ^~~~~~~~~~~~~~~~~
+#>       | ^~~~~~~~~~~~~~~~~
 #> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
 #>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
 #>       |                                ^
@@ -3807,8 +3821,7 @@ fit_mcmc$constrain_variables(unconstrained_variables = c(0.5, 1.2, 1.1, 2.2))
 #>       |                                ^
 #> ../tbb_2020.3/include/tbb/atomic.h:498:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
 #>   498 | __TBB_DECL_ATOMIC(signed char)
-#>       | ^~~~~~~~~~~~~
-#> ~~~~
+#>       | ^~~~~~~~~~~~~~~~~
 #> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
 #>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
 #>       |                                ^
@@ -3883,8 +3896,7 @@ fit_mcmc$constrain_variables(unconstrained_variables = c(0.5, 1.2, 1.1, 2.2))
 #> ../tbb_2020.3/include/tbb/atomic.h:437:32: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
 #>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
 #>       |                                ^
-#> ../tbb_2020.3/include/tb
-#> b/atomic.h:459:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
+#> ../tbb_2020.3/include/tbb/atomic.h:459:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
 #>   459 | __TBB_DECL_ATOMIC(long)
 #>       | ^~~~~~~~~~~~~~~~~
 #> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
@@ -3922,7 +3934,8 @@ fit_mcmc$constrain_variables(unconstrained_variables = c(0.5, 1.2, 1.1, 2.2))
 #>       |                                ^
 #> ../tbb_2020.3/include/tbb/atomic.h:492:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
 #>   492 | __TBB_DECL_ATOMIC(int)
-#>       | ^~~~~~~~~~~~~~~~~
+#>      
+#>  | ^~~~~~~~~~~~~~~~~
 #> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
 #>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
 #>       |                                ^
@@ -3958,7 +3971,8 @@ fit_mcmc$constrain_variables(unconstrained_variables = c(0.5, 1.2, 1.1, 2.2))
 #>       |                                ^
 #> ../tbb_2020.3/include/tbb/atomic.h:497:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
 #>   497 | __TBB_DECL_ATOMIC(char)
-#>       | ^~~~~~~~~~~~~~~~~
+#>       | 
+#> ^~~~~~~~~~~~~~~~~
 #> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
 #>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
 #>       |                                ^
@@ -4112,8 +4126,7 @@ fit_mcmc$constrain_variables(unconstrained_variables = c(0.5, 1.2, 1.1, 2.2))
 #>       |                                ^
 #> ../tbb_2020.3/include/tbb/atomic.h:492:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
 #>   492 | __TBB_DECL_ATOMIC(int)
-#>      
-#>  | ^~~~~~~~~~~~~~~~~
+#>       | ^~~~~~~~~~~~~~~~~
 #> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
 #>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
 #>       |                                ^
@@ -4161,8 +4174,7 @@ fit_mcmc$constrain_variables(unconstrained_variables = c(0.5, 1.2, 1.1, 2.2))
 #>       |                                ^
 #> ../tbb_2020.3/include/tbb/atomic.h:498:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
 #>   498 | __TBB_DECL_ATOMIC(signed char)
-#>       | ^~~~~~~~~~~~~
-#> ~~~~
+#>       | ^~~~~~~~~~~~~~~~~
 #> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
 #>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
 #>       |                                ^
@@ -4361,7 +4373,8 @@ fit_mcmc$constrain_variables(unconstrained_variables = c(0.5, 1.2, 1.1, 2.2))
 #>       |                                ^
 #> ../tbb_2020.3/include/tbb/atomic.h:497:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
 #>   497 | __TBB_DECL_ATOMIC(char)
-#>       | ^~~~~~~~~~~~~~~~~
+#>       | 
+#> ^~~~~~~~~~~~~~~~~
 #> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
 #>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
 #>       |                                ^
@@ -4373,8 +4386,7 @@ fit_mcmc$constrain_variables(unconstrained_variables = c(0.5, 1.2, 1.1, 2.2))
 #>       |                                ^
 #> ../tbb_2020.3/include/tbb/atomic.h:498:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
 #>   498 | __TBB_DECL_ATOMIC(signed char)
-#>       | ^~~~~~~~~~~~~
-#> ~~~~
+#>       | ^~~~~~~~~~~~~~~~~
 #> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
 #>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
 #>       |                                ^
@@ -4453,8 +4465,7 @@ fit_mcmc$constrain_variables(unconstrained_variables = c(0.5, 1.2, 1.1, 2.2))
 #> ../tbb_2020.3/include/tbb/atomic.h:573:12: warning: casting ‘bool’ to ‘tbb::atomic<bool>&’ does not use ‘constexpr tbb::atomic<T>::atomic(T) [with T = bool]’ [-Wcast-user-defined]
 #>   573 |     return (atomic<T>&)t;
 #>       |            ^~~~~~~~~~~~~
-#> ../tbb_2020.3/include/tbb/atomic.h: In instantiation of ‘tbb::atomic
-#> <T>& tbb::internal::as_atomic(T&) [with T = long int]’:
+#> ../tbb_2020.3/include/tbb/atomic.h: In instantiation of ‘tbb::atomic<T>& tbb::internal::as_atomic(T&) [with T = long int]’:
 #> ../tbb_2020.3/src/tbb/mailbox.h:68:27:   required from ‘tbb::task* tbb::internal::task_proxy::extract_task() [with long int from_bit = 1]’
 #>    68 |             if ( as_atomic(task_and_tag).compare_and_swap(cleaner_bit, tat) == tat ) {
 #>       |                  ~~~~~~~~~^~~~~~~~~~~~~~
@@ -4697,7 +4708,8 @@ fit_mcmc$constrain_variables(unconstrained_variables = c(0.5, 1.2, 1.1, 2.2))
 #>       |                                ^
 #> ../tbb_2020.3/include/tbb/atomic.h:492:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
 #>   492 | __TBB_DECL_ATOMIC(int)
-#>       | ^~~~~~~~~~~~~~~~~
+#>      
+#>  | ^~~~~~~~~~~~~~~~~
 #> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
 #>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
 #>       |                                ^
@@ -4733,7 +4745,8 @@ fit_mcmc$constrain_variables(unconstrained_variables = c(0.5, 1.2, 1.1, 2.2))
 #>       |                                ^
 #> ../tbb_2020.3/include/tbb/atomic.h:497:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
 #>   497 | __TBB_DECL_ATOMIC(char)
-#>       | ^~~~~~~~~~~~~~~~~
+#>       | 
+#> ^~~~~~~~~~~~~~~~~
 #> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
 #>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
 #>       |                                ^
@@ -4768,7 +4781,8 @@ fit_mcmc$constrain_variables(unconstrained_variables = c(0.5, 1.2, 1.1, 2.2))
 #>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
 #>       |                                ^
 #> ../tbb_2020.3/include/tbb/atomic.h:502:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
-#>   502 | __TBB_DECL_ATOMIC(wchar_t)
+#>   502 | __TBB_DECL_ATOMIC(wcha
+#> r_t)
 #>       | ^~~~~~~~~~~~~~~~~
 #> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
 #>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
@@ -4848,7 +4862,8 @@ fit_mcmc$constrain_variables(unconstrained_variables = c(0.5, 1.2, 1.1, 2.2))
 #>       |                                ^
 #> ../tbb_2020.3/include/tbb/atomic.h:492:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
 #>   492 | __TBB_DECL_ATOMIC(int)
-#>       | ^~~~~~~~~~~~~~~~~
+#>      
+#>  | ^~~~~~~~~~~~~~~~~
 #> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
 #>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
 #>       |                                ^
@@ -4884,7 +4899,8 @@ fit_mcmc$constrain_variables(unconstrained_variables = c(0.5, 1.2, 1.1, 2.2))
 #>       |                                ^
 #> ../tbb_2020.3/include/tbb/atomic.h:497:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
 #>   497 | __TBB_DECL_ATOMIC(char)
-#>       | ^~~~~~~~~~~~~~~~~
+#>       | 
+#> ^~~~~~~~~~~~~~~~~
 #> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
 #>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
 #>       |                                ^
@@ -5000,7 +5016,8 @@ fit_mcmc$constrain_variables(unconstrained_variables = c(0.5, 1.2, 1.1, 2.2))
 #>       |                                ^
 #> ../tbb_2020.3/include/tbb/atomic.h:492:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
 #>   492 | __TBB_DECL_ATOMIC(int)
-#>       | ^~~~~~~~~~~~~~~~~
+#>      
+#>  | ^~~~~~~~~~~~~~~~~
 #> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
 #>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
 #>       |                                ^
@@ -5048,7 +5065,8 @@ fit_mcmc$constrain_variables(unconstrained_variables = c(0.5, 1.2, 1.1, 2.2))
 #>       |                                ^
 #> ../tbb_2020.3/include/tbb/atomic.h:498:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
 #>   498 | __TBB_DECL_ATOMIC(signed char)
-#>       | ^~~~~~~~~~~~~~~~~
+#>       | ^~~~~~~~~~~~~
+#> ~~~~
 #> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
 #>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
 #>       |                                ^
@@ -5346,8 +5364,7 @@ fit_mcmc$constrain_variables(unconstrained_variables = c(0.5, 1.2, 1.1, 2.2))
 #>       |                                ^
 #> ../tbb_2020.3/include/tbb/atomic.h:497:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
 #>   497 | __TBB_DECL_ATOMIC(char)
-#>       | 
-#> ^~~~~~~~~~~~~~~~~
+#>       | ^~~~~~~~~~~~~~~~~
 #> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
 #>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
 #>       |                                ^
@@ -5462,7 +5479,8 @@ fit_mcmc$constrain_variables(unconstrained_variables = c(0.5, 1.2, 1.1, 2.2))
 #>       |                                ^
 #> ../tbb_2020.3/include/tbb/atomic.h:492:1: note: in expansion of macro ‘__TBB_DECL_ATOMIC’
 #>   492 | __TBB_DECL_ATOMIC(int)
-#>       | ^~~~~~~~~~~~~~~~~
+#>      
+#>  | ^~~~~~~~~~~~~~~~~
 #> ../tbb_2020.3/include/tbb/atomic.h:437:32: note: remove the ‘< >’
 #>   437 |             constexpr atomic<T>(const atomic<T>& rhs):                                              \
 #>       |                                ^
