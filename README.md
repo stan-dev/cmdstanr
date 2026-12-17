@@ -45,16 +45,12 @@ install.packages("cmdstanr", repos = c('https://stan-dev.r-universe.dev', getOpt
 This does not install the vignettes, but they are always available online at 
 https://mc-stan.org/cmdstanr/articles/.
 
-The development version is currently the release candidate for CmdStanR 1.0,
-which we'd like people to test. You can install it from GitHub with
+To instead install the latest development version of the package from GitHub use
 
 ```r
 # install.packages("remotes")
-remotes::install_github("stan-dev/cmdstanr@v1.0")
+remotes::install_github("stan-dev/cmdstanr")
 ```
-
-The release notes and documentation for the release candidate are at
-https://mc-stan.org/cmdstanr/rc.
 
 #### Installing CmdStan
 
