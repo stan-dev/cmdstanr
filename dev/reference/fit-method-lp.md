@@ -66,7 +66,7 @@ International Conference on Machine Learning*, PMLR 80:5581–5590.
 # \dontrun{
 fit_mcmc <- cmdstanr_example("logistic")
 head(fit_mcmc$lp())
-#> [1] -64.74925 -64.74925 -65.11224 -65.10279 -65.37265 -65.22446
+#> [1] -68.18551 -65.10866 -65.31279 -68.35439 -67.27062 -66.86744
 
 fit_optim <- cmdstanr_example("logistic", method = "optimize")
 fit_optim$lp()

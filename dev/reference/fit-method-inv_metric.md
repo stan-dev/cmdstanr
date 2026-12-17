@@ -85,7 +85,7 @@ inv_metric <- fit$inv_metric(matrix = FALSE)
 # the list has 1 element since we only ran 1 chain for simplicity
 print(inv_metric)
 #> $`1`
-#> [1] 1.40627 1.80322
+#> [1] 1.45925 1.60184
 #> 
 
 # get names of unconstrained parameters and add them to the inverse metric
@@ -98,7 +98,7 @@ inv_metric <- lapply(inv_metric, stats::setNames, nm = inv_metric_names)
 inv_metric
 #> $`1`
 #> theta[1] theta[2] 
-#>  1.40627  1.80322 
+#>  1.45925  1.60184 
 #> 
 # }
 ```

@@ -8,7 +8,7 @@ After model fitting any diagnostics specified via the `diagnostics`
 argument will be checked and warnings will be printed if warranted.
 
 Any argument left as `NULL` will default to the default value used by
-the installed version of CmdStan. See the [CmdStan User’s
+the installed version of CmdStan. See the [CmdStan User's
 Guide](https://mc-stan.org/docs/cmdstan-guide/) for more details on the
 default arguments. These values are also available via the
 [`$cmdstan_defaults`](https://mc-stan.org/cmdstanr/dev/reference/model-method-cmdstan_defaults.md)
@@ -48,9 +48,12 @@ sample(
   fixed_param = FALSE,
   show_messages = TRUE,
   show_exceptions = TRUE,
+  show_progress_bar = getOption("cmdstanr_progress_bar", FALSE),
+  show_iteration_messages = !show_progress_bar,
   diagnostics = c("divergences", "treedepth", "ebfmi"),
   save_metric = getOption("cmdstanr_save_metric", FALSE),
-  save_cmdstan_config = getOption("cmdstanr_save_config", FALSE)
+  save_cmdstan_config = getOption("cmdstanr_save_config", FALSE),
+  compress = getOption("cmdstanr_compress", "none")
 )
 ```
 
@@ -118,7 +121,9 @@ sample(
     For other model fitting methods there should be just one sublist.
     The sublists should have named elements corresponding to the
     parameters for which you are specifying initial values. See
-    **Examples**.
+    **Examples**. A tuple parameter is given as an unnamed list of its
+    elements and a complex parameter as an R complex value, see
+    [`write_stan_json()`](https://mc-stan.org/cmdstanr/dev/reference/write_stan_json.md).
 
   - A function that returns a single list with names corresponding to
     the parameters for which you are specifying initial values. The
@@ -249,22 +254,26 @@ sample(
 - threads_per_chain:
 
   (positive integer) If the model was
-  [compiled](https://mc-stan.org/cmdstanr/dev/reference/model-method-compile.md)
+  [compiled](https://mc-stan.org/cmdstanr/dev/reference/cmdstan_model.md)
   with threading support, the number of threads to use in parallelized
   sections *within* an MCMC chain (e.g., when using the Stan functions
   `reduce_sum()` or `map_rect()`). This is in contrast with
   `parallel_chains`, which specifies the number of chains to run in
   parallel. The actual number of CPU cores used is
-  `parallel_chains*threads_per_chain`. For an example of using threading
-  see the Stan case study [Reduce Sum: A Minimal
+  `parallel_chains*threads_per_chain`. If not set, CmdStan uses one
+  thread, or the value of the `STAN_NUM_THREADS` environment variable if
+  that is set. A model built with threading pays a small, constant cost
+  even when it runs on one thread, so build with threading only the
+  models that use it. For an example of using threading see the Stan
+  case study [Reduce Sum: A Minimal
   Example](https://mc-stan.org/users/documentation/case-studies/reduce_sum_tutorial.html).
 
 - opencl_ids:
 
   (integer vector of length 2) The platform and device IDs of the OpenCL
   device to use for fitting. The model must be compiled with
-  `cpp_options = list(stan_opencl = TRUE)` for this argument to have an
-  effect.
+  `cpp_options = list(stan_opencl = TRUE)`, otherwise setting this
+  argument is an error.
 
 - iter_warmup:
 
@@ -365,8 +374,7 @@ sample(
   sampler generates a new sample without changing the current state of
   the Markov chain; only generated quantities may change. This can be
   useful when, for example, trying to generate pseudo-data using the
-  generated quantities block. For CmdStan versions before 2.36,
-  `fixed_param = TRUE` is mandatory if the parameters block is empty.
+  generated quantities block.
 
 - show_messages:
 
@@ -387,6 +395,20 @@ sample(
   [`$output()`](https://mc-stan.org/cmdstanr/dev/reference/fit-method-output.md)
   method of the resulting fit object can be used to display the silenced
   messages.
+
+- show_progress_bar:
+
+  (logical) **Experimental** and may change in a later release. When
+  `TRUE`, shows a progress bar through progressr in place of CmdStan's
+  iteration lines. The default is `FALSE` but can be set to `TRUE` for
+  an entire session by `options(cmdstanr_progress_bar = TRUE)`. The bar
+  also needs progressr's reporting turned on once per session. See the
+  **Progress bar** section below for details.
+
+- show_iteration_messages:
+
+  (logical) Whether to print CmdStan's iteration lines. The default is
+  `!show_progress_bar`, so the progress bar replaces them.
 
 - diagnostics:
 
@@ -429,11 +451,68 @@ sample(
   header). The default is `FALSE` but can be set to `TRUE` for an entire
   R session by `options(cmdstanr_save_config = TRUE)`.
 
+- compress:
+
+  (string) Compression to apply to the output CSV files after CmdStan
+  finishes (including latent dynamics files, if saved): `"none"` (the
+  default), `"gzip"`, or `"bzip2"`. The fit reads compressed files by
+  decompressing them to a temporary copy first, which makes each read
+  slower in exchange for using less disk space. The `cmdstanr_compress`
+  option sets the default for every fitting method.
+
 ## Value
 
 A
 [`CmdStanMCMC`](https://mc-stan.org/cmdstanr/dev/reference/CmdStanMCMC.md)
 object.
+
+## Progress bar
+
+### Setup
+
+The bar needs two things: `show_progress_bar = TRUE`, either in each
+`$sample()` call or once per session with
+`options(cmdstanr_progress_bar = TRUE)`, and progressr's reporting
+turned on once per session with `progressr::handlers(global = TRUE)`.
+The following turns on the progress bar for an entire R session:
+
+    options(cmdstanr_progress_bar = TRUE)
+    progressr::handlers(global = TRUE)
+
+This also works to enable the bar when another package such as brms
+calls `$sample()` for you.
+
+CmdStanR shows one bar for all chains rather than one per chain, because
+older versions of RStudio's console only support single-line bars. The
+default is to show the progress bar instead of CmdStan's iteration
+lines, but those can be kept with `show_iteration_messages = TRUE`. The
+per-chain timing lines print once the bar is done.
+
+### Choosing a bar
+
+The default progress bar is very simple. To customize it, select one of
+the many available handlers, for example `progressr::handlers("cli")`.
+The progressr vignette on
+[handlers](https://progressr.futureverse.org/articles/progressr-11-handlers.html)
+lists the bars it ships and their options.
+
+### Overhead and the `refresh` argument
+
+The bar advances with CmdStan's iteration lines, one every `refresh`
+iterations (CmdStan's default is 100). With `refresh = 0` CmdStan prints
+none, so no bar is shown. A small `refresh` adds overhead, because
+CmdStanR reads every line CmdStan prints, with or without the bar. For a
+model that samples quickly the overhead can be noticeable. For a slow
+model it is small next to the sampling time, and `refresh = 1` gives the
+smoothest bar.
+
+### Quarto and R Markdown
+
+In a Quarto or R Markdown document, write
+`if (interactive()) progressr::handlers(global = TRUE)` in the setup
+chunk, because the call fails while the document renders. Add
+`options(cmdstanr_progress_bar = interactive())` to keep CmdStan's
+iteration lines in the rendered output.
 
 ## References
 
@@ -457,13 +536,14 @@ object.
 ## See also
 
 Other CmdStanModel methods:
+[`model-method-build_info`](https://mc-stan.org/cmdstanr/dev/reference/model-method-build_info.md),
 [`model-method-check_syntax`](https://mc-stan.org/cmdstanr/dev/reference/model-method-check_syntax.md),
 [`model-method-cmdstan_defaults`](https://mc-stan.org/cmdstanr/dev/reference/model-method-cmdstan_defaults.md),
-[`model-method-compile`](https://mc-stan.org/cmdstanr/dev/reference/model-method-compile.md),
 [`model-method-diagnose`](https://mc-stan.org/cmdstanr/dev/reference/model-method-diagnose.md),
 [`model-method-expose_functions`](https://mc-stan.org/cmdstanr/dev/reference/model-method-expose_functions.md),
 [`model-method-format`](https://mc-stan.org/cmdstanr/dev/reference/model-method-format.md),
 [`model-method-generate-quantities`](https://mc-stan.org/cmdstanr/dev/reference/model-method-generate-quantities.md),
+[`model-method-is_current`](https://mc-stan.org/cmdstanr/dev/reference/model-method-is_current.md),
 [`model-method-laplace`](https://mc-stan.org/cmdstanr/dev/reference/model-method-laplace.md),
 [`model-method-model-info`](https://mc-stan.org/cmdstanr/dev/reference/model-method-model-info.md),
 [`model-method-optimize`](https://mc-stan.org/cmdstanr/dev/reference/model-method-optimize.md),
@@ -476,405 +556,291 @@ Other CmdStanModel methods:
 
 ``` r
 # \dontrun{
-library(cmdstanr)
-library(posterior)
-library(bayesplot)
-color_scheme_set("brightblue")
-
-# Set path to CmdStan
-# (Note: if you installed CmdStan via install_cmdstan() with default settings
-# then setting the path is unnecessary but the default below should still work.
-# Otherwise use the `path` argument to specify the location of your
-# CmdStan installation.)
-set_cmdstan_path(path = NULL)
-#> CmdStan path set to: /home/runner/.cmdstan/cmdstan-2.40.0
-
-# Create a CmdStanModel object from a Stan program,
-# here using the example model that comes with CmdStan
 file <- file.path(cmdstan_path(), "examples/bernoulli/bernoulli.stan")
 mod <- cmdstan_model(file)
-mod$print()
-#> data {
-#>   int<lower=0> N;
-#>   array[N] int<lower=0, upper=1> y;
-#> }
-#> parameters {
-#>   real<lower=0, upper=1> theta;
-#> }
-#> model {
-#>   theta ~ beta(1, 1); // uniform prior on interval 0,1
-#>   y ~ bernoulli(theta);
-#> }
-# Print with line numbers. This can be set globally using the
-# `cmdstanr_print_line_numbers` option.
-mod$print(line_numbers = TRUE)
-#>  1: data {
-#>  2:   int<lower=0> N;
-#>  3:   array[N] int<lower=0, upper=1> y;
-#>  4: }
-#>  5: parameters {
-#>  6:   real<lower=0, upper=1> theta;
-#>  7: }
-#>  8: model {
-#>  9:   theta ~ beta(1, 1); // uniform prior on interval 0,1
-#> 10:   y ~ bernoulli(theta);
-#> 11: }
-
-# Data as a named list (like RStan)
 stan_data <- list(N = 10, y = c(0,1,0,0,0,0,0,0,0,1))
 
-# Run MCMC using the 'sample' method
-fit_mcmc <- mod$sample(
+# Four chains in parallel with the number of iterations set
+fit <- mod$sample(
   data = stan_data,
   seed = 123,
-  chains = 2,
-  parallel_chains = 2
+  chains = 4,
+  parallel_chains = 4,
+  iter_warmup = 500,
+  iter_sampling = 1000
 )
-#> Running MCMC with 2 parallel chains...
+#> Running MCMC with 4 parallel chains...
 #> 
-#> Chain 1 Iteration:    1 / 2000 [  0%]  (Warmup) 
-#> Chain 1 Iteration:  100 / 2000 [  5%]  (Warmup) 
-#> Chain 1 Iteration:  200 / 2000 [ 10%]  (Warmup) 
-#> Chain 1 Iteration:  300 / 2000 [ 15%]  (Warmup) 
-#> Chain 1 Iteration:  400 / 2000 [ 20%]  (Warmup) 
-#> Chain 1 Iteration:  500 / 2000 [ 25%]  (Warmup) 
-#> Chain 1 Iteration:  600 / 2000 [ 30%]  (Warmup) 
-#> Chain 1 Iteration:  700 / 2000 [ 35%]  (Warmup) 
-#> Chain 1 Iteration:  800 / 2000 [ 40%]  (Warmup) 
-#> Chain 1 Iteration:  900 / 2000 [ 45%]  (Warmup) 
-#> Chain 1 Iteration: 1000 / 2000 [ 50%]  (Warmup) 
-#> Chain 1 Iteration: 1001 / 2000 [ 50%]  (Sampling) 
-#> Chain 1 Iteration: 1100 / 2000 [ 55%]  (Sampling) 
-#> Chain 1 Iteration: 1200 / 2000 [ 60%]  (Sampling) 
-#> Chain 1 Iteration: 1300 / 2000 [ 65%]  (Sampling) 
-#> Chain 1 Iteration: 1400 / 2000 [ 70%]  (Sampling) 
-#> Chain 1 Iteration: 1500 / 2000 [ 75%]  (Sampling) 
-#> Chain 1 Iteration: 1600 / 2000 [ 80%]  (Sampling) 
-#> Chain 1 Iteration: 1700 / 2000 [ 85%]  (Sampling) 
-#> Chain 1 Iteration: 1800 / 2000 [ 90%]  (Sampling) 
-#> Chain 1 Iteration: 1900 / 2000 [ 95%]  (Sampling) 
-#> Chain 1 Iteration: 2000 / 2000 [100%]  (Sampling) 
-#> Chain 2 Iteration:    1 / 2000 [  0%]  (Warmup) 
-#> Chain 2 Iteration:  100 / 2000 [  5%]  (Warmup) 
-#> Chain 2 Iteration:  200 / 2000 [ 10%]  (Warmup) 
-#> Chain 2 Iteration:  300 / 2000 [ 15%]  (Warmup) 
-#> Chain 2 Iteration:  400 / 2000 [ 20%]  (Warmup) 
-#> Chain 2 Iteration:  500 / 2000 [ 25%]  (Warmup) 
-#> Chain 2 Iteration:  600 / 2000 [ 30%]  (Warmup) 
-#> Chain 2 Iteration:  700 / 2000 [ 35%]  (Warmup) 
-#> Chain 2 Iteration:  800 / 2000 [ 40%]  (Warmup) 
-#> Chain 2 Iteration:  900 / 2000 [ 45%]  (Warmup) 
-#> Chain 2 Iteration: 1000 / 2000 [ 50%]  (Warmup) 
-#> Chain 2 Iteration: 1001 / 2000 [ 50%]  (Sampling) 
-#> Chain 2 Iteration: 1100 / 2000 [ 55%]  (Sampling) 
-#> Chain 2 Iteration: 1200 / 2000 [ 60%]  (Sampling) 
-#> Chain 2 Iteration: 1300 / 2000 [ 65%]  (Sampling) 
-#> Chain 2 Iteration: 1400 / 2000 [ 70%]  (Sampling) 
-#> Chain 2 Iteration: 1500 / 2000 [ 75%]  (Sampling) 
-#> Chain 2 Iteration: 1600 / 2000 [ 80%]  (Sampling) 
-#> Chain 2 Iteration: 1700 / 2000 [ 85%]  (Sampling) 
-#> Chain 2 Iteration: 1800 / 2000 [ 90%]  (Sampling) 
-#> Chain 2 Iteration: 1900 / 2000 [ 95%]  (Sampling) 
-#> Chain 2 Iteration: 2000 / 2000 [100%]  (Sampling) 
+#> Chain 1 Iteration:    1 / 1500 [  0%]  (Warmup) 
+#> Chain 1 Iteration:  100 / 1500 [  6%]  (Warmup) 
+#> Chain 1 Iteration:  200 / 1500 [ 13%]  (Warmup) 
+#> Chain 1 Iteration:  300 / 1500 [ 20%]  (Warmup) 
+#> Chain 1 Iteration:  400 / 1500 [ 26%]  (Warmup) 
+#> Chain 1 Iteration:  500 / 1500 [ 33%]  (Warmup) 
+#> Chain 1 Iteration:  501 / 1500 [ 33%]  (Sampling) 
+#> Chain 1 Iteration:  600 / 1500 [ 40%]  (Sampling) 
+#> Chain 1 Iteration:  700 / 1500 [ 46%]  (Sampling) 
+#> Chain 1 Iteration:  800 / 1500 [ 53%]  (Sampling) 
+#> Chain 1 Iteration:  900 / 1500 [ 60%]  (Sampling) 
+#> Chain 1 Iteration: 1000 / 1500 [ 66%]  (Sampling) 
+#> Chain 1 Iteration: 1100 / 1500 [ 73%]  (Sampling) 
+#> Chain 1 Iteration: 1200 / 1500 [ 80%]  (Sampling) 
+#> Chain 1 Iteration: 1300 / 1500 [ 86%]  (Sampling) 
+#> Chain 1 Iteration: 1400 / 1500 [ 93%]  (Sampling) 
+#> Chain 1 Iteration: 1500 / 1500 [100%]  (Sampling) 
+#> Chain 2 Iteration:    1 / 1500 [  0%]  (Warmup) 
+#> Chain 2 Iteration:  100 / 1500 [  6%]  (Warmup) 
+#> Chain 2 Iteration:  200 / 1500 [ 13%]  (Warmup) 
+#> Chain 2 Iteration:  300 / 1500 [ 20%]  (Warmup) 
+#> Chain 2 Iteration:  400 / 1500 [ 26%]  (Warmup) 
+#> Chain 2 Iteration:  500 / 1500 [ 33%]  (Warmup) 
+#> Chain 2 Iteration:  501 / 1500 [ 33%]  (Sampling) 
+#> Chain 2 Iteration:  600 / 1500 [ 40%]  (Sampling) 
+#> Chain 2 Iteration:  700 / 1500 [ 46%]  (Sampling) 
+#> Chain 2 Iteration:  800 / 1500 [ 53%]  (Sampling) 
+#> Chain 2 Iteration:  900 / 1500 [ 60%]  (Sampling) 
+#> Chain 2 Iteration: 1000 / 1500 [ 66%]  (Sampling) 
+#> Chain 2 Iteration: 1100 / 1500 [ 73%]  (Sampling) 
+#> Chain 2 Iteration: 1200 / 1500 [ 80%]  (Sampling) 
+#> Chain 2 Iteration: 1300 / 1500 [ 86%]  (Sampling) 
+#> Chain 2 Iteration: 1400 / 1500 [ 93%]  (Sampling) 
+#> Chain 2 Iteration: 1500 / 1500 [100%]  (Sampling) 
+#> Chain 3 Iteration:    1 / 1500 [  0%]  (Warmup) 
+#> Chain 3 Iteration:  100 / 1500 [  6%]  (Warmup) 
+#> Chain 3 Iteration:  200 / 1500 [ 13%]  (Warmup) 
+#> Chain 3 Iteration:  300 / 1500 [ 20%]  (Warmup) 
+#> Chain 3 Iteration:  400 / 1500 [ 26%]  (Warmup) 
+#> Chain 3 Iteration:  500 / 1500 [ 33%]  (Warmup) 
+#> Chain 3 Iteration:  501 / 1500 [ 33%]  (Sampling) 
+#> Chain 3 Iteration:  600 / 1500 [ 40%]  (Sampling) 
+#> Chain 3 Iteration:  700 / 1500 [ 46%]  (Sampling) 
+#> Chain 3 Iteration:  800 / 1500 [ 53%]  (Sampling) 
+#> Chain 3 Iteration:  900 / 1500 [ 60%]  (Sampling) 
+#> Chain 3 Iteration: 1000 / 1500 [ 66%]  (Sampling) 
+#> Chain 3 Iteration: 1100 / 1500 [ 73%]  (Sampling) 
+#> Chain 3 Iteration: 1200 / 1500 [ 80%]  (Sampling) 
+#> Chain 3 Iteration: 1300 / 1500 [ 86%]  (Sampling) 
+#> Chain 3 Iteration: 1400 / 1500 [ 93%]  (Sampling) 
+#> Chain 3 Iteration: 1500 / 1500 [100%]  (Sampling) 
+#> Chain 4 Iteration:    1 / 1500 [  0%]  (Warmup) 
+#> Chain 4 Iteration:  100 / 1500 [  6%]  (Warmup) 
+#> Chain 4 Iteration:  200 / 1500 [ 13%]  (Warmup) 
+#> Chain 4 Iteration:  300 / 1500 [ 20%]  (Warmup) 
+#> Chain 4 Iteration:  400 / 1500 [ 26%]  (Warmup) 
+#> Chain 4 Iteration:  500 / 1500 [ 33%]  (Warmup) 
+#> Chain 4 Iteration:  501 / 1500 [ 33%]  (Sampling) 
+#> Chain 4 Iteration:  600 / 1500 [ 40%]  (Sampling) 
+#> Chain 4 Iteration:  700 / 1500 [ 46%]  (Sampling) 
+#> Chain 4 Iteration:  800 / 1500 [ 53%]  (Sampling) 
+#> Chain 4 Iteration:  900 / 1500 [ 60%]  (Sampling) 
+#> Chain 4 Iteration: 1000 / 1500 [ 66%]  (Sampling) 
+#> Chain 4 Iteration: 1100 / 1500 [ 73%]  (Sampling) 
+#> Chain 4 Iteration: 1200 / 1500 [ 80%]  (Sampling) 
+#> Chain 4 Iteration: 1300 / 1500 [ 86%]  (Sampling) 
+#> Chain 4 Iteration: 1400 / 1500 [ 93%]  (Sampling) 
+#> Chain 4 Iteration: 1500 / 1500 [100%]  (Sampling) 
 #> Chain 1 finished in 0.0 seconds.
 #> Chain 2 finished in 0.0 seconds.
+#> Chain 3 finished in 0.0 seconds.
+#> Chain 4 finished in 0.0 seconds.
 #> 
-#> Both chains finished successfully.
+#> All 4 chains finished successfully.
 #> Mean chain execution time: 0.0 seconds.
-#> Total execution time: 0.1 seconds.
+#> Total execution time: 0.2 seconds.
 #> 
-
-# Use 'posterior' package for summaries
-fit_mcmc$summary()
+fit$summary()
 #> # A tibble: 2 × 10
 #>   variable   mean median    sd   mad      q5    q95  rhat ess_bulk ess_tail
 #>   <chr>     <dbl>  <dbl> <dbl> <dbl>   <dbl>  <dbl> <dbl>    <dbl>    <dbl>
-#> 1 lp__     -7.32  -7.02  0.799 0.355 -8.89   -6.75   1.00     819.    1020.
-#> 2 theta     0.255  0.240 0.127 0.130  0.0773  0.491  1.00     557.     616.
-
-# Check sampling diagnostics
-fit_mcmc$diagnostic_summary()
+#> 1 lp__     -7.29  -6.99  0.787 0.333 -8.90   -6.75   1.00    1632.    1850.
+#> 2 theta     0.254  0.239 0.124 0.123  0.0805  0.489  1.00    1667.    1631.
+fit$diagnostic_summary()
 #> $num_divergent
-#> [1] 0 0
+#> [1] 0 0 0 0
 #> 
 #> $num_max_treedepth
-#> [1] 0 0
+#> [1] 0 0 0 0
 #> 
 #> $ebfmi
-#> [1] 1.114870 1.030279
+#> [1] 1.1072745 0.8011093 1.2421367 1.0853538
+#> 
+bayesplot::mcmc_hist(fit$draws("theta"))
+#> `stat_bin()` using `bins = 30`. Pick better value `binwidth`.
+
+
+# Sampler settings, here the target acceptance rate and initial step size.
+# refresh = 0 here and below turns off the iteration updates.
+fit <- mod$sample(
+  data = stan_data,
+  seed = 123,
+  adapt_delta = 0.95,
+  step_size = 0.01,
+  refresh = 0
+)
+#> Running MCMC with 4 sequential chains...
+#> 
+#> Chain 1 finished in 0.0 seconds.
+#> Chain 2 finished in 0.0 seconds.
+#> Chain 3 finished in 0.0 seconds.
+#> Chain 4 finished in 0.0 seconds.
+#> 
+#> All 4 chains finished successfully.
+#> Mean chain execution time: 0.0 seconds.
+#> Total execution time: 0.5 seconds.
 #> 
 
-# Get posterior draws
-draws <- fit_mcmc$draws()
-print(draws)
-#> # A draws_array: 1000 iterations, 2 chains, and 2 variables
+# Keep the warmup draws
+fit <- mod$sample(
+  data = stan_data,
+  seed = 123,
+  save_warmup = TRUE,
+  refresh = 0
+)
+#> Running MCMC with 4 sequential chains...
+#> 
+#> Chain 1 finished in 0.0 seconds.
+#> Chain 2 finished in 0.0 seconds.
+#> Chain 3 finished in 0.0 seconds.
+#> Chain 4 finished in 0.0 seconds.
+#> 
+#> All 4 chains finished successfully.
+#> Mean chain execution time: 0.0 seconds.
+#> Total execution time: 0.5 seconds.
+#> 
+fit$draws(inc_warmup = TRUE)
+#> # A draws_array: 2000 iterations, 4 chains, and 2 variables
 #> , , variable = lp__
 #> 
 #>          chain
-#> iteration    1    2
-#>         1 -7.0 -6.8
-#>         2 -7.9 -6.9
-#>         3 -7.4 -6.9
-#>         4 -6.7 -6.8
-#>         5 -6.9 -6.8
+#> iteration   1     2    3    4
+#>         1 -18 -19.2 -6.8 -7.9
+#>         2 -18 -19.2 -6.8 -7.9
+#>         3 -16 -10.2 -6.8 -7.8
+#>         4 -16  -9.6 -7.0 -7.1
+#>         5 -18 -10.2 -6.8 -7.2
 #> 
 #> , , variable = theta
 #> 
 #>          chain
-#> iteration    1    2
-#>         1 0.17 0.28
-#>         2 0.46 0.19
-#>         3 0.41 0.19
-#>         4 0.25 0.28
-#>         5 0.18 0.23
+#> iteration    1     2    3    4
+#>         1 0.86 0.876 0.30 0.47
+#>         2 0.86 0.876 0.30 0.47
+#>         3 0.82 0.038 0.30 0.45
+#>         4 0.83 0.046 0.35 0.37
+#>         5 0.86 0.038 0.28 0.37
+#> 
+#> # ... with 1995 more iterations
+
+# A progress bar in place of the iteration messages. progressr's
+# reporting is turned on once per session, see the Progress bar section.
+if (interactive()) {
+  progressr::handlers(global = TRUE)
+  fit <- mod$sample(data = stan_data, seed = 123, show_progress_bar = TRUE)
+}
+# }
+# \dontrun{
+# The rest of these examples work the same way for every fitting method.
+
+# Draws as a posterior draws object
+fit$draws()
+#> # A draws_array: 1000 iterations, 4 chains, and 2 variables
+#> , , variable = lp__
+#> 
+#>          chain
+#> iteration    1     2    3     4
+#>         1 -7.0  -7.8 -7.0  -9.7
+#>         2 -7.9  -7.8 -7.3  -8.6
+#>         3 -7.4 -10.2 -7.2  -9.8
+#>         4 -6.7  -6.9 -7.1 -10.1
+#>         5 -6.9  -6.8 -7.1  -7.5
+#> 
+#> , , variable = theta
+#> 
+#>          chain
+#> iteration    1    2    3     4
+#>         1 0.17 0.10 0.17 0.046
+#>         2 0.46 0.10 0.14 0.070
+#>         3 0.41 0.63 0.14 0.044
+#>         4 0.25 0.19 0.15 0.039
+#>         5 0.18 0.30 0.15 0.423
 #> 
 #> # ... with 995 more iterations
-
-# Convert to data frame using posterior::as_draws_df
-as_draws_df(draws)
-#> # A draws_df: 1000 iterations, 2 chains, and 2 variables
-#>    lp__ theta
-#> 1  -7.0  0.17
-#> 2  -7.9  0.46
-#> 3  -7.4  0.41
-#> 4  -6.7  0.25
-#> 5  -6.9  0.18
-#> 6  -6.9  0.33
-#> 7  -7.2  0.15
-#> 8  -6.8  0.29
-#> 9  -6.8  0.24
-#> 10 -6.8  0.24
-#> # ... with 1990 more draws
+fit$draws("theta", format = "df")
+#> # A draws_df: 1000 iterations, 4 chains, and 1 variables
+#>    theta
+#> 1   0.17
+#> 2   0.46
+#> 3   0.41
+#> 4   0.25
+#> 5   0.18
+#> 6   0.33
+#> 7   0.15
+#> 8   0.29
+#> 9   0.24
+#> 10  0.24
+#> # ... with 3990 more draws
 #> # ... hidden reserved variables {'.chain', '.iteration', '.draw'}
 
-# Plot posterior using bayesplot (ggplot2)
-mcmc_hist(fit_mcmc$draws("theta"))
-#> `stat_bin()` using `bins = 30`. Pick better value `binwidth`.
-
-
-# Run 'optimize' method to get a point estimate (default is Stan's LBFGS algorithm)
-# and also demonstrate specifying data as a path to a file instead of a list
-my_data_file <- file.path(cmdstan_path(), "examples/bernoulli/bernoulli.data.json")
-fit_optim <- mod$optimize(data = my_data_file, seed = 123)
-#> Initial log joint probability = -16.144 
-#>     Iter      log prob        ||dx||      ||grad||       alpha      alpha0  # evals  Notes  
-#>        6      -5.00402   0.000246518   8.73164e-07           1           1        9    
-#> Optimization terminated normally:  
-#>   Convergence detected: relative gradient magnitude is below tolerance 
-#> Finished in  0.1 seconds.
-fit_optim$summary()
-#> # A tibble: 2 × 2
-#>   variable estimate
-#>   <chr>       <dbl>
-#> 1 lp__       -5.00 
-#> 2 theta       0.200
-
-# Run 'optimize' again with 'jacobian=TRUE' and then draw from Laplace approximation
-# to the posterior
-fit_optim <- mod$optimize(data = my_data_file, jacobian = TRUE)
-#> Initial log joint probability = -7.68921 
-#>     Iter      log prob        ||dx||      ||grad||       alpha      alpha0  # evals  Notes  
-#>        5      -6.74802   0.000156343   7.77687e-07           1           1        8    
-#> Optimization terminated normally:  
-#>   Convergence detected: relative gradient magnitude is below tolerance 
-#> Finished in  0.1 seconds.
-fit_laplace <- mod$laplace(data = my_data_file, mode = fit_optim, draws = 2000)
-#> Calculating Hessian 
-#> Calculating inverse of Cholesky factor 
-#> Generating draws 
-#> iteration: 0 
-#> iteration: 100 
-#> iteration: 200 
-#> iteration: 300 
-#> iteration: 400 
-#> iteration: 500 
-#> iteration: 600 
-#> iteration: 700 
-#> iteration: 800 
-#> iteration: 900 
-#> iteration: 1000 
-#> iteration: 1100 
-#> iteration: 1200 
-#> iteration: 1300 
-#> iteration: 1400 
-#> iteration: 1500 
-#> iteration: 1600 
-#> iteration: 1700 
-#> iteration: 1800 
-#> iteration: 1900 
-#> Finished in  0.1 seconds.
-fit_laplace$summary()
-#> # A tibble: 3 × 7
-#>   variable      mean median    sd   mad      q5      q95
-#>   <chr>        <dbl>  <dbl> <dbl> <dbl>   <dbl>    <dbl>
-#> 1 lp__        -7.25  -6.98  0.710 0.320 -8.61   -6.75   
-#> 2 lp_approx__ -0.514 -0.238 0.729 0.328 -2.01   -0.00168
-#> 3 theta        0.269  0.248 0.124 0.123  0.0991  0.495  
-
-# Run 'variational' method to use ADVI to approximate posterior
-fit_vb <- mod$variational(data = stan_data, seed = 123)
-#> ------------------------------------------------------------ 
-#> EXPERIMENTAL ALGORITHM: 
-#>   This procedure has not been thoroughly tested and may be unstable 
-#>   or buggy. The interface is subject to change. 
-#> ------------------------------------------------------------ 
-#> Gradient evaluation took 2e-06 seconds 
-#> 1000 transitions using 10 leapfrog steps per transition would take 0.02 seconds. 
-#> Adjust your expectations accordingly! 
-#> Begin eta adaptation. 
-#> Iteration:   1 / 250 [  0%]  (Adaptation) 
-#> Iteration:  50 / 250 [ 20%]  (Adaptation) 
-#> Iteration: 100 / 250 [ 40%]  (Adaptation) 
-#> Iteration: 150 / 250 [ 60%]  (Adaptation) 
-#> Iteration: 200 / 250 [ 80%]  (Adaptation) 
-#> Success! Found best value [eta = 1] earlier than expected. 
-#> Begin stochastic gradient ascent. 
-#>   iter             ELBO   delta_ELBO_mean   delta_ELBO_med   notes  
-#>    100           -6.164             1.000            1.000 
-#>    200           -6.225             0.505            1.000 
-#>    300           -6.186             0.339            0.010   MEDIAN ELBO CONVERGED 
-#> Drawing a sample of size 1000 from the approximate posterior...  
-#> COMPLETED. 
-#> Finished in  0.1 seconds.
-fit_vb$summary()
-#> # A tibble: 3 × 7
-#>   variable      mean median    sd   mad     q5      q95
-#>   <chr>        <dbl>  <dbl> <dbl> <dbl>  <dbl>    <dbl>
-#> 1 lp__        -7.14  -6.93  0.528 0.247 -8.21  -6.75   
-#> 2 lp_approx__ -0.520 -0.244 0.740 0.326 -1.90  -0.00227
-#> 3 theta        0.251  0.236 0.107 0.108  0.100  0.446  
-mcmc_hist(fit_vb$draws("theta"))
-#> `stat_bin()` using `bins = 30`. Pick better value `binwidth`.
-
-
-# Run the Pathfinder variational inference method
-fit_pf <- mod$pathfinder(data = stan_data, seed = 123)
-#> Path [1] :Initial log joint density = -18.273334 
-#> Path [1] : Iter      log prob        ||dx||      ||grad||     alpha      alpha0      # evals       ELBO    Best ELBO        Notes  
-#>               5      -6.748e+00      7.082e-04   1.432e-05    1.000e+00  1.000e+00       156 -6.216e+00 -6.145e+00                   
-#> Path [1] :Best Iter: [5] ELBO (-6.145070) evaluations: (156) 
-#> Path [2] :Initial log joint density = -19.192715 
-#> Path [2] : Iter      log prob        ||dx||      ||grad||     alpha      alpha0      # evals       ELBO    Best ELBO        Notes  
-#>               5      -6.748e+00      2.015e-04   2.228e-06    1.000e+00  1.000e+00       156 -6.170e+00 -6.223e+00                   
-#> Path [2] :Best Iter: [2] ELBO (-6.170358) evaluations: (156) 
-#> Path [3] :Initial log joint density = -6.774820 
-#> Path [3] : Iter      log prob        ||dx||      ||grad||     alpha      alpha0      # evals       ELBO    Best ELBO        Notes  
-#>               4      -6.748e+00      1.137e-04   2.596e-07    1.000e+00  1.000e+00       123 -6.243e+00 -6.178e+00                   
-#> Path [3] :Best Iter: [4] ELBO (-6.177909) evaluations: (123) 
-#> Path [4] :Initial log joint density = -7.949193 
-#> Path [4] : Iter      log prob        ||dx||      ||grad||     alpha      alpha0      # evals       ELBO    Best ELBO        Notes  
-#>               5      -6.748e+00      2.145e-04   1.301e-06    1.000e+00  1.000e+00       156 -6.235e+00 -6.197e+00                   
-#> Path [4] :Best Iter: [5] ELBO (-6.197118) evaluations: (156) 
-#> Finished in  0.1 seconds.
-fit_pf$summary()
-#> # A tibble: 4 × 7
-#>   variable      mean median    sd   mad      q5    q95
-#>   <chr>        <dbl>  <dbl> <dbl> <dbl>   <dbl>  <dbl>
-#> 1 lp__        -7.26  -6.97  0.720 0.304 -8.77   -6.75 
-#> 2 lp_approx__ -1.07  -0.724 0.871 0.306 -2.82   -0.451
-#> 3 path__       2.46   2     1.12  1.48   1       4    
-#> 4 theta        0.258  0.241 0.121 0.119  0.0840  0.475
-mcmc_hist(fit_pf$draws("theta"))
-#> `stat_bin()` using `bins = 30`. Pick better value `binwidth`.
-
-
-# Run 'pathfinder' again with more paths, fewer draws per path,
-# better covariance approximation, and fewer LBFGSs iterations
-fit_pf <- mod$pathfinder(data = stan_data, num_paths=10, single_path_draws=40,
-                         history_size=50, max_lbfgs_iters=100)
-#> Warning: Number of PSIS draws is larger than the total number of draws returned by the single Pathfinders. This is likely unintentional and leads to re-sampling from the same draws. 
-#> Path [1] :Initial log joint density = -8.426688 
-#> Path [1] : Iter      log prob        ||dx||      ||grad||     alpha      alpha0      # evals       ELBO    Best ELBO        Notes  
-#>               5      -6.748e+00      2.996e-04   2.260e-06    1.000e+00  1.000e+00       156 -6.227e+00 -6.252e+00                   
-#> Path [1] :Best Iter: [2] ELBO (-6.226879) evaluations: (156) 
-#> Path [2] :Initial log joint density = -18.688704 
-#> Path [2] : Iter      log prob        ||dx||      ||grad||     alpha      alpha0      # evals       ELBO    Best ELBO        Notes  
-#>               5      -6.748e+00      4.604e-04   7.598e-06    1.000e+00  1.000e+00       156 -6.220e+00 -6.271e+00                   
-#> Path [2] :Best Iter: [4] ELBO (-6.219883) evaluations: (156) 
-#> Path [3] :Initial log joint density = -7.309954 
-#> Path [3] : Iter      log prob        ||dx||      ||grad||     alpha      alpha0      # evals       ELBO    Best ELBO        Notes  
-#>               4      -6.748e+00      5.331e-03   1.577e-04    1.000e+00  1.000e+00       123 -6.250e+00 -6.227e+00                   
-#> Path [3] :Best Iter: [4] ELBO (-6.227386) evaluations: (123) 
-#> Path [4] :Initial log joint density = -10.494860 
-#> Path [4] : Iter      log prob        ||dx||      ||grad||     alpha      alpha0      # evals       ELBO    Best ELBO        Notes  
-#>               5      -6.748e+00      7.897e-04   1.064e-05    1.000e+00  1.000e+00       156 -6.233e+00 -6.218e+00                   
-#> Path [4] :Best Iter: [5] ELBO (-6.217926) evaluations: (156) 
-#> Path [5] :Initial log joint density = -8.313355 
-#> Path [5] : Iter      log prob        ||dx||      ||grad||     alpha      alpha0      # evals       ELBO    Best ELBO        Notes  
-#>               5      -6.748e+00      2.828e-04   2.051e-06    1.000e+00  1.000e+00       156 -6.176e+00 -6.195e+00                   
-#> Path [5] :Best Iter: [2] ELBO (-6.175924) evaluations: (156) 
-#> Path [6] :Initial log joint density = -8.282344 
-#> Path [6] : Iter      log prob        ||dx||      ||grad||     alpha      alpha0      # evals       ELBO    Best ELBO        Notes  
-#>               5      -6.748e+00      2.778e-04   1.991e-06    1.000e+00  1.000e+00       156 -6.224e+00 -6.186e+00                   
-#> Path [6] :Best Iter: [5] ELBO (-6.186409) evaluations: (156) 
-#> Path [7] :Initial log joint density = -17.398343 
-#> Path [7] : Iter      log prob        ||dx||      ||grad||     alpha      alpha0      # evals       ELBO    Best ELBO        Notes  
-#>               5      -6.748e+00      1.239e-03   3.219e-05    1.000e+00  1.000e+00       156 -6.255e+00 -6.228e+00                   
-#> Path [7] :Best Iter: [5] ELBO (-6.228209) evaluations: (156) 
-#> Path [8] :Initial log joint density = -6.812363 
-#> Path [8] : Iter      log prob        ||dx||      ||grad||     alpha      alpha0      # evals       ELBO    Best ELBO        Notes  
-#>               3      -6.748e+00      4.582e-03   8.262e-05    9.437e-01  9.437e-01        91 -6.222e+00 -6.285e+00                   
-#> Path [8] :Best Iter: [2] ELBO (-6.221642) evaluations: (91) 
-#> Path [9] :Initial log joint density = -7.183273 
-#> Path [9] : Iter      log prob        ||dx||      ||grad||     alpha      alpha0      # evals       ELBO    Best ELBO        Notes  
-#>               5      -6.748e+00      2.104e-04   1.876e-07    1.000e+00  1.000e+00       156 -6.194e+00 -6.277e+00                   
-#> Path [9] :Best Iter: [3] ELBO (-6.193874) evaluations: (156) 
-#> Path [10] :Initial log joint density = -7.468700 
-#> Path [10] : Iter      log prob        ||dx||      ||grad||     alpha      alpha0      # evals       ELBO    Best ELBO        Notes  
-#>               5      -6.748e+00      8.063e-04   2.027e-06    1.000e+00  1.000e+00       156 -6.211e+00 -6.229e+00                   
-#> Path [10] :Best Iter: [4] ELBO (-6.210918) evaluations: (156) 
-#> Finished in  0.1 seconds.
-
-# Specifying initial values as a function
-fit_mcmc_w_init_fun <- mod$sample(
-  data = stan_data,
-  seed = 123,
-  chains = 2,
-  refresh = 0,
-  init = function() list(theta = runif(1))
+# Data as a path to a JSON or R dump file instead of a list
+data_file <- file.path(
+  cmdstan_path(),
+  "examples/bernoulli/bernoulli.data.json"
 )
-#> Running MCMC with 2 sequential chains...
+fit <- mod$sample(data = data_file, seed = 123, refresh = 0)
+#> Running MCMC with 4 sequential chains...
 #> 
 #> Chain 1 finished in 0.0 seconds.
 #> Chain 2 finished in 0.0 seconds.
+#> Chain 3 finished in 0.0 seconds.
+#> Chain 4 finished in 0.0 seconds.
 #> 
-#> Both chains finished successfully.
+#> All 4 chains finished successfully.
 #> Mean chain execution time: 0.0 seconds.
-#> Total execution time: 0.2 seconds.
+#> Total execution time: 0.5 seconds.
 #> 
-fit_mcmc_w_init_fun_2 <- mod$sample(
+
+# Initial values from a function
+fit <- mod$sample(
   data = stan_data,
   seed = 123,
-  chains = 2,
-  refresh = 0,
-  init = function(chain_id) {
-    # silly but demonstrates optional use of chain_id
-    list(theta = 1 / (chain_id + 1))
-  }
+  init = function() list(theta = runif(1)),
+  refresh = 0
 )
-#> Running MCMC with 2 sequential chains...
+#> Running MCMC with 4 sequential chains...
 #> 
 #> Chain 1 finished in 0.0 seconds.
 #> Chain 2 finished in 0.0 seconds.
+#> Chain 3 finished in 0.0 seconds.
+#> Chain 4 finished in 0.0 seconds.
 #> 
-#> Both chains finished successfully.
+#> All 4 chains finished successfully.
 #> Mean chain execution time: 0.0 seconds.
-#> Total execution time: 0.2 seconds.
+#> Total execution time: 0.5 seconds.
 #> 
-fit_mcmc_w_init_fun_2$init()
+fit$init()
 #> [[1]]
 #> [[1]]$theta
-#> [1] 0.5
+#> [1] 0.3977716
 #> 
 #> 
 #> [[2]]
 #> [[2]]$theta
-#> [1] 0.3333333
+#> [1] 0.8498828
+#> 
+#> 
+#> [[3]]
+#> [[3]]$theta
+#> [1] 0.7418456
+#> 
+#> 
+#> [[4]]
+#> [[4]]$theta
+#> [1] 0.3177902
 #> 
 #> 
 
-# Specifying initial values as a list of lists
-fit_mcmc_w_init_list <- mod$sample(
+# Initial values as one list per chain
+fit <- mod$sample(
   data = stan_data,
   seed = 123,
   chains = 2,
@@ -891,26 +857,109 @@ fit_mcmc_w_init_list <- mod$sample(
 #> 
 #> Both chains finished successfully.
 #> Mean chain execution time: 0.0 seconds.
-#> Total execution time: 0.2 seconds.
+#> Total execution time: 0.3 seconds.
 #> 
-fit_optim_w_init_list <- mod$optimize(
-  data = stan_data,
-  seed = 123,
-  init = list(
-    list(theta = 0.75)
-  )
-)
-#> Initial log joint probability = -11.6657 
-#>     Iter      log prob        ||dx||      ||grad||       alpha      alpha0  # evals  Notes  
-#>        6      -5.00402   0.000237915   9.55309e-07           1           1        9    
-#> Optimization terminated normally:  
-#>   Convergence detected: relative gradient magnitude is below tolerance 
-#> Finished in  0.1 seconds.
-fit_optim_w_init_list$init()
+fit$init()
 #> [[1]]
 #> [[1]]$theta
 #> [1] 0.75
 #> 
 #> 
+#> [[2]]
+#> [[2]]$theta
+#> [1] 0.25
+#> 
+#> 
+
+# Initial values from a previous fit (can be a fit from a different method)
+fit2 <- mod$sample(
+  data = stan_data,
+  seed = 123,
+  init = fit,
+  refresh = 0
+)
+#> Merging chains in order to subset via 'draw'.
+#> Running MCMC with 4 sequential chains...
+#> 
+#> Chain 1 finished in 0.0 seconds.
+#> Chain 2 finished in 0.0 seconds.
+#> Chain 3 finished in 0.0 seconds.
+#> Chain 4 finished in 0.0 seconds.
+#> 
+#> All 4 chains finished successfully.
+#> Mean chain execution time: 0.0 seconds.
+#> Total execution time: 0.5 seconds.
+#> 
+
+# Initial values from a posterior::draws object
+inits <- fit$draws()
+fit <- mod$sample(
+  data = stan_data,
+  seed = 123,
+  init = inits,
+  refresh = 0
+)
+#> Merging chains in order to subset via 'draw'.
+#> Running MCMC with 4 sequential chains...
+#> 
+#> Chain 1 finished in 0.0 seconds.
+#> Chain 2 finished in 0.0 seconds.
+#> Chain 3 finished in 0.0 seconds.
+#> Chain 4 finished in 0.0 seconds.
+#> 
+#> All 4 chains finished successfully.
+#> Mean chain execution time: 0.0 seconds.
+#> Total execution time: 0.5 seconds.
+#> 
+
+# Suppress output from CmdStan while it runs
+fit <- mod$sample(
+  data = stan_data,
+  seed = 123,
+  show_messages = FALSE,
+  show_exceptions = FALSE
+)
+
+# The CSV files CmdStan wrote, in a temporary directory by default. Move
+# them to keep them past the R session. Replace tempdir below with a
+# directory you'll keep.
+fit$output_files()
+#> [1] "/tmp/RtmpwdGmlh/bernoulli-202612172200-01-872c57.csv"
+#> [2] "/tmp/RtmpwdGmlh/bernoulli-202612172200-02-872c57.csv"
+#> [3] "/tmp/RtmpwdGmlh/bernoulli-202612172200-03-872c57.csv"
+#> [4] "/tmp/RtmpwdGmlh/bernoulli-202612172200-04-872c57.csv"
+
+my_dir <- tempdir()
+fit$save_output_files(dir = my_dir, basename = "bernoulli")
+#> Moved 4 files and set internal paths to new locations:
+#> - /tmp/RtmpwdGmlh/bernoulli-202612172200-01-0571be.csv
+#> - /tmp/RtmpwdGmlh/bernoulli-202612172200-02-0571be.csv
+#> - /tmp/RtmpwdGmlh/bernoulli-202612172200-03-0571be.csv
+#> - /tmp/RtmpwdGmlh/bernoulli-202612172200-04-0571be.csv
+
+# Or use output_dir to have CmdStan write them there in the first place,
+# here gzip-compressed to save disk space
+fit <- mod$sample(
+  data = stan_data,
+  seed = 123,
+  output_dir = my_dir,
+  output_basename = "bernoulli",
+  compress = "gzip",
+  refresh = 0
+)
+#> Running MCMC with 4 sequential chains...
+#> 
+#> Chain 1 finished in 0.0 seconds.
+#> Chain 2 finished in 0.0 seconds.
+#> Chain 3 finished in 0.0 seconds.
+#> Chain 4 finished in 0.0 seconds.
+#> 
+#> All 4 chains finished successfully.
+#> Mean chain execution time: 0.0 seconds.
+#> Total execution time: 0.5 seconds.
+#> 
+fit$output_files()
+#> [1] "/tmp/RtmpwdGmlh/bernoulli-01.csv.gz" "/tmp/RtmpwdGmlh/bernoulli-02.csv.gz"
+#> [3] "/tmp/RtmpwdGmlh/bernoulli-03.csv.gz" "/tmp/RtmpwdGmlh/bernoulli-04.csv.gz"
 # }
 ```

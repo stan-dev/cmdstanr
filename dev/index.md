@@ -2,9 +2,8 @@
 
 ### Overview
 
-CmdStanR is a lightweight interface to [Stan](https://mc-stan.org) for R
-users (see [CmdStanPy](https://github.com/stan-dev/cmdstanpy) for
-Python).
+CmdStanR is an interface to [Stan](https://mc-stan.org) for R users (see
+[CmdStanPy](https://github.com/stan-dev/cmdstanpy) for Python).
 
 If you are new to CmdStanR we recommend starting with these vignettes:
 
@@ -14,13 +13,19 @@ If you are new to CmdStanR we recommend starting with these vignettes:
 - [*How does CmdStanR
   work?*](https://mc-stan.org/cmdstanr/articles/cmdstanr-internals.html)
 
+On the CmdStanR
+[website](https://mc-stan.org/cmdstanr/articles/index.html) there are
+additional vignettes covering other topics.
+
 ### Goals
 
 - A clean interface to Stan services so that CmdStanR can keep up with
   Stan releases.
 
-- R code that doesn’t interface directly with C++, only calls compiled
-  executables.
+- R code that calls CmdStan executables rather than linking to Stan’s
+  C++.  
+  Rcpp is only used for optional features like exposing Stan functions
+  to R.
 
 - Modularity: CmdStanR runs Stan’s algorithms and lets downstream
   modules do the analysis.
@@ -31,7 +36,7 @@ If you are new to CmdStanR we recommend starting with these vignettes:
 
 #### Installing the R package
 
-You can install the latest release of the **cmdstanr** R package with
+You can install the latest release of the R package with
 
 ``` r
 
@@ -39,9 +44,8 @@ You can install the latest release of the **cmdstanr** R package with
 install.packages("cmdstanr", repos = c('https://stan-dev.r-universe.dev', getOption("repos")))
 ```
 
-This does not install the vignettes, which take a long time to build,
-but they are always available online at
-<https://mc-stan.org/cmdstanr/articles/>.
+This does not install the vignettes, but they are always available
+online at <https://mc-stan.org/cmdstanr/articles/>.
 
 To instead install the latest development version of the package from
 GitHub use
@@ -55,20 +59,20 @@ remotes::install_github("stan-dev/cmdstanr")
 #### Installing CmdStan
 
 If you don’t already have CmdStan installed then, in addition to
-installing the R package, it is also necessary to install CmdStan using
+installing the R package, it is also necessary to install CmdStan.
 CmdStanR’s
 [`install_cmdstan()`](https://mc-stan.org/cmdstanr/dev/reference/install_cmdstan.md)
-function. A suitable C++ toolchain is also required. Instructions are
-provided in the [*Getting started with
+function can do this for you. A suitable C++ toolchain is also required.
+Instructions are provided in the [*Getting started with
 CmdStanR*](https://mc-stan.org/cmdstanr/articles/cmdstanr.html)
 vignette.
 
 ### Contributing
 
-There is a lot of work still to be done, and we welcome contributions
-from anyone! If you are interested in contributing, please [comment on
-an open issue or open a new
-one](https://github.com/stan-dev/cmdstanr/issues) on GitHub. For more
+We welcome contributions from anyone! If you are interested in
+contributing, please comment on an open
+[issue](https://github.com/stan-dev/cmdstanr/issues), open a new one, or
+post on the Stan [forum](https://discourse.mc-stan.org). For more
 details, please check
 [CONTRIBUTING.md](https://mc-stan.org/cmdstanr/dev/CONTRIBUTING.md).
 

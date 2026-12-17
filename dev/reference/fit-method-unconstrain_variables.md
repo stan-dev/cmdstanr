@@ -14,7 +14,10 @@ unconstrain_variables(variables)
 - variables:
 
   (list) A list of parameter values to transform, in the same format as
-  provided to the `init` argument of the `$sample()` method.
+  provided to the `init` argument of the `$sample()` method. A tuple is
+  an unnamed list of its elements and a complex value an R complex
+  number, as `$constrain_variables()` returns them. A zero-size variable
+  has no unconstrained values and can be left out or included.
 
 ## Value
 
@@ -26,7 +29,6 @@ A numeric vector of unconstrained parameter values.
 [`grad_log_prob()`](https://mc-stan.org/cmdstanr/dev/reference/fit-method-grad_log_prob.md),
 [`constrain_variables()`](https://mc-stan.org/cmdstanr/dev/reference/fit-method-constrain_variables.md),
 [`unconstrain_draws()`](https://mc-stan.org/cmdstanr/dev/reference/fit-method-unconstrain_draws.md),
-[`variable_skeleton()`](https://mc-stan.org/cmdstanr/dev/reference/fit-method-variable_skeleton.md),
 [`hessian()`](https://mc-stan.org/cmdstanr/dev/reference/fit-method-hessian.md)
 
 ## Examples

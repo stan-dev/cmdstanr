@@ -20,7 +20,7 @@ An example of compiling with MPI:
     mod = cmdstan_model("model.stan", cpp_options = mpi_options)
 
 The C++ options that must be supplied to the
-[compile](https://mc-stan.org/cmdstanr/dev/reference/model-method-compile.md)
+[`cmdstan_model()`](https://mc-stan.org/cmdstanr/dev/reference/cmdstan_model.md)
 call are:
 
 - `stan_mpi`: Enables the use of MPI with Stan if `TRUE`.
@@ -69,8 +69,11 @@ sample_mpi(
   sig_figs = NULL,
   show_messages = TRUE,
   show_exceptions = TRUE,
+  show_progress_bar = getOption("cmdstanr_progress_bar", FALSE),
+  show_iteration_messages = !show_progress_bar,
   diagnostics = c("divergences", "treedepth", "ebfmi"),
-  save_cmdstan_config = getOption("cmdstanr_save_config", FALSE)
+  save_cmdstan_config = getOption("cmdstanr_save_config", FALSE),
+  compress = getOption("cmdstanr_compress", "none")
 )
 ```
 
@@ -150,7 +153,9 @@ sample_mpi(
     For other model fitting methods there should be just one sublist.
     The sublists should have named elements corresponding to the
     parameters for which you are specifying initial values. See
-    **Examples**.
+    **Examples**. A tuple parameter is given as an unnamed list of its
+    elements and a complex parameter as an R complex value, see
+    [`write_stan_json()`](https://mc-stan.org/cmdstanr/dev/reference/write_stan_json.md).
 
   - A function that returns a single list with names corresponding to
     the parameters for which you are specifying initial values. The
@@ -360,8 +365,7 @@ sample_mpi(
   sampler generates a new sample without changing the current state of
   the Markov chain; only generated quantities may change. This can be
   useful when, for example, trying to generate pseudo-data using the
-  generated quantities block. For CmdStan versions before 2.36,
-  `fixed_param = TRUE` is mandatory if the parameters block is empty.
+  generated quantities block.
 
 - sig_figs:
 
@@ -391,6 +395,20 @@ sample_mpi(
   [`$output()`](https://mc-stan.org/cmdstanr/dev/reference/fit-method-output.md)
   method of the resulting fit object can be used to display the silenced
   messages.
+
+- show_progress_bar:
+
+  (logical) **Experimental** and may change in a later release. When
+  `TRUE`, shows a progress bar through progressr in place of CmdStan's
+  iteration lines. The default is `FALSE` but can be set to `TRUE` for
+  an entire session by `options(cmdstanr_progress_bar = TRUE)`. The bar
+  also needs progressr's reporting turned on once per session. See the
+  **Progress bar** section below for details.
+
+- show_iteration_messages:
+
+  (logical) Whether to print CmdStan's iteration lines. The default is
+  `!show_progress_bar`, so the progress bar replaces them.
 
 - diagnostics:
 
@@ -425,11 +443,68 @@ sample_mpi(
   header). The default is `FALSE` but can be set to `TRUE` for an entire
   R session by `options(cmdstanr_save_config = TRUE)`.
 
+- compress:
+
+  (string) Compression to apply to the output CSV files after CmdStan
+  finishes (including latent dynamics files, if saved): `"none"` (the
+  default), `"gzip"`, or `"bzip2"`. The fit reads compressed files by
+  decompressing them to a temporary copy first, which makes each read
+  slower in exchange for using less disk space. The `cmdstanr_compress`
+  option sets the default for every fitting method.
+
 ## Value
 
 A
 [`CmdStanMCMC`](https://mc-stan.org/cmdstanr/dev/reference/CmdStanMCMC.md)
 object.
+
+## Progress bar
+
+### Setup
+
+The bar needs two things: `show_progress_bar = TRUE`, either in each
+`$sample()` call or once per session with
+`options(cmdstanr_progress_bar = TRUE)`, and progressr's reporting
+turned on once per session with `progressr::handlers(global = TRUE)`.
+The following turns on the progress bar for an entire R session:
+
+    options(cmdstanr_progress_bar = TRUE)
+    progressr::handlers(global = TRUE)
+
+This also works to enable the bar when another package such as brms
+calls `$sample()` for you.
+
+CmdStanR shows one bar for all chains rather than one per chain, because
+older versions of RStudio's console only support single-line bars. The
+default is to show the progress bar instead of CmdStan's iteration
+lines, but those can be kept with `show_iteration_messages = TRUE`. The
+per-chain timing lines print once the bar is done.
+
+### Choosing a bar
+
+The default progress bar is very simple. To customize it, select one of
+the many available handlers, for example `progressr::handlers("cli")`.
+The progressr vignette on
+[handlers](https://progressr.futureverse.org/articles/progressr-11-handlers.html)
+lists the bars it ships and their options.
+
+### Overhead and the `refresh` argument
+
+The bar advances with CmdStan's iteration lines, one every `refresh`
+iterations (CmdStan's default is 100). With `refresh = 0` CmdStan prints
+none, so no bar is shown. A small `refresh` adds overhead, because
+CmdStanR reads every line CmdStan prints, with or without the bar. For a
+model that samples quickly the overhead can be noticeable. For a slow
+model it is small next to the sampling time, and `refresh = 1` gives the
+smoothest bar.
+
+### Quarto and R Markdown
+
+In a Quarto or R Markdown document, write
+`if (interactive()) progressr::handlers(global = TRUE)` in the setup
+chunk, because the call fails while the document renders. Add
+`options(cmdstanr_progress_bar = interactive())` to keep CmdStan's
+iteration lines in the rendered output.
 
 ## References
 
@@ -457,13 +532,14 @@ The Stan Math Library's documentation
 support in Stan.
 
 Other CmdStanModel methods:
+[`model-method-build_info`](https://mc-stan.org/cmdstanr/dev/reference/model-method-build_info.md),
 [`model-method-check_syntax`](https://mc-stan.org/cmdstanr/dev/reference/model-method-check_syntax.md),
 [`model-method-cmdstan_defaults`](https://mc-stan.org/cmdstanr/dev/reference/model-method-cmdstan_defaults.md),
-[`model-method-compile`](https://mc-stan.org/cmdstanr/dev/reference/model-method-compile.md),
 [`model-method-diagnose`](https://mc-stan.org/cmdstanr/dev/reference/model-method-diagnose.md),
 [`model-method-expose_functions`](https://mc-stan.org/cmdstanr/dev/reference/model-method-expose_functions.md),
 [`model-method-format`](https://mc-stan.org/cmdstanr/dev/reference/model-method-format.md),
 [`model-method-generate-quantities`](https://mc-stan.org/cmdstanr/dev/reference/model-method-generate-quantities.md),
+[`model-method-is_current`](https://mc-stan.org/cmdstanr/dev/reference/model-method-is_current.md),
 [`model-method-laplace`](https://mc-stan.org/cmdstanr/dev/reference/model-method-laplace.md),
 [`model-method-model-info`](https://mc-stan.org/cmdstanr/dev/reference/model-method-model-info.md),
 [`model-method-optimize`](https://mc-stan.org/cmdstanr/dev/reference/model-method-optimize.md),

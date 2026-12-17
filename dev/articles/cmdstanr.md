@@ -2,11 +2,11 @@
 
 ## Introduction
 
-CmdStanR (Command Stan R) is a lightweight interface to
-[Stan](https://mc-stan.org/) for R users that provides an alternative to
-the traditional [RStan](https://mc-stan.org/rstan/) interface. See the
-[*Comparison with RStan*](#comparison-with-rstan) section later in this
-vignette for more details on how the two interfaces differ.
+CmdStanR (Command Stan R) is an interface to
+[Stan](https://mc-stan.org/) for R users and an alternative to the
+[RStan](https://mc-stan.org/rstan/) interface. See the [*Comparison with
+RStan*](#comparison-with-rstan) section later in this vignette for more
+details on how the two interfaces differ.
 
 Using CmdStanR requires installing the **cmdstanr** R package and also
 CmdStan, the command line interface to Stan. First we install the R
@@ -31,7 +31,7 @@ color_scheme_set("brightblue")
 
 ## Installing CmdStan
 
-CmdStanR requires a working installation of version 2.35 or later of
+CmdStanR requires a working installation of version 2.37 or later of
 [CmdStan](https://mc-stan.org/users/interfaces/cmdstan.html), the
 command line interface to Stan. If you don’t have CmdStan installed,
 CmdStanR can install it for you, assuming you have a suitable C++
@@ -76,7 +76,7 @@ automate this to avoid having to manually set the path every session:
 
 2.  If no environment variable is found when loaded but any directory in
     the form `".cmdstan/cmdstan-[version]"`, for example
-    `".cmdstan/cmdstan-2.35.0"`, exists in the user’s home directory
+    `".cmdstan/cmdstan-2.37.0"`, exists in the user’s home directory
     (`Sys.getenv("HOME")`, *not* the current working directory) then the
     path to the CmdStan with the largest version number will be set as
     the path to CmdStan for the R session. This is the same as the
@@ -228,7 +228,7 @@ fit <- mod$sample(
 
     All 4 chains finished successfully.
     Mean chain execution time: 0.0 seconds.
-    Total execution time: 0.2 seconds.
+    Total execution time: 0.3 seconds.
 
 There are many more arguments that can be passed to the `$sample()`
 method. For example, initial values can be specified with the `init`
@@ -267,8 +267,8 @@ fit$summary()
     # A tibble: 2 × 10
       variable   mean median    sd   mad      q5    q95  rhat ess_bulk ess_tail
       <chr>     <dbl>  <dbl> <dbl> <dbl>   <dbl>  <dbl> <dbl>    <dbl>    <dbl>
-    1 lp__     -7.30  -7.01  0.805 0.345 -8.82   -6.75   1.00    1834.    2187.
-    2 theta     0.257  0.243 0.124 0.126  0.0792  0.486  1.00    1165.    1581.
+    1 lp__     -7.32  -7.01  0.813 0.352 -8.98   -6.75   1.00    1497.    1530.
+    2 theta     0.251  0.235 0.125 0.126  0.0769  0.482  1.00    1243.    1074.
 
 ``` r
 
@@ -278,8 +278,8 @@ fit$summary(variables = c("theta", "lp__"), "mean", "sd")
     # A tibble: 2 × 3
       variable   mean    sd
       <chr>     <dbl> <dbl>
-    1 theta     0.257 0.124
-    2 lp__     -7.30  0.805
+    1 theta     0.251 0.125
+    2 lp__     -7.32  0.813
 
 ``` r
 
@@ -290,7 +290,7 @@ fit$summary("theta", pr_lt_half = ~ mean(. <= 0.5))
     # A tibble: 1 × 2
       variable pr_lt_half
       <chr>         <dbl>
-    1 theta         0.960
+    1 theta         0.962
 
 ``` r
 
@@ -305,8 +305,8 @@ fit$summary(
     # A tibble: 2 × 9
       variable   mean median    sd   mad      q5    q95    q2.5  q97.5
       <chr>     <dbl>  <dbl> <dbl> <dbl>   <dbl>  <dbl>   <dbl>  <dbl>
-    1 lp__     -7.30  -7.01  0.805 0.345 -8.82   -6.75  -9.37   -6.75 
-    2 theta     0.257  0.243 0.124 0.126  0.0792  0.486  0.0615  0.531
+    1 lp__     -7.32  -7.01  0.813 0.352 -8.98   -6.75  -9.56   -6.75 
+    2 theta     0.251  0.235 0.125 0.126  0.0769  0.482  0.0569  0.537
 
 #### CmdStan’s stansummary utility
 
@@ -334,7 +334,7 @@ draws_arr <- fit$draws() # or format="array"
 str(draws_arr)
 ```
 
-     'draws_array' num [1:1000, 1:4, 1:2] -7.01 -7.89 -7.41 -6.75 -6.91 ...
+     'draws_array' num [1:1000, 1:4, 1:2] -6.99 -7.91 -7.42 -6.75 -6.9 ...
      - attr(*, "dimnames")=List of 3
       ..$ iteration: chr [1:1000] "1" "2" "3" "4" ...
       ..$ chain    : chr [1:4] "1" "2" "3" "4"
@@ -348,8 +348,8 @@ str(draws_df)
 ```
 
     draws_df [4,000 × 5] (S3: draws_df/draws/tbl_df/tbl/data.frame)
-     $ lp__      : num [1:4000] -7.01 -7.89 -7.41 -6.75 -6.91 ...
-     $ theta     : num [1:4000] 0.168 0.461 0.409 0.249 0.185 ...
+     $ lp__      : num [1:4000] -6.99 -7.91 -7.42 -6.75 -6.9 ...
+     $ theta     : num [1:4000] 0.17 0.464 0.41 0.249 0.185 ...
      $ .chain    : int [1:4000] 1 1 1 1 1 1 1 1 1 1 ...
      $ .iteration: int [1:4000] 1 2 3 4 5 6 7 8 9 10 ...
      $ .draw     : int [1:4000] 1 2 3 4 5 6 7 8 9 10 ...
@@ -426,7 +426,7 @@ The default is as a 3-D array (iteration x chain x variable).
 str(fit$sampler_diagnostics())
 ```
 
-     'draws_array' num [1:1000, 1:4, 1:6] 0.688 0.811 1 0.966 0.976 ...
+     'draws_array' num [1:1000, 1:4, 1:6] 0.693 0.805 1 0.966 0.976 ...
      - attr(*, "dimnames")=List of 3
       ..$ iteration: chr [1:1000] "1" "2" "3" "4" ...
       ..$ chain    : chr [1:4] "1" "2" "3" "4"
@@ -439,12 +439,12 @@ str(fit$sampler_diagnostics(format = "df"))
 ```
 
     draws_df [4,000 × 9] (S3: draws_df/draws/tbl_df/tbl/data.frame)
-     $ accept_stat__: num [1:4000] 0.688 0.811 1 0.966 0.976 ...
-     $ stepsize__   : num [1:4000] 0.905 0.905 0.905 0.905 0.905 ...
+     $ accept_stat__: num [1:4000] 0.693 0.805 1 0.966 0.976 ...
+     $ stepsize__   : num [1:4000] 0.904 0.904 0.904 0.904 0.904 ...
      $ treedepth__  : num [1:4000] 2 1 2 2 2 1 2 1 2 1 ...
      $ n_leapfrog__ : num [1:4000] 3 3 3 3 3 3 3 3 3 3 ...
      $ divergent__  : num [1:4000] 0 0 0 0 0 0 0 0 0 0 ...
-     $ energy__     : num [1:4000] 8.95 8.77 7.87 7.64 6.93 ...
+     $ energy__     : num [1:4000] 8.94 8.77 7.89 7.64 6.93 ...
      $ .chain       : int [1:4000] 1 1 1 1 1 1 1 1 1 1 ...
      $ .iteration   : int [1:4000] 1 2 3 4 5 6 7 8 9 10 ...
      $ .draw        : int [1:4000] 1 2 3 4 5 6 7 8 9 10 ...
@@ -466,7 +466,7 @@ fit$diagnostic_summary()
     [1] 0 0 0 0
 
     $ebfmi
-    [1] 1.114870 1.030279 1.053383 1.077471
+    [1] 1.0925682 0.7911987 1.0548469 0.9609092
 
 We see the number of divergences for each of the four chains, the number
 of times the maximum treedepth was hit for each chain, and the E-BFMI
@@ -481,7 +481,7 @@ suffers from divergences.
 fit_with_warning <- cmdstanr_example("schools")
 ```
 
-    Warning: 119 of 4000 (3.0%) transitions ended with a divergence.
+    Warning: 106 of 4000 (2.6%) transitions ended with a divergence.
     See https://mc-stan.org/misc/warnings for details.
 
     Warning: 1 of 4 chains had an E-BFMI less than 0.3.
@@ -496,7 +496,7 @@ regenerate this warning message later using
 diagnostics <- fit_with_warning$diagnostic_summary()
 ```
 
-    Warning: 119 of 4000 (3.0%) transitions ended with a divergence.
+    Warning: 106 of 4000 (2.6%) transitions ended with a divergence.
     See https://mc-stan.org/misc/warnings for details.
 
     Warning: 1 of 4 chains had an E-BFMI less than 0.3.
@@ -508,13 +508,13 @@ print(diagnostics)
 ```
 
     $num_divergent
-    [1]  3 54 20 42
+    [1] 28 14 44 20
 
     $num_max_treedepth
     [1] 0 0 0 0
 
     $ebfmi
-    [1] 0.2709927 0.3625987 0.3117667 0.3331180
+    [1] 0.4156668 0.3011977 0.2501975 0.4465202
 
 ``` r
 
@@ -522,7 +522,7 @@ print(diagnostics)
 sum(diagnostics$num_divergent)
 ```
 
-    [1] 119
+    [1] 106
 
 #### CmdStan’s diagnose utility
 
@@ -835,10 +835,10 @@ example.
 The
 [`$save_object()`](https://mc-stan.org/cmdstanr/reference/fit-method-save_object.html)
 method provided by CmdStanR is the most convenient way to save a fitted
-model object to disk and ensure that all of the contents are available
-when reading the object back into R. By default, `fit$save_object()`
-will use the `RDS` format to save the object. The saved object can then
-be read back into R using
+model object to disk and ensure that all of the draws and diagnostics
+are available when reading the object back into R. By default,
+`fit$save_object()` will use the `RDS` format to save the object. The
+saved object can then be read back into R using
 [`readRDS()`](https://rdrr.io/r/base/readRDS.html).
 
 ``` r
@@ -850,7 +850,7 @@ fit2 <- readRDS("fit.RDS")
 
 But if your model object is large, then `fit$save_object()` can take a
 long time if saving in the default RDS format. For large objects, we
-recommend using the much faster [`qs2`](https://github.com/traversc/qs2)
+recommend using the much faster [`qs2`](https://github.com/qsbase/qs2)
 format. The saved object can then be read back into R using
 [`qs2::qs_read()`](https://rdrr.io/pkg/qs2/man/qs_read.html).
 

@@ -89,7 +89,9 @@ diagnose(
     For other model fitting methods there should be just one sublist.
     The sublists should have named elements corresponding to the
     parameters for which you are specifying initial values. See
-    **Examples**.
+    **Examples**. A tuple parameter is given as an unnamed list of its
+    elements and a complex parameter as an R complex value, see
+    [`write_stan_json()`](https://mc-stan.org/cmdstanr/dev/reference/write_stan_json.md).
 
   - A function that returns a single list with names corresponding to
     the parameters for which you are specifying initial values. The
@@ -215,12 +217,13 @@ The Stan and CmdStan documentation:
   [mc-stan.org/docs/cmdstan-guide](https://mc-stan.org/docs/cmdstan-guide/)
 
 Other CmdStanModel methods:
+[`model-method-build_info`](https://mc-stan.org/cmdstanr/dev/reference/model-method-build_info.md),
 [`model-method-check_syntax`](https://mc-stan.org/cmdstanr/dev/reference/model-method-check_syntax.md),
 [`model-method-cmdstan_defaults`](https://mc-stan.org/cmdstanr/dev/reference/model-method-cmdstan_defaults.md),
-[`model-method-compile`](https://mc-stan.org/cmdstanr/dev/reference/model-method-compile.md),
 [`model-method-expose_functions`](https://mc-stan.org/cmdstanr/dev/reference/model-method-expose_functions.md),
 [`model-method-format`](https://mc-stan.org/cmdstanr/dev/reference/model-method-format.md),
 [`model-method-generate-quantities`](https://mc-stan.org/cmdstanr/dev/reference/model-method-generate-quantities.md),
+[`model-method-is_current`](https://mc-stan.org/cmdstanr/dev/reference/model-method-is_current.md),
 [`model-method-laplace`](https://mc-stan.org/cmdstanr/dev/reference/model-method-laplace.md),
 [`model-method-model-info`](https://mc-stan.org/cmdstanr/dev/reference/model-method-model-info.md),
 [`model-method-optimize`](https://mc-stan.org/cmdstanr/dev/reference/model-method-optimize.md),
@@ -239,9 +242,9 @@ test <- cmdstanr_example("logistic", method = "diagnose")
 # retrieve the gradients
 test$gradients()
 #>   param_idx     value    model finite_diff        error
-#> 1         0 -0.600900  19.8734     19.8734  4.50492e-09
-#> 2         1  0.489817 -19.1212    -19.1212  3.71502e-09
-#> 3         2 -0.823247  10.2858     10.2858  3.87187e-09
-#> 4         3 -1.493100  32.6105     32.6105 -5.45285e-09
+#> 1         0 -0.255100  12.2161     12.2161 -1.14640e-08
+#> 2         1  0.690993 -22.2288    -22.2288  9.84959e-09
+#> 3         2 -1.422010  19.7057     19.7057  4.31501e-09
+#> 4         3 -0.254377  16.5155     16.5155 -9.17342e-09
 # }
 ```

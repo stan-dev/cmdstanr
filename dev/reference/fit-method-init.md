@@ -26,11 +26,11 @@ fit <- cmdstanr_example("logistic", init = init_fun, chains = 2)
 str(fit$init())
 #> List of 2
 #>  $ :List of 2
-#>   ..$ alpha: num -0.789
-#>   ..$ beta : num [1:3] 0.588 -0.711 1.585
+#>   ..$ alpha: num -0.795
+#>   ..$ beta : num [1:3] -1.57 -1.04 1.02
 #>  $ :List of 2
-#>   ..$ alpha: num 0.676
-#>   ..$ beta : num [1:3] -0.233 0.637 -1.371
+#>   ..$ alpha: num -0.702
+#>   ..$ beta : num [1:3] 0.9733 -0.0768 0.8929
 
 # partial inits (only specifying for a subset of parameters)
 init_list <- list(

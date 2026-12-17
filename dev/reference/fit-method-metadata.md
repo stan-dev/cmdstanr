@@ -25,7 +25,7 @@ str(fit_mcmc$metadata())
 #>  $ stan_version_major  : num 2
 #>  $ stan_version_minor  : num 40
 #>  $ stan_version_patch  : num 0
-#>  $ start_datetime      : chr "2026-10-14 07:50:54 UTC"
+#>  $ start_datetime      : chr "2026-12-17 21:57:02 UTC"
 #>  $ method              : chr "sample"
 #>  $ save_warmup         : int 0
 #>  $ thin                : num 1
@@ -43,15 +43,15 @@ str(fit_mcmc$metadata())
 #>  $ num_chains          : int 4
 #>  $ id                  : num [1:4] 1 2 3 4
 #>  $ init                : num [1:4] 2 2 2 2
-#>  $ seed                : num 2.06e+09
+#>  $ seed                : num 1.02e+09
 #>  $ refresh             : num 100
 #>  $ sig_figs            : num 8
-#>  $ profile_file        : chr "/tmp/RtmpZRxBGt/logistic-profile-202610140750-01-962540.csv"
+#>  $ profile_file        : chr "/tmp/RtmpwdGmlh/logistic-profile-202612172157-01-6ae78f.csv"
 #>  $ save_cmdstan_config : int 0
 #>  $ stanc_version       : chr "stanc3 v2.40.0"
 #>  $ sampler_diagnostics : chr [1:6] "accept_stat__" "stepsize__" "treedepth__" "n_leapfrog__" ...
 #>  $ variables           : chr [1:105] "lp__" "alpha" "beta[1]" "beta[2]" ...
-#>  $ step_size_adaptation: num [1:4] 0.751 0.687 0.723 0.832
+#>  $ step_size_adaptation: num [1:4] 0.718 0.802 0.701 0.763
 #>  $ model_name          : chr "logistic_model"
 #>  $ adapt_engaged       : int 1
 #>  $ adapt_delta         : num 0.8
@@ -62,9 +62,9 @@ str(fit_mcmc$metadata())
 #>  $ threads_per_chain   : num 1
 #>  $ time                :'data.frame':    4 obs. of  4 variables:
 #>   ..$ chain_id: num [1:4] 1 2 3 4
-#>   ..$ warmup  : num [1:4] 0.015 0.015 0.015 0.014
-#>   ..$ sampling: num [1:4] 0.046 0.046 0.046 0.043
-#>   ..$ total   : num [1:4] 0.061 0.061 0.061 0.057
+#>   ..$ warmup  : num [1:4] 0.009 0.009 0.009 0.009
+#>   ..$ sampling: num [1:4] 0.037 0.035 0.036 0.036
+#>   ..$ total   : num [1:4] 0.046 0.044 0.045 0.045
 #>  $ stan_variable_sizes :List of 4
 #>   ..$ lp__   : num 1
 #>   ..$ alpha  : num 1
@@ -79,7 +79,7 @@ str(fit_optim$metadata())
 #>  $ stan_version_major : num 2
 #>  $ stan_version_minor : num 40
 #>  $ stan_version_patch : num 0
-#>  $ start_datetime     : chr "2026-10-14 07:50:54 UTC"
+#>  $ start_datetime     : chr "2026-12-17 21:57:03 UTC"
 #>  $ method             : chr "optimize"
 #>  $ algorithm          : chr "lbfgs"
 #>  $ init_alpha         : num 0.001
@@ -94,10 +94,10 @@ str(fit_optim$metadata())
 #>  $ save_iterations    : int 0
 #>  $ id                 : num 1
 #>  $ init               : num 2
-#>  $ seed               : num 9.39e+08
+#>  $ seed               : num 9.45e+08
 #>  $ refresh            : num 100
 #>  $ sig_figs           : num 8
-#>  $ profile_file       : chr "/tmp/RtmpZRxBGt/logistic-profile-202610140750-01-072317.csv"
+#>  $ profile_file       : chr "/tmp/RtmpwdGmlh/logistic-profile-202612172157-01-45bbf7.csv"
 #>  $ save_cmdstan_config: int 0
 #>  $ stanc_version      : chr "stanc3 v2.40.0"
 #>  $ sampler_diagnostics: chr "converged__"
@@ -119,7 +119,7 @@ str(fit_vb$metadata())
 #>  $ stan_version_major : num 2
 #>  $ stan_version_minor : num 40
 #>  $ stan_version_patch : num 0
-#>  $ start_datetime     : chr "2026-10-14 07:50:55 UTC"
+#>  $ start_datetime     : chr "2026-12-17 21:57:04 UTC"
 #>  $ method             : chr "variational"
 #>  $ algorithm          : chr "meanfield"
 #>  $ iter               : num 50
@@ -131,10 +131,10 @@ str(fit_vb$metadata())
 #>  $ output_samples     : num 1000
 #>  $ id                 : num 1
 #>  $ init               : num 2
-#>  $ seed               : num 5.02e+08
+#>  $ seed               : num 1.43e+09
 #>  $ refresh            : num 100
 #>  $ sig_figs           : num 8
-#>  $ profile_file       : chr "/tmp/RtmpZRxBGt/logistic-profile-202610140750-01-83142c.csv"
+#>  $ profile_file       : chr "/tmp/RtmpwdGmlh/logistic-profile-202612172157-01-46ec01.csv"
 #>  $ save_cmdstan_config: int 0
 #>  $ stanc_version      : chr "stanc3 v2.40.0"
 #>  $ sampler_diagnostics: chr(0) 

@@ -4,11 +4,19 @@ The `$variables()` method of a
 [`CmdStanModel`](https://mc-stan.org/cmdstanr/dev/reference/CmdStanModel.md)
 object returns a list, each element representing a Stan model block:
 `data`, `parameters`, `transformed_parameters` and
-`generated_quantities`.
+`generated_quantities`. The information describes the program the
+executable was built from, captured when the model object was created.
 
-Each element contains a list of variables, with each variable
-represented as a list with information on its scalar type (`real` or
-`int`) and number of dimensions.
+The standalone function `variables_stan_file()` returns the same list
+for a Stan program as it is now, without creating a model object or
+compiling.
+
+Each element in the returned object contains a list of variables, with
+each variable represented as a list with information on its scalar type
+(`real`, `int` or `complex`) and number of dimensions. A tuple's `type`
+is instead a list with one such entry per tuple element, nested for
+nested tuples, and its `dimensions` count only the array dimensions
+around the tuple.
 
 The number of dimensions reported is the number of indexing dimensions
 in the declared Stan variable, equivalently the number of indices needed
@@ -25,12 +33,30 @@ part of the model's input or output.
 
 ``` r
 variables()
+
+variables_stan_file(stan_file, include_paths = NULL)
 ```
+
+## Arguments
+
+- stan_file:
+
+  (string) The path to a Stan program.
+
+- include_paths:
+
+  (character vector) Paths to directories where Stan should look for
+  files specified in `#include` directives in the Stan program. Relative
+  paths are resolved against the working directory when the model object
+  is created and stored as absolute paths, so subsequent changes to the
+  working directory do not affect them. When the program contains
+  `#include` directives and no paths are given, the program's own
+  directory is used.
 
 ## Value
 
-The method returns a list with information on input and output variables
-for each of the Stan model blocks.
+A list with information on input and output variables for each of the
+Stan model blocks.
 
 ## See also
 
@@ -38,13 +64,14 @@ for each of the Stan model blocks.
 for writing data for CmdStan.
 
 Other CmdStanModel methods:
+[`model-method-build_info`](https://mc-stan.org/cmdstanr/dev/reference/model-method-build_info.md),
 [`model-method-check_syntax`](https://mc-stan.org/cmdstanr/dev/reference/model-method-check_syntax.md),
 [`model-method-cmdstan_defaults`](https://mc-stan.org/cmdstanr/dev/reference/model-method-cmdstan_defaults.md),
-[`model-method-compile`](https://mc-stan.org/cmdstanr/dev/reference/model-method-compile.md),
 [`model-method-diagnose`](https://mc-stan.org/cmdstanr/dev/reference/model-method-diagnose.md),
 [`model-method-expose_functions`](https://mc-stan.org/cmdstanr/dev/reference/model-method-expose_functions.md),
 [`model-method-format`](https://mc-stan.org/cmdstanr/dev/reference/model-method-format.md),
 [`model-method-generate-quantities`](https://mc-stan.org/cmdstanr/dev/reference/model-method-generate-quantities.md),
+[`model-method-is_current`](https://mc-stan.org/cmdstanr/dev/reference/model-method-is_current.md),
 [`model-method-laplace`](https://mc-stan.org/cmdstanr/dev/reference/model-method-laplace.md),
 [`model-method-model-info`](https://mc-stan.org/cmdstanr/dev/reference/model-method-model-info.md),
 [`model-method-optimize`](https://mc-stan.org/cmdstanr/dev/reference/model-method-optimize.md),
@@ -69,8 +96,7 @@ parameters {
 }
 ")
 
-# create a CmdStanModel object, compiling the model is not required
-mod <- cmdstan_model(stan_file, compile = FALSE)
+mod <- cmdstan_model(stan_file)
 
 vars <- mod$variables()
 str(vars)

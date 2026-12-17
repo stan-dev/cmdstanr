@@ -6,7 +6,7 @@ object runs Stan's standalone generated quantities to obtain generated
 quantities based on previously fitted parameters.
 
 Any argument left as `NULL` will default to the default value used by
-the installed version of CmdStan. See the [CmdStan User’s
+the installed version of CmdStan. See the [CmdStan User's
 Guide](https://mc-stan.org/docs/cmdstan-guide/) for more details on the
 default arguments. These values are also available via the
 [`$cmdstan_defaults`](https://mc-stan.org/cmdstanr/dev/reference/model-method-cmdstan_defaults.md)
@@ -26,7 +26,8 @@ generate_quantities(
   threads_per_chain = NULL,
   opencl_ids = NULL,
   show_messages = TRUE,
-  show_exceptions = TRUE
+  show_exceptions = TRUE,
+  compress = getOption("cmdstanr_compress", "none")
 )
 ```
 
@@ -53,7 +54,8 @@ generate_quantities(
     [`$draws()`](https://mc-stan.org/cmdstanr/dev/reference/fit-method-draws.md)
     method.
 
-  - A character vector of paths to CmdStan CSV output files.
+  - A character vector of paths to CmdStan CSV output files (`.csv`,
+    `.csv.gz` or `.csv.bz2`).
 
   For a
   [CmdStanMLE](https://mc-stan.org/cmdstanr/dev/reference/CmdStanMLE.md)
@@ -156,22 +158,26 @@ generate_quantities(
 - threads_per_chain:
 
   (positive integer) If the model was
-  [compiled](https://mc-stan.org/cmdstanr/dev/reference/model-method-compile.md)
+  [compiled](https://mc-stan.org/cmdstanr/dev/reference/cmdstan_model.md)
   with threading support, the number of threads to use in parallelized
   sections *within* an MCMC chain (e.g., when using the Stan functions
   `reduce_sum()` or `map_rect()`). This is in contrast with
   `parallel_chains`, which specifies the number of chains to run in
   parallel. The actual number of CPU cores used is
-  `parallel_chains*threads_per_chain`. For an example of using threading
-  see the Stan case study [Reduce Sum: A Minimal
+  `parallel_chains*threads_per_chain`. If not set, CmdStan uses one
+  thread, or the value of the `STAN_NUM_THREADS` environment variable if
+  that is set. A model built with threading pays a small, constant cost
+  even when it runs on one thread, so build with threading only the
+  models that use it. For an example of using threading see the Stan
+  case study [Reduce Sum: A Minimal
   Example](https://mc-stan.org/users/documentation/case-studies/reduce_sum_tutorial.html).
 
 - opencl_ids:
 
   (integer vector of length 2) The platform and device IDs of the OpenCL
   device to use for fitting. The model must be compiled with
-  `cpp_options = list(stan_opencl = TRUE)` for this argument to have an
-  effect.
+  `cpp_options = list(stan_opencl = TRUE)`, otherwise setting this
+  argument is an error.
 
 - show_messages:
 
@@ -193,6 +199,15 @@ generate_quantities(
   method of the resulting fit object can be used to display the silenced
   messages.
 
+- compress:
+
+  (string) Compression to apply to the output CSV files after CmdStan
+  finishes (including latent dynamics files, if saved): `"none"` (the
+  default), `"gzip"`, or `"bzip2"`. The fit reads compressed files by
+  decompressing them to a temporary copy first, which makes each read
+  slower in exchange for using less disk space. The `cmdstanr_compress`
+  option sets the default for every fitting method.
+
 ## Value
 
 A [`CmdStanGQ`](https://mc-stan.org/cmdstanr/dev/reference/CmdStanGQ.md)
@@ -213,12 +228,13 @@ The Stan and CmdStan documentation:
   [mc-stan.org/docs/cmdstan-guide](https://mc-stan.org/docs/cmdstan-guide/)
 
 Other CmdStanModel methods:
+[`model-method-build_info`](https://mc-stan.org/cmdstanr/dev/reference/model-method-build_info.md),
 [`model-method-check_syntax`](https://mc-stan.org/cmdstanr/dev/reference/model-method-check_syntax.md),
 [`model-method-cmdstan_defaults`](https://mc-stan.org/cmdstanr/dev/reference/model-method-cmdstan_defaults.md),
-[`model-method-compile`](https://mc-stan.org/cmdstanr/dev/reference/model-method-compile.md),
 [`model-method-diagnose`](https://mc-stan.org/cmdstanr/dev/reference/model-method-diagnose.md),
 [`model-method-expose_functions`](https://mc-stan.org/cmdstanr/dev/reference/model-method-expose_functions.md),
 [`model-method-format`](https://mc-stan.org/cmdstanr/dev/reference/model-method-format.md),
+[`model-method-is_current`](https://mc-stan.org/cmdstanr/dev/reference/model-method-is_current.md),
 [`model-method-laplace`](https://mc-stan.org/cmdstanr/dev/reference/model-method-laplace.md),
 [`model-method-model-info`](https://mc-stan.org/cmdstanr/dev/reference/model-method-model-info.md),
 [`model-method-optimize`](https://mc-stan.org/cmdstanr/dev/reference/model-method-optimize.md),

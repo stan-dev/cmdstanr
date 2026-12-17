@@ -29,7 +29,7 @@ The `check_cmdstan_toolchain()` function attempts to check for the
 required C++ toolchain. It is called internally by `install_cmdstan()`
 but can also be called directly by the user.
 
-**CmdStan versions older than 2.35.0 are no longer supported.** If you
+**CmdStan versions older than 2.37.0 are no longer supported.** If you
 need to work with an older CmdStan version we recommend installing an
 older CmdStanR release from GitHub.
 
@@ -93,14 +93,16 @@ check_cmdstan_toolchain(fix = FALSE, quiet = FALSE)
 
   (logical) Should CmdStan still be downloaded and installed even if an
   installation of the same version is found in `dir`? The default is
-  `FALSE`, in which case an informative error is thrown instead of
-  overwriting the user's installation.
+  `FALSE`, in which case the existing installation is left as it is,
+  with a warning.
 
 - timeout:
 
-  (positive real) Timeout (in seconds) for the build stage of the
-  installation. The default is 1200 seconds for `install_cmdstan()` and
-  600 seconds for `rebuild_cmdstan()`.
+  (positive real) Time limit (in seconds) for each stage of the
+  installation. For `install_cmdstan()` the stages are the download of
+  the CmdStan archive, the build of CmdStan and the build of the example
+  model, and the default is 1200 seconds. For `rebuild_cmdstan()` the
+  only stage is the build and the default is 600 seconds.
 
 - version:
 
@@ -113,7 +115,7 @@ check_cmdstan_toolchain(fix = FALSE, quiet = FALSE)
   (string) The URL for the specific CmdStan release or release candidate
   to install. See <https://github.com/stan-dev/cmdstan/releases>. The
   URL should point to the tarball (`.tar.gz` file) itself, e.g.,
-  `release_url="https://github.com/stan-dev/cmdstan/releases/download/v2.35.0/cmdstan-2.35.0.tar.gz"`.
+  `release_url="https://github.com/stan-dev/cmdstan/releases/download/v2.37.0/cmdstan-2.37.0.tar.gz"`.
   If both `version` and `release_url` are specified then `version` will
   be used.
 
@@ -121,14 +123,19 @@ check_cmdstan_toolchain(fix = FALSE, quiet = FALSE)
 
   (string) A file path to a CmdStan release tar.gz file downloaded from
   the releases page: <https://github.com/stan-dev/cmdstan/releases>. For
-  example: `release_file="./cmdstan-2.35.0.tar.gz"`. If `release_file`
+  example: `release_file="./cmdstan-2.37.0.tar.gz"`. If `release_file`
   is specified then both `release_url` and `version` will be ignored.
 
 - cpp_options:
 
   (list) Any makefile flags/variables to be written to the `make/local`
-  file. For example, `list("CXX" = "clang++")` will force the use of
-  clang for compilation.
+  file. For `install_cmdstan()` they are written before CmdStan is
+  built, so no rebuild is needed. A named entry is written as an
+  assignment, so `list(CXX = "clang++")` builds with clang, `TRUE` turns
+  a switch on (`list(stan_threads = TRUE)` gives `STAN_THREADS=true`)
+  and `FALSE` turns it off (`STAN_THREADS=`). An unnamed string is
+  written as is, which is how a line like `"CXXFLAGS += -march=native"`
+  goes in.
 
 - check_toolchain:
 
@@ -139,7 +146,9 @@ check_cmdstan_toolchain(fix = FALSE, quiet = FALSE)
 - wsl:
 
   (logical) Should CmdStan be installed and run through the Windows
-  Subsystem for Linux (WSL). The default is `FALSE`.
+  Subsystem for Linux (WSL). The default is `FALSE`. With `wsl = TRUE`,
+  models run inside the Linux distribution, where Smart App Control does
+  not block them.
 
 - copy_make_local:
 

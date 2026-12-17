@@ -46,7 +46,8 @@ possible elements and their values are:
 - `"num_max_treedepth"`: A vector of the number of times `max_treedepth`
   was hit per chain.
 
-- `"ebfmi"`: A vector of E-BFMI values per chain.
+- `"ebfmi"`: A vector of E-BFMI values per chain, `NA` for a chain whose
+  energy never changes (a model with no parameters).
 
 ## See also
 
@@ -60,33 +61,33 @@ method
 ``` r
 # \dontrun{
 fit <- cmdstanr_example("schools")
-#> Warning: 181 of 4000 (5.0%) transitions ended with a divergence.
+#> Warning: 178 of 4000 (4.4%) transitions ended with a divergence.
 #> See https://mc-stan.org/misc/warnings for details.
-#> Warning: 2 of 4 chains had an E-BFMI less than 0.3.
+#> Warning: 1 of 4 chains had an E-BFMI less than 0.3.
 #> See https://mc-stan.org/misc/warnings for details.
 fit$diagnostic_summary()
-#> Warning: 181 of 4000 (5.0%) transitions ended with a divergence.
+#> Warning: 178 of 4000 (4.4%) transitions ended with a divergence.
 #> See https://mc-stan.org/misc/warnings for details.
-#> Warning: 2 of 4 chains had an E-BFMI less than 0.3.
+#> Warning: 1 of 4 chains had an E-BFMI less than 0.3.
 #> See https://mc-stan.org/misc/warnings for details.
 #> $num_divergent
-#> [1]  33  28 109  11
+#> [1] 62 23 89  4
 #> 
 #> $num_max_treedepth
 #> [1] 0 0 0 0
 #> 
 #> $ebfmi
-#> [1] 0.2893225 0.3905782 0.3008047 0.2929715
+#> [1] 0.3268074 0.3611259 0.3253543 0.2093569
 #> 
 fit$diagnostic_summary(quiet = TRUE)
 #> $num_divergent
-#> [1]  33  28 109  11
+#> [1] 62 23 89  4
 #> 
 #> $num_max_treedepth
 #> [1] 0 0 0 0
 #> 
 #> $ebfmi
-#> [1] 0.2893225 0.3905782 0.3008047 0.2929715
+#> [1] 0.3268074 0.3611259 0.3253543 0.2093569
 #> 
 # }
 ```

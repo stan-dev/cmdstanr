@@ -7,11 +7,11 @@ mode of a distribution in the unconstrained space. When the mode was
 found with the Jacobian adjustment, the draws provide an estimate of the
 mean and standard deviation of the posterior distribution. See the
 `jacobian` argument below for how this setting relates to the value used
-when running optimization, and the [CmdStan User’s
+when running optimization, and the [CmdStan User's
 Guide](https://mc-stan.org/docs/cmdstan-guide/) for more details.
 
 Any argument left as `NULL` will default to the default value used by
-the installed version of CmdStan. See the [CmdStan User’s
+the installed version of CmdStan. See the [CmdStan User's
 Guide](https://mc-stan.org/docs/cmdstan-guide/) for more details on the
 default arguments. These values are also available via the
 [`$cmdstan_defaults`](https://mc-stan.org/cmdstanr/dev/reference/model-method-cmdstan_defaults.md)
@@ -36,7 +36,8 @@ laplace(
   draws = NULL,
   show_messages = TRUE,
   show_exceptions = TRUE,
-  save_cmdstan_config = getOption("cmdstanr_save_config", FALSE)
+  save_cmdstan_config = getOption("cmdstanr_save_config", FALSE),
+  compress = getOption("cmdstanr_compress", "none")
 )
 ```
 
@@ -104,7 +105,9 @@ laplace(
     For other model fitting methods there should be just one sublist.
     The sublists should have named elements corresponding to the
     parameters for which you are specifying initial values. See
-    **Examples**.
+    **Examples**. A tuple parameter is given as an unnamed list of its
+    elements and a complex parameter as an R complex value, see
+    [`write_stan_json()`](https://mc-stan.org/cmdstanr/dev/reference/write_stan_json.md).
 
   - A function that returns a single list with names corresponding to
     the parameters for which you are specifying initial values. The
@@ -205,18 +208,16 @@ laplace(
 
 - threads:
 
-  (positive integer) If the model was
-  [compiled](https://mc-stan.org/cmdstanr/dev/reference/model-method-compile.md)
-  with threading support, the number of threads to use in parallelized
-  sections (e.g., when using the Stan functions `reduce_sum()` or
-  `map_rect()`).
+  (positive integer) If the model was compiled with threading support,
+  the number of threads to use in parallelized sections (e.g., when
+  using the Stan functions `reduce_sum()` or `map_rect()`).
 
 - opencl_ids:
 
   (integer vector of length 2) The platform and device IDs of the OpenCL
   device to use for fitting. The model must be compiled with
-  `cpp_options = list(stan_opencl = TRUE)` for this argument to have an
-  effect.
+  `cpp_options = list(stan_opencl = TRUE)`, otherwise setting this
+  argument is an error.
 
 - mode:
 
@@ -228,7 +229,8 @@ laplace(
     object from a previous run of
     [`$optimize()`](https://mc-stan.org/cmdstanr/dev/reference/model-method-optimize.md).
 
-  - The path to a CmdStan CSV file from running optimization.
+  - The path to a CmdStan CSV file (`.csv`, `.csv.gz` or `.csv.bz2`)
+    from running optimization.
 
   - `NULL`, in which case
     [\$optimize()](https://mc-stan.org/cmdstanr/dev/reference/model-method-optimize.md)
@@ -290,6 +292,15 @@ laplace(
   header). The default is `FALSE` but can be set to `TRUE` for an entire
   R session by `options(cmdstanr_save_config = TRUE)`.
 
+- compress:
+
+  (string) Compression to apply to the output CSV files after CmdStan
+  finishes (including latent dynamics files, if saved): `"none"` (the
+  default), `"gzip"`, or `"bzip2"`. The fit reads compressed files by
+  decompressing them to a temporary copy first, which makes each read
+  slower in exchange for using less disk space. The `cmdstanr_compress`
+  option sets the default for every fitting method.
+
 ## Value
 
 A
@@ -310,13 +321,14 @@ object.
 ## See also
 
 Other CmdStanModel methods:
+[`model-method-build_info`](https://mc-stan.org/cmdstanr/dev/reference/model-method-build_info.md),
 [`model-method-check_syntax`](https://mc-stan.org/cmdstanr/dev/reference/model-method-check_syntax.md),
 [`model-method-cmdstan_defaults`](https://mc-stan.org/cmdstanr/dev/reference/model-method-cmdstan_defaults.md),
-[`model-method-compile`](https://mc-stan.org/cmdstanr/dev/reference/model-method-compile.md),
 [`model-method-diagnose`](https://mc-stan.org/cmdstanr/dev/reference/model-method-diagnose.md),
 [`model-method-expose_functions`](https://mc-stan.org/cmdstanr/dev/reference/model-method-expose_functions.md),
 [`model-method-format`](https://mc-stan.org/cmdstanr/dev/reference/model-method-format.md),
 [`model-method-generate-quantities`](https://mc-stan.org/cmdstanr/dev/reference/model-method-generate-quantities.md),
+[`model-method-is_current`](https://mc-stan.org/cmdstanr/dev/reference/model-method-is_current.md),
 [`model-method-model-info`](https://mc-stan.org/cmdstanr/dev/reference/model-method-model-info.md),
 [`model-method-optimize`](https://mc-stan.org/cmdstanr/dev/reference/model-method-optimize.md),
 [`model-method-pathfinder`](https://mc-stan.org/cmdstanr/dev/reference/model-method-pathfinder.md),
@@ -346,13 +358,13 @@ mod$print()
 
 stan_data <- list(N = 10, y = c(0,1,0,0,0,0,0,0,0,1))
 fit_mode <- mod$optimize(data = stan_data, jacobian = TRUE)
-#> Initial log joint probability = -7.12639 
+#> Initial log joint probability = -18.5224 
 #>     Iter      log prob        ||dx||      ||grad||       alpha      alpha0  # evals  Notes  
-#>        4      -6.74802    0.00348588   7.79186e-05           1           1        7    
+#>        5      -6.74802   0.000557352   1.00725e-05           1           1        8    
 #> Optimization terminated normally:  
 #>   Convergence detected: relative gradient magnitude is below tolerance 
 #> Finished in  0.1 seconds.
-fit_laplace <- mod$laplace(data = stan_data, mode = fit_mode)
+fit <- mod$laplace(data = stan_data, mode = fit_mode)
 #> Calculating Hessian 
 #> Calculating inverse of Cholesky factor 
 #> Generating draws 
@@ -367,48 +379,134 @@ fit_laplace <- mod$laplace(data = stan_data, mode = fit_mode)
 #> iteration: 800 
 #> iteration: 900 
 #> Finished in  0.1 seconds.
-fit_laplace$summary()
+fit$summary()
 #> # A tibble: 3 × 7
 #>   variable      mean median    sd   mad     q5      q95
 #>   <chr>        <dbl>  <dbl> <dbl> <dbl>  <dbl>    <dbl>
-#> 1 lp__        -7.22  -6.96  0.679 0.287 -8.46  -6.75   
-#> 2 lp_approx__ -0.477 -0.219 0.666 0.300 -1.79  -0.00196
-#> 3 theta        0.267  0.247 0.121 0.113  0.101  0.500  
+#> 1 lp__        -7.22  -6.96  0.665 0.285 -8.64  -6.75   
+#> 2 lp_approx__ -0.481 -0.207 0.684 0.286 -1.98  -0.00147
+#> 3 theta        0.268  0.251 0.120 0.117  0.103  0.496  
 
-# if mode isn't specified optimize is run internally first
-fit_laplace <- mod$laplace(data = stan_data)
-#> Initial log joint probability = -6.74804 
-#>     Iter      log prob        ||dx||      ||grad||       alpha      alpha0  # evals  Notes  
-#>        2      -6.74802     0.0031365   7.14072e-06           1           1        5    
-#> Optimization terminated normally:  
-#>   Convergence detected: relative gradient magnitude is below tolerance 
-#> Finished in  0.1 seconds.
-#> Calculating Hessian 
-#> Calculating inverse of Cholesky factor 
-#> Generating draws 
-#> iteration: 0 
-#> iteration: 100 
-#> iteration: 200 
-#> iteration: 300 
-#> iteration: 400 
-#> iteration: 500 
-#> iteration: 600 
-#> iteration: 700 
-#> iteration: 800 
-#> iteration: 900 
-#> Finished in  0.1 seconds.
-fit_laplace$summary()
+# If mode isn't specified optimize is run internally first.
+# show_messages = FALSE here and below hides CmdStan's output. That's to
+# keep these examples short, not a recommendation.
+fit <- mod$laplace(data = stan_data, show_messages = FALSE)
+fit$summary()
 #> # A tibble: 3 × 7
 #>   variable      mean median    sd   mad      q5      q95
 #>   <chr>        <dbl>  <dbl> <dbl> <dbl>   <dbl>    <dbl>
-#> 1 lp__        -7.25  -6.97  0.721 0.297 -8.70   -6.75   
-#> 2 lp_approx__ -0.515 -0.223 0.724 0.300 -2.00   -0.00218
-#> 3 theta        0.265  0.240 0.125 0.120  0.0978  0.500  
+#> 1 lp__        -7.25  -6.99  0.745 0.319 -8.57   -6.75   
+#> 2 lp_approx__ -0.514 -0.241 0.748 0.322 -1.85   -0.00224
+#> 3 theta        0.271  0.257 0.124 0.127  0.0988  0.500  
 
 # plot approximate posterior
-bayesplot::mcmc_hist(fit_laplace$draws("theta"))
+bayesplot::mcmc_hist(fit$draws("theta"))
 #> `stat_bin()` using `bins = 30`. Pick better value `binwidth`.
 
 # }
+# \dontrun{
+# The rest of these examples work the same way for every fitting method.
 
+# Draws as a posterior draws object
+fit$draws()
+#> # A draws_matrix: 1000 iterations, 1 chains, and 3 variables
+#>     variable
+#> draw lp__ lp_approx__ theta
+#>   1  -6.9       -0.13  0.19
+#>   2  -7.1       -0.34  0.16
+#>   3  -9.6       -2.44  0.59
+#>   4  -8.2       -1.27  0.49
+#>   5  -7.8       -0.97  0.46
+#>   6  -7.8       -0.95  0.46
+#>   7  -8.6       -1.58  0.52
+#>   8  -7.1       -0.45  0.15
+#>   9  -8.4       -1.40  0.50
+#>   10 -7.5       -0.89  0.12
+#> # ... with 990 more draws
+fit$draws("theta", format = "df")
+#> # A draws_df: 1000 iterations, 1 chains, and 1 variables
+#>    theta
+#> 1   0.19
+#> 2   0.16
+#> 3   0.59
+#> 4   0.49
+#> 5   0.46
+#> 6   0.46
+#> 7   0.52
+#> 8   0.15
+#> 9   0.50
+#> 10  0.12
+#> # ... with 990 more draws
+#> # ... hidden reserved variables {'.chain', '.iteration', '.draw'}
+
+# Data as a path to a JSON or R dump file instead of a list
+data_file <- file.path(
+  cmdstan_path(),
+  "examples/bernoulli/bernoulli.data.json"
+)
+fit <- mod$laplace(data = data_file, seed = 123, show_messages = FALSE)
+
+# Initial values from a function
+fit <- mod$laplace(
+  data = stan_data,
+  seed = 123,
+  init = function() list(theta = runif(1)),
+  show_messages = FALSE
+)
+fit$init()
+#> [[1]]
+#> [[1]]$theta
+#> [1] 0.0959265
+#> 
+#> 
+
+# Initial values from a previous fit (can be a fit from a different method)
+fit2 <- mod$laplace(
+  data = stan_data,
+  seed = 123,
+  init = fit,
+  show_messages = FALSE
+)
+
+# Initial values from a posterior::draws object
+inits <- fit$draws()
+fit <- mod$laplace(
+  data = stan_data,
+  seed = 123,
+  init = inits,
+  show_messages = FALSE
+)
+
+# Suppress output from CmdStan while it runs
+fit <- mod$laplace(
+  data = stan_data,
+  seed = 123,
+  show_messages = FALSE,
+  show_exceptions = FALSE
+)
+
+# The CSV files CmdStan wrote, in a temporary directory by default. Move
+# them to keep them past the R session. Replace tempdir below with a
+# directory you'll keep.
+fit$output_files()
+#> [1] "/tmp/RtmpwdGmlh/bernoulli-202612172200-01-04da6e.csv"
+
+my_dir <- tempdir()
+fit$save_output_files(dir = my_dir, basename = "bernoulli")
+#> Moved 1 files and set internal paths to new locations:
+#> - /tmp/RtmpwdGmlh/bernoulli-202612172200-01-1b5f8c.csv
+
+# Or use output_dir to have CmdStan write them there in the first place,
+# here gzip-compressed to save disk space
+fit <- mod$laplace(
+  data = stan_data,
+  seed = 123,
+  output_dir = my_dir,
+  output_basename = "bernoulli",
+  compress = "gzip",
+  show_messages = FALSE
+)
+fit$output_files()
+#> [1] "/tmp/RtmpwdGmlh/bernoulli-01.csv.gz"
+# }
 ```

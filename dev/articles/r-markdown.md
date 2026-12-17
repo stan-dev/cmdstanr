@@ -104,9 +104,9 @@ fit <- ex1$sample(
 
 print(fit)
 #>  variable  mean median   sd  mad    q5   q95 rhat ess_bulk ess_tail
-#>      lp__ -1.56  -1.23 1.26 1.04 -4.05 -0.16 1.00     1395     1598
-#>      y[1]  0.03   0.03 1.04 1.04 -1.68  1.70 1.00     1803     1921
-#>      y[2]  0.06   0.04 2.89 2.05 -4.71  5.10 1.00     2320     1304
+#>      lp__ -1.50  -1.16 1.26 0.96 -3.93 -0.18 1.00     1368     1496
+#>      y[1] -0.01   0.00 1.00 0.98 -1.63  1.63 1.00     1829     1874
+#>      y[2] -0.02   0.00 2.89 2.02 -4.87  4.55 1.00     1920     1483
 ```
 
 ## Option 3: Using both RStan and CmdStanR in the same R Markdown document
@@ -155,12 +155,12 @@ document’s cache directory.
 ## Running interactively
 
 When running chunks interactively in RStudio (e.g. when using [R
-Notebooks](https://bookdown.org/yihui/rmarkdown/notebook.html)), it has
-been observed that the built-in, RStan-based engine is used for `stan`
-chunks even when CmdStanR’s engine has been registered in the session as
-the engine for `stan`. As a workaround, when running chunks
-*interactively*, it is recommended to use the `override = FALSE` option
-and change `stan` chunks to be `cmdstan` chunks.
+Notebooks](https://pkg.yihui.org/rmarkdown-book/notebook)), it has been
+observed that the built-in, RStan-based engine is used for `stan` chunks
+even when CmdStanR’s engine has been registered in the session as the
+engine for `stan`. As a workaround, when running chunks *interactively*,
+it is recommended to use the `override = FALSE` option and change `stan`
+chunks to be `cmdstan` chunks.
 
 Do not worry: if the template you use supports syntax highlighting for
 the Stan language, that syntax highlighting will be applied to `cmdstan`
