@@ -60,23 +60,23 @@ jobs:
           echo "CMDSTAN_PATH=${HOME}/.cmdstan" >> $GITHUB_ENV
         shell: bash
 
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
 
-      - uses: r-lib/actions/setup-r@v2
+      - uses: r-lib/actions/setup-r@v2.14.0
         with:
           r-version: ${{ matrix.config.r }}
 
       - name: Install R Package Build Dependencies on MacOS
         if: ${{ runner.os == 'macOS' }}
-        uses: r-hub/actions/setup-r-sysreqs@v1
+        uses: r-hub/actions/setup-r-sysreqs@v1.8.1
         with:
           type: 'minimal'
 
-      - uses: r-lib/actions/setup-pandoc@v2
+      - uses: r-lib/actions/setup-pandoc@v2.14.0
 
       # On R 4.1, install S7 0.2.2. S7 1.0.0 needs R 4.2, and ggplot2 (which
       # the vignettes use) imports S7.
-      - uses: r-lib/actions/setup-r-dependencies@v2
+      - uses: r-lib/actions/setup-r-dependencies@v2.14.1
         with:
           cache: "always"
           extra-packages: any::rcmdcheck, local::., ${{ matrix.config.r == '4.1' && 'qs2=?ignore, RcppParallel=?ignore, S7@0.2.2' || '' }}
@@ -119,7 +119,7 @@ jobs:
       - name: Install POCL on Windows Runners
         if: ${{ runner.os == 'Windows' && matrix.config.opencl }}
         id: msys2
-        uses: msys2/setup-msys2@v2
+        uses: msys2/setup-msys2@v2.33.0
         with:
           msystem: ${{ runner.arch == 'ARM64' && 'CLANGARM64' || 'UCRT64' }}
           update: true
@@ -182,7 +182,7 @@ jobs:
           sessioninfo::session_info(pkgs, include_base = TRUE)
         shell: Rscript {0}
 
-      - uses: r-lib/actions/check-r-package@v2
+      - uses: r-lib/actions/check-r-package@v2.14.0
         env:
           _R_CHECK_CRAN_INCOMING_: false
           _R_CHECK_FORCE_SUGGESTS_: ${{ matrix.config.r == '4.1' && 'false' || 'true' }}
@@ -194,7 +194,7 @@ jobs:
 
       - name: Upload check results
         if: failure()
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: ${{ runner.os }}-r${{ matrix.config.r }}-results
           path: check
