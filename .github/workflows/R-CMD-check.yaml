@@ -76,7 +76,7 @@ jobs:
 
       # On R 4.1, install S7 0.2.2. S7 1.0.0 needs R 4.2, and ggplot2 (which
       # the vignettes use) imports S7.
-      - uses: r-lib/actions/setup-r-dependencies@v2
+      - uses: r-lib/actions/setup-r-dependencies@v2.14.1
         with:
           cache: "always"
           extra-packages: any::rcmdcheck, local::., ${{ matrix.config.r == '4.1' && 'qs2=?ignore, RcppParallel=?ignore, S7@0.2.2' || '' }}

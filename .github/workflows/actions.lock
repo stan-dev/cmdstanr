@@ -18,6 +18,7 @@ workflows:
         - 'msys2/setup-msys2@v2.33.0'
         - 'r-hub/actions@v1.8.1'
         - 'r-lib/actions@v2.14.0'
+        - 'r-lib/actions@v2.14.1'
     '.github/workflows/Test-coverage.yaml':
         - 'actions/checkout@v7.0.1'
         - 'actions/upload-artifact@v7.0.2'
@@ -116,6 +117,15 @@ dependencies:
         uses:
             - 'actions/cache@27d5ce7f107fe9357f9df03efb73ab90386fccae'
             - 'actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a'
+            - 'quarto-dev/quarto-actions@8a96df13519ee81fd526f2dfca5962811136661b'
+            - 'r-lib/actions@9f58233a78a2a9fd874714be10f8bba627233339'
+    'r-lib/actions@v2.14.1':
+        ref: 'v2.14.1'
+        commit: 'sha1-1e03434f9fdf4224c0fdecbfa86c12cc9505979a'
+        owner_id: 22618716
+        repo_id: 214215524
+        uses:
+            - 'actions/cache@27d5ce7f107fe9357f9df03efb73ab90386fccae'
             - 'quarto-dev/quarto-actions@8a96df13519ee81fd526f2dfca5962811136661b'
             - 'r-lib/actions@9f58233a78a2a9fd874714be10f8bba627233339'
     'reviewdog/action-setup@d8a7baabd7f3e8544ee4dbde3ee41d0011c3a93f':
