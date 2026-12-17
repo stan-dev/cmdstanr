@@ -54,12 +54,14 @@ If \code{TRUE} only errors will be printed.}
 
 \item{overwrite}{(logical) Should CmdStan still be downloaded and installed
 even if an installation of the same version is found in \code{dir}? The default
-is \code{FALSE}, in which case an informative error is thrown instead of
-overwriting the user's installation.}
+is \code{FALSE}, in which case the existing installation is left as it is,
+with a warning.}
 
-\item{timeout}{(positive real) Timeout (in seconds) for the build stage of
-the installation. The default is 1200 seconds for \code{install_cmdstan()} and
-600 seconds for \code{rebuild_cmdstan()}.}
+\item{timeout}{(positive real) Time limit (in seconds) for each stage of
+the installation. For \code{install_cmdstan()} the stages are the download of
+the CmdStan archive, the build of CmdStan and the build of the example
+model, and the default is 1200 seconds. For \code{rebuild_cmdstan()} the only
+stage is the build and the default is 600 seconds.}
 
 \item{version}{(string) The CmdStan release version to install. The default
 is \code{NULL}, which downloads the latest stable release from
@@ -68,24 +70,30 @@ is \code{NULL}, which downloads the latest stable release from
 \item{release_url}{(string) The URL for the specific CmdStan release or
 release candidate to install. See \url{https://github.com/stan-dev/cmdstan/releases}.
 The URL should point to the tarball (\code{.tar.gz} file) itself, e.g.,
-\code{release_url="https://github.com/stan-dev/cmdstan/releases/download/v2.35.0/cmdstan-2.35.0.tar.gz"}.
+\code{release_url="https://github.com/stan-dev/cmdstan/releases/download/v2.37.0/cmdstan-2.37.0.tar.gz"}.
 If both \code{version} and \code{release_url} are specified then \code{version} will be used.}
 
 \item{release_file}{(string) A file path to a CmdStan release tar.gz file
 downloaded from the releases page: \url{https://github.com/stan-dev/cmdstan/releases}.
-For example: \code{release_file="./cmdstan-2.35.0.tar.gz"}. If \code{release_file} is
+For example: \code{release_file="./cmdstan-2.37.0.tar.gz"}. If \code{release_file} is
 specified then both \code{release_url} and \code{version} will be ignored.}
 
 \item{cpp_options}{(list) Any makefile flags/variables to be written to
-the \code{make/local} file. For example, \code{list("CXX" = "clang++")} will force
-the use of clang for compilation.}
+the \code{make/local} file. For \code{install_cmdstan()} they are written before
+CmdStan is built, so no rebuild is needed. A named entry is written as an
+assignment, so \code{list(CXX = "clang++")} builds with clang, \code{TRUE} turns a
+switch on (\code{list(stan_threads = TRUE)} gives \code{STAN_THREADS=true}) and
+\code{FALSE} turns it off (\verb{STAN_THREADS=}). An unnamed string is written as
+is, which is how a line like \code{"CXXFLAGS += -march=native"} goes in.}
 
 \item{check_toolchain}{(logical) Should \code{install_cmdstan()} attempt to check
 that the required toolchain is installed and properly configured? The
 default is \code{TRUE}.}
 
 \item{wsl}{(logical) Should CmdStan be installed and run through the Windows
-Subsystem for Linux (WSL). The default is \code{FALSE}.}
+Subsystem for Linux (WSL). The default is \code{FALSE}. With \code{wsl = TRUE},
+models run inside the Linux distribution, where Smart App Control does
+not block them.}
 
 \item{copy_make_local}{(logical) Should the \code{make/local} file of the CmdStan
 installation currently in use be copied to the new installation? The copy
@@ -141,7 +149,7 @@ The \code{check_cmdstan_toolchain()} function attempts to check for the required
 C++ toolchain. It is called internally by \code{install_cmdstan()} but can also
 be called directly by the user.
 
-\strong{CmdStan versions older than 2.35.0 are no longer supported.} If you need
+\strong{CmdStan versions older than 2.37.0 are no longer supported.} If you need
 to work with an older CmdStan version we recommend installing an older
 CmdStanR release from GitHub.
 }

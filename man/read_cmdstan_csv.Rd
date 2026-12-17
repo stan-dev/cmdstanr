@@ -65,7 +65,17 @@ to fitted model objects created directly by a model fitting method. See the
 \code{read_cmdstan_csv()} returns a named list with the following components:
 \itemize{
 \item \code{metadata}: A list of the meta information from the run that produced the
-CSV file(s). See \strong{Examples} below.
+CSV file(s). See \strong{Examples} below. A note about variable names and sizes
+reported in \code{metadata}: \code{stan_variables} lists the Stan variables and
+\code{stan_variable_sizes} the shape each one's columns fill. A complex variable
+gets a trailing dimension of 2 for its real and imaginary parts, and a tuple
+the dimensions of its outer array only. Column names use \verb{[i,j]} for indices,
+\verb{[real]} and \verb{[imag]} for the parts of a complex number, and \code{:} for tuple
+elements (\code{tup:2[1,1]} is element \verb{[1,1]} of the matrix in a tuple's second
+element, \code{arr_tup[1]:2} the second element of the first tuple in an array of
+tuples). The \pkg{posterior} package treats everything before the last \code{[} as
+the variable name, so it groups the columns of a complex variable but not
+those of a tuple.
 }
 
 The other components in the returned list depend on the method that produced
@@ -83,7 +93,8 @@ or their diagonals, depending on the type of metric used.
 \item \code{step_size}: A list (one element per chain) of the step sizes used.
 \item \code{warmup_draws}:  If \code{save_warmup} was \code{TRUE} when fitting the model then a
 \code{\link[posterior:draws_array]{draws_array}} (or different format if \code{format} is
-specified) of warmup draws.
+specified) of warmup draws. The \code{fixed_param} sampler writes no warmup
+draws, so \code{warmup_draws} is \code{NULL} and \code{metadata$save_warmup} is \code{0}.
 \item \code{post_warmup_draws}: A \code{\link[posterior:draws_array]{draws_array}} (or
 different format if \code{format} is specified) of post-warmup draws.
 \item \code{warmup_sampler_diagnostics}:  If \code{save_warmup} was \code{TRUE} when fitting the
