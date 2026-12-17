@@ -167,7 +167,7 @@ mod$format(canonicalize = list("deprecations"))
 # overwrite the original file instead of just printing it, then create the
 # model object again to rebuild the executable from the formatted program
 mod$format(canonicalize = list("deprecations"), overwrite_file = TRUE)
-#> Old version of the model stored to /tmp/RtmpJhExzB/model_757a40a9bc18f0e4dd1fe7eec4863b8e.stan.bak-20261217182250.
+#> Old version of the model stored to /tmp/Rtmp28buzx/model_757a40a9bc18f0e4dd1fe7eec4863b8e.stan.bak-20261217184314.
 mod <- cmdstan_model(file)
 # }
 ```

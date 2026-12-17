@@ -38,7 +38,7 @@
 ## Citation
 
 Source:
-[`DESCRIPTION`](https://github.com/stan-dev/cmdstanr/blob/master/DESCRIPTION)
+[`DESCRIPTION`](https://github.com/stan-dev/cmdstanr/blob/v1.0.0/DESCRIPTION)
 
 Gabry J, Češnovar R, Johnson A, Bronder S (2026). *cmdstanr: R Interface
 to 'CmdStan'*. R package version 1.0.0, <https://mc-stan.org/cmdstanr/>.

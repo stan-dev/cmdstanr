@@ -150,10 +150,10 @@ original file is left in place.
 # \dontrun{
 fit <- cmdstanr_example()
 fit$output_files()
-#> [1] "/tmp/RtmpJhExzB/logistic-202612171820-01-98a896.csv"
-#> [2] "/tmp/RtmpJhExzB/logistic-202612171820-02-98a896.csv"
-#> [3] "/tmp/RtmpJhExzB/logistic-202612171820-03-98a896.csv"
-#> [4] "/tmp/RtmpJhExzB/logistic-202612171820-04-98a896.csv"
+#> [1] "/tmp/Rtmp28buzx/logistic-202612171840-01-98a579.csv"
+#> [2] "/tmp/Rtmp28buzx/logistic-202612171840-02-98a579.csv"
+#> [3] "/tmp/Rtmp28buzx/logistic-202612171840-03-98a579.csv"
+#> [4] "/tmp/Rtmp28buzx/logistic-202612171840-04-98a579.csv"
 fit$data_file()
 #> [1] "/home/runner/work/_temp/Library/cmdstanr/logistic.data.json"
 
@@ -161,21 +161,21 @@ fit$data_file()
 my_dir <- tempdir()
 fit$save_output_files(dir = my_dir, basename = "banana")
 #> Moved 4 files and set internal paths to new locations:
-#> - /tmp/RtmpJhExzB/banana-202612171820-01-90ac48.csv
-#> - /tmp/RtmpJhExzB/banana-202612171820-02-90ac48.csv
-#> - /tmp/RtmpJhExzB/banana-202612171820-03-90ac48.csv
-#> - /tmp/RtmpJhExzB/banana-202612171820-04-90ac48.csv
+#> - /tmp/Rtmp28buzx/banana-202612171840-01-90a92b.csv
+#> - /tmp/Rtmp28buzx/banana-202612171840-02-90a92b.csv
+#> - /tmp/Rtmp28buzx/banana-202612171840-03-90a92b.csv
+#> - /tmp/Rtmp28buzx/banana-202612171840-04-90a92b.csv
 fit$save_output_files(dir = my_dir, basename = "tomato", timestamp = FALSE)
 #> Moved 4 files and set internal paths to new locations:
-#> - /tmp/RtmpJhExzB/tomato-01-211911.csv
-#> - /tmp/RtmpJhExzB/tomato-02-211911.csv
-#> - /tmp/RtmpJhExzB/tomato-03-211911.csv
-#> - /tmp/RtmpJhExzB/tomato-04-211911.csv
+#> - /tmp/Rtmp28buzx/tomato-01-2115f4.csv
+#> - /tmp/Rtmp28buzx/tomato-02-2115f4.csv
+#> - /tmp/Rtmp28buzx/tomato-03-2115f4.csv
+#> - /tmp/Rtmp28buzx/tomato-04-2115f4.csv
 fit$save_output_files(dir = my_dir, basename = "lettuce", timestamp = FALSE, random = FALSE)
 #> Moved 4 files and set internal paths to new locations:
-#> - /tmp/RtmpJhExzB/lettuce-01.csv
-#> - /tmp/RtmpJhExzB/lettuce-02.csv
-#> - /tmp/RtmpJhExzB/lettuce-03.csv
-#> - /tmp/RtmpJhExzB/lettuce-04.csv
+#> - /tmp/Rtmp28buzx/lettuce-01.csv
+#> - /tmp/Rtmp28buzx/lettuce-02.csv
+#> - /tmp/Rtmp28buzx/lettuce-03.csv
+#> - /tmp/Rtmp28buzx/lettuce-04.csv
 # }
 ```

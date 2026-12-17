@@ -507,12 +507,12 @@ fit <- mod$variational(
 # them to keep them past the R session. Replace tempdir below with a
 # directory you'll keep.
 fit$output_files()
-#> [1] "/tmp/RtmpJhExzB/bernoulli-202612171823-01-00bca2.csv"
+#> [1] "/tmp/Rtmp28buzx/bernoulli-202612171843-01-00b985.csv"
 
 my_dir <- tempdir()
 fit$save_output_files(dir = my_dir, basename = "bernoulli")
 #> Moved 1 files and set internal paths to new locations:
-#> - /tmp/RtmpJhExzB/bernoulli-202612171823-01-219391.csv
+#> - /tmp/Rtmp28buzx/bernoulli-202612171843-01-219074.csv
 
 # Or use output_dir to have CmdStan write them there in the first place,
 # here gzip-compressed to save disk space
@@ -525,6 +525,6 @@ fit <- mod$variational(
   show_messages = FALSE
 )
 fit$output_files()
-#> [1] "/tmp/RtmpJhExzB/bernoulli-01.csv.gz"
+#> [1] "/tmp/Rtmp28buzx/bernoulli-01.csv.gz"
 # }
 ```

@@ -60,14 +60,14 @@ mod$print()
 mod$stan_file()
 ```
 
-    [1] "/tmp/RtmpZLPtwY/bernoulli.stan"
+    [1] "/tmp/RtmpJlNlsW/bernoulli.stan"
 
 ``` r
 
 mod$exe_file()
 ```
 
-    [1] "/tmp/RtmpZLPtwY/bernoulli"
+    [1] "/tmp/RtmpJlNlsW/bernoulli"
 
 Subsequently, if you create a `CmdStanModel` object from the same Stan
 file then compilation will be skipped (assuming the file hasn’t
@@ -115,7 +115,7 @@ exe_file <- compile_stan_file(stan_file)
 exe_file
 ```
 
-    [1] "/tmp/RtmpZLPtwY/bernoulli"
+    [1] "/tmp/RtmpJlNlsW/bernoulli"
 
 ``` r
 
@@ -195,11 +195,11 @@ To turn on pedantic mode, set `pedantic = TRUE` in the call to
 
 ``` r
 mod_pedantic <- cmdstan_model(stan_file_pedantic, pedantic = TRUE)
-Warning in '/tmp/RtmpZLPtwY/model_287cd4f50e093cb87805d29fd774bdf8.stan', line 8, column 2 to column 14:
+Warning in '/tmp/RtmpJlNlsW/model_287cd4f50e093cb87805d29fd774bdf8.stan', line 8, column 2 to column 14:
     The parameter lambda has no priors. This means either no prior is
     provided, or the prior(s) depend on data variables. In the later case,
     this may be a false positive.
-Warning in '/tmp/RtmpZLPtwY/model_287cd4f50e093cb87805d29fd774bdf8.stan', line 11, column 14 to column 20:
+Warning in '/tmp/RtmpJlNlsW/model_287cd4f50e093cb87805d29fd774bdf8.stan', line 11, column 14 to column 20:
     A poisson distribution is given parameter lambda as a rate parameter
     (argument 1), but lambda was not constrained to be strictly positive.
 ```
@@ -209,11 +209,11 @@ argument to the `$check_syntax()` method.
 
 ``` r
 mod_pedantic$check_syntax(pedantic = TRUE)
-Warning in '/tmp/RtmpZLPtwY/model_287cd4f50e093cb87805d29fd774bdf8.stan', line 8, column 2 to column 14:
+Warning in '/tmp/RtmpJlNlsW/model_287cd4f50e093cb87805d29fd774bdf8.stan', line 8, column 2 to column 14:
     The parameter lambda has no priors. This means either no prior is
     provided, or the prior(s) depend on data variables. In the later case,
     this may be a false positive.
-Warning in '/tmp/RtmpZLPtwY/model_287cd4f50e093cb87805d29fd774bdf8.stan', line 11, column 14 to column 20:
+Warning in '/tmp/RtmpJlNlsW/model_287cd4f50e093cb87805d29fd774bdf8.stan', line 11, column 14 to column 20:
     A poisson distribution is given parameter lambda as a rate parameter
     (argument 1), but lambda was not constrained to be strictly positive.
 Stan program is syntactically correct
@@ -225,11 +225,11 @@ on the file itself.
 
 ``` r
 check_syntax_stan_file(stan_file_pedantic, pedantic = TRUE)
-Warning in '/tmp/RtmpZLPtwY/model_287cd4f50e093cb87805d29fd774bdf8.stan', line 8, column 2 to column 14:
+Warning in '/tmp/RtmpJlNlsW/model_287cd4f50e093cb87805d29fd774bdf8.stan', line 8, column 2 to column 14:
     The parameter lambda has no priors. This means either no prior is
     provided, or the prior(s) depend on data variables. In the later case,
     this may be a false positive.
-Warning in '/tmp/RtmpZLPtwY/model_287cd4f50e093cb87805d29fd774bdf8.stan', line 11, column 14 to column 20:
+Warning in '/tmp/RtmpJlNlsW/model_287cd4f50e093cb87805d29fd774bdf8.stan', line 11, column 14 to column 20:
     A poisson distribution is given parameter lambda as a rate parameter
     (argument 1), but lambda was not constrained to be strictly positive.
 Stan program is syntactically correct
@@ -417,7 +417,7 @@ mod$build_info()
       stanc_options_from_make: none
       include_paths: none
     Dependencies:
-      stan_file: /tmp/RtmpZLPtwY/bernoulli.stan
+      stan_file: /tmp/RtmpJlNlsW/bernoulli.stan
       make_local: /home/runner/.cmdstan/cmdstan-2.40.0/make/local
     CmdStan 2.40.0 at /home/runner/.cmdstan/cmdstan-2.40.0
 
@@ -441,7 +441,7 @@ stan_build_info(mod$exe_file())
       stanc_options_from_make: none
       include_paths: none
     Dependencies:
-      stan_file: /tmp/RtmpZLPtwY/bernoulli.stan
+      stan_file: /tmp/RtmpJlNlsW/bernoulli.stan
       make_local: /home/runner/.cmdstan/cmdstan-2.40.0/make/local
     CmdStan 2.40.0 at /home/runner/.cmdstan/cmdstan-2.40.0
 
@@ -581,10 +581,10 @@ CmdStan to CSV files in a temporary directory.
 fit$output_files()
 ```
 
-    [1] "/tmp/RtmpZLPtwY/bernoulli-202612171824-01-5bde09.csv"
-    [2] "/tmp/RtmpZLPtwY/bernoulli-202612171824-02-5bde09.csv"
-    [3] "/tmp/RtmpZLPtwY/bernoulli-202612171824-03-5bde09.csv"
-    [4] "/tmp/RtmpZLPtwY/bernoulli-202612171824-04-5bde09.csv"
+    [1] "/tmp/RtmpJlNlsW/bernoulli-202612171844-01-5bdb37.csv"
+    [2] "/tmp/RtmpJlNlsW/bernoulli-202612171844-02-5bdb37.csv"
+    [3] "/tmp/RtmpJlNlsW/bernoulli-202612171844-03-5bdb37.csv"
+    [4] "/tmp/RtmpJlNlsW/bernoulli-202612171844-04-5bdb37.csv"
 
 These files will be lost if you end your R session or if you remove the
 `fit` object and force (or wait for) garbage collection.
@@ -604,8 +604,8 @@ gc()
 ```
 
               used (Mb) gc trigger  (Mb) max used (Mb)
-    Ncells 1297452 69.3    2688942 143.7  1675562 89.5
-    Vcells 2229751 17.1    8388608  64.0  5348561 40.9
+    Ncells 1297263 69.3    2688402 143.6  1675562 89.5
+    Vcells 2229705 17.1    8388608  64.0  5348545 40.9
 
 ``` r
 
@@ -827,7 +827,7 @@ str(csv_contents)
       ..$ stan_version_major  : num 2
       ..$ stan_version_minor  : num 40
       ..$ stan_version_patch  : num 0
-      ..$ start_datetime      : chr "2026-12-17 18:24:08 UTC"
+      ..$ start_datetime      : chr "2026-12-17 18:44:24 UTC"
       ..$ method              : chr "sample"
       ..$ save_warmup         : int 0
       ..$ thin                : num 1
@@ -848,7 +848,7 @@ str(csv_contents)
       ..$ seed                : num 31749990
       ..$ refresh             : num 100
       ..$ sig_figs            : num 8
-      ..$ profile_file        : chr "/tmp/RtmpZLPtwY/bernoulli-profile-202612171824-01-2c69d9.csv"
+      ..$ profile_file        : chr "/tmp/RtmpJlNlsW/bernoulli-profile-202612171844-01-2c6707.csv"
       ..$ save_cmdstan_config : int 0
       ..$ stanc_version       : chr "stanc3 v2.40.0"
       ..$ sampler_diagnostics : chr [1:6] "accept_stat__" "stepsize__" "treedepth__" "n_leapfrog__" ...
@@ -938,10 +938,10 @@ fit <- mod$sample(data = data_list, save_latent_dynamics = TRUE)
 fit$latent_dynamics_files()
 ```
 
-    [1] "/tmp/RtmpZLPtwY/bernoulli-diagnostic-202612171824-01-056c5e.csv"
-    [2] "/tmp/RtmpZLPtwY/bernoulli-diagnostic-202612171824-02-056c5e.csv"
-    [3] "/tmp/RtmpZLPtwY/bernoulli-diagnostic-202612171824-03-056c5e.csv"
-    [4] "/tmp/RtmpZLPtwY/bernoulli-diagnostic-202612171824-04-056c5e.csv"
+    [1] "/tmp/RtmpJlNlsW/bernoulli-diagnostic-202612171844-01-05698c.csv"
+    [2] "/tmp/RtmpJlNlsW/bernoulli-diagnostic-202612171844-02-05698c.csv"
+    [3] "/tmp/RtmpJlNlsW/bernoulli-diagnostic-202612171844-03-05698c.csv"
+    [4] "/tmp/RtmpJlNlsW/bernoulli-diagnostic-202612171844-04-05698c.csv"
 
 ``` r
 
@@ -1037,18 +1037,18 @@ mod <- cmdstan_model(stan_file, force_recompile = TRUE)
     Recompiling:
       - `force_recompile = TRUE` was supplied
 
-    Running make /tmp/RtmpZLPtwY/model-32d18411b74 \
-      'STANCFLAGS +=  --name=bernoulli_model --filename-in-msg=/tmp/RtmpZLPtwY/bernoulli.stan'
+    Running make /tmp/RtmpJlNlsW/model-2fff337426fd \
+      'STANCFLAGS +=  --name=bernoulli_model --filename-in-msg=/tmp/RtmpJlNlsW/bernoulli.stan'
 
     --- Translating Stan model to C++ code ---
-    bin/stanc --name=bernoulli_model --filename-in-msg=/tmp/RtmpZLPtwY/bernoulli.stan --o=/tmp/RtmpZLPtwY/model-32d18411b74.hpp /tmp/RtmpZLPtwY/model-32d18411b74.stan
+    bin/stanc --name=bernoulli_model --filename-in-msg=/tmp/RtmpJlNlsW/bernoulli.stan --o=/tmp/RtmpJlNlsW/model-2fff337426fd.hpp /tmp/RtmpJlNlsW/model-2fff337426fd.stan
 
     --- Compiling C++ code ---
-    g++ -Wno-deprecated-declarations -std=c++17 -pthread -D_REENTRANT -Wno-sign-compare -Wno-ignored-attributes -Wno-class-memaccess      -isystem stan/lib/stan_math/lib/tbb_2020.3/include    -O3 -I src -I stan/src -I stan/lib/rapidjson_1.1.0/ -I lib/CLI11-1.9.1/ -I stan/lib/stan_math/ -isystem stan/lib/stan_math/lib/eigen_5.0.1 -isystem stan/lib/stan_math/lib/boost_1.87.0 -isystem stan/lib/stan_math/lib/sundials_6.1.1/include -isystem stan/lib/stan_math/lib/sundials_6.1.1/src/sundials    -DBOOST_DISABLE_ASSERTS          -c -Wno-ignored-attributes   -x c++ -o /tmp/RtmpZLPtwY/model-32d18411b74.o /tmp/RtmpZLPtwY/model-32d18411b74.hpp
+    g++ -Wno-deprecated-declarations -std=c++17 -pthread -D_REENTRANT -Wno-sign-compare -Wno-ignored-attributes -Wno-class-memaccess      -isystem stan/lib/stan_math/lib/tbb_2020.3/include    -O3 -I src -I stan/src -I stan/lib/rapidjson_1.1.0/ -I lib/CLI11-1.9.1/ -I stan/lib/stan_math/ -isystem stan/lib/stan_math/lib/eigen_5.0.1 -isystem stan/lib/stan_math/lib/boost_1.87.0 -isystem stan/lib/stan_math/lib/sundials_6.1.1/include -isystem stan/lib/stan_math/lib/sundials_6.1.1/src/sundials    -DBOOST_DISABLE_ASSERTS          -c -Wno-ignored-attributes   -x c++ -o /tmp/RtmpJlNlsW/model-2fff337426fd.o /tmp/RtmpJlNlsW/model-2fff337426fd.hpp
 
     --- Linking model ---
-    g++ -Wno-deprecated-declarations -std=c++17 -pthread -D_REENTRANT -Wno-sign-compare -Wno-ignored-attributes -Wno-class-memaccess      -isystem stan/lib/stan_math/lib/tbb_2020.3/include    -O3 -I src -I stan/src -I stan/lib/rapidjson_1.1.0/ -I lib/CLI11-1.9.1/ -I stan/lib/stan_math/ -isystem stan/lib/stan_math/lib/eigen_5.0.1 -isystem stan/lib/stan_math/lib/boost_1.87.0 -isystem stan/lib/stan_math/lib/sundials_6.1.1/include -isystem stan/lib/stan_math/lib/sundials_6.1.1/src/sundials    -DBOOST_DISABLE_ASSERTS               -Wl,-L,"/home/runner/.cmdstan/cmdstan-2.40.0/stan/lib/stan_math/lib/tbb"   -Wl,-rpath,"/home/runner/.cmdstan/cmdstan-2.40.0/stan/lib/stan_math/lib/tbb"      /tmp/RtmpZLPtwY/model-32d18411b74.o src/cmdstan/main.o       -ltbb   stan/lib/stan_math/lib/sundials_6.1.1/lib/libsundials_nvecserial.a stan/lib/stan_math/lib/sundials_6.1.1/lib/libsundials_cvodes.a stan/lib/stan_math/lib/sundials_6.1.1/lib/libsundials_idas.a stan/lib/stan_math/lib/sundials_6.1.1/lib/libsundials_kinsol.a  stan/lib/stan_math/lib/tbb/libtbb.so.2 -o /tmp/RtmpZLPtwY/model-32d18411b74
-    rm /tmp/RtmpZLPtwY/model-32d18411b74.o /tmp/RtmpZLPtwY/model-32d18411b74.hpp
+    g++ -Wno-deprecated-declarations -std=c++17 -pthread -D_REENTRANT -Wno-sign-compare -Wno-ignored-attributes -Wno-class-memaccess      -isystem stan/lib/stan_math/lib/tbb_2020.3/include    -O3 -I src -I stan/src -I stan/lib/rapidjson_1.1.0/ -I lib/CLI11-1.9.1/ -I stan/lib/stan_math/ -isystem stan/lib/stan_math/lib/eigen_5.0.1 -isystem stan/lib/stan_math/lib/boost_1.87.0 -isystem stan/lib/stan_math/lib/sundials_6.1.1/include -isystem stan/lib/stan_math/lib/sundials_6.1.1/src/sundials    -DBOOST_DISABLE_ASSERTS               -Wl,-L,"/home/runner/.cmdstan/cmdstan-2.40.0/stan/lib/stan_math/lib/tbb"   -Wl,-rpath,"/home/runner/.cmdstan/cmdstan-2.40.0/stan/lib/stan_math/lib/tbb"      /tmp/RtmpJlNlsW/model-2fff337426fd.o src/cmdstan/main.o       -ltbb   stan/lib/stan_math/lib/sundials_6.1.1/lib/libsundials_nvecserial.a stan/lib/stan_math/lib/sundials_6.1.1/lib/libsundials_cvodes.a stan/lib/stan_math/lib/sundials_6.1.1/lib/libsundials_idas.a stan/lib/stan_math/lib/sundials_6.1.1/lib/libsundials_kinsol.a  stan/lib/stan_math/lib/tbb/libtbb.so.2 -o /tmp/RtmpJlNlsW/model-2fff337426fd
+    rm /tmp/RtmpJlNlsW/model-2fff337426fd.hpp /tmp/RtmpJlNlsW/model-2fff337426fd.o
     stan_version_major = 2
     stan_version_minor = 40
     stan_version_patch = 0
@@ -1070,9 +1070,9 @@ fit <- mod$sample(
     Running MCMC with 1 chain...
 
     Running ./bernoulli 'id=1' random 'seed=1376020223' data \
-      'file=/tmp/RtmpZLPtwY/standata-32d16c443b82.json' output \
-      'file=/tmp/RtmpZLPtwY/bernoulli-202612171824-01-1e0e2b.csv' \
-      'profile_file=/tmp/RtmpZLPtwY/bernoulli-profile-202612171824-01-3dc606.csv' \
+      'file=/tmp/RtmpJlNlsW/standata-2fff637c34e2.json' output \
+      'file=/tmp/RtmpJlNlsW/bernoulli-202612171844-01-1e0b59.csv' \
+      'profile_file=/tmp/RtmpJlNlsW/bernoulli-profile-202612171844-01-3dc334.csv' \
       'save_cmdstan_config=0' 'method=sample' 'num_samples=100' 'num_warmup=100' \
       'save_warmup=0' 'algorithm=hmc' 'engine=nuts' adapt 'engaged=1' \
       'save_metric=0'
@@ -1104,16 +1104,16 @@ fit <- mod$sample(
     Chain 1     num_chains = 1 (Default) 
     Chain 1 id = 1 (Default) 
     Chain 1 data 
-    Chain 1   file = /tmp/RtmpZLPtwY/standata-32d16c443b82.json 
+    Chain 1   file = /tmp/RtmpJlNlsW/standata-2fff637c34e2.json 
     Chain 1 init = 2 (Default) 
     Chain 1 random 
     Chain 1   seed = 1376020223 
     Chain 1 output 
-    Chain 1   file = /tmp/RtmpZLPtwY/bernoulli-202612171824-01-1e0e2b.csv 
+    Chain 1   file = /tmp/RtmpJlNlsW/bernoulli-202612171844-01-1e0b59.csv 
     Chain 1   diagnostic_file =  (Default) 
     Chain 1   refresh = 100 (Default) 
     Chain 1   sig_figs = 8 (Default) 
-    Chain 1   profile_file = /tmp/RtmpZLPtwY/bernoulli-profile-202612171824-01-3dc606.csv 
+    Chain 1   profile_file = /tmp/RtmpJlNlsW/bernoulli-profile-202612171844-01-3dc334.csv 
     Chain 1   save_cmdstan_config = false (Default) 
     Chain 1 num_threads = 1 (Default) 
     Chain 1 Gradient evaluation took 2e-06 seconds 

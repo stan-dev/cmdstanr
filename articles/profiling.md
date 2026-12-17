@@ -124,8 +124,8 @@ fit$profiles()
 
     [[1]]
             name       thread_id  total_time forward_time reverse_time chain_stack
-    1 likelihood 126006483220352 0.450445430  0.346786780  0.103658650       51621
-    2     priors 126006483220352 0.003524361  0.002678989  0.000845372       34414
+    1 likelihood 140490841077632 0.460111070  0.354011260  0.106099810       51621
+    2     priors 140490841077632 0.003631636  0.002834382  0.000797254       34414
       no_chain_stack autodiff_calls no_autodiff_calls
     1       34431207          17207                 1
     2          34414          17207                 1
@@ -186,11 +186,11 @@ fit_glm$profiles()
 
     [[1]]
             name       thread_id  total_time forward_time reverse_time chain_stack
-    1     priors 132498705966976 0.003220908  0.002437421  0.000783487       34424
-    2 likelihood 132498705966976 0.169329770  0.168545910  0.000783860       51636
+    1 likelihood 140259726874496 0.169857300  0.169070160  0.000787137       51636
+    2     priors 140259726874496 0.003176089  0.002431887  0.000744202       34424
       no_chain_stack autodiff_calls no_autodiff_calls
-    1          34424          17212                 1
-    2          17212          17212                 1
+    1          17212          17212                 1
+    2          34424          17212                 1
 
 We can see from the `total_time` column that the likelihood computation
 is faster than in the previous model.
@@ -220,7 +220,7 @@ per_gradient_timing <- profile_chain_1$total_time / profile_chain_1$autodiff_cal
 print(per_gradient_timing) # two elements for the two profile statements in the model
 ```
 
-    [1] 2.617803e-05 2.048214e-07
+    [1] 2.673976e-05 2.110557e-07
 
 ### Accessing and saving the profile files
 
@@ -234,7 +234,7 @@ The paths of the profiling CSV files can be retrieved using
 fit$profile_files()
 ```
 
-    [1] "/tmp/RtmpTPLlMu/model_4c7df895fdf82ba61c6604cbf28ec9b5-profile-202612171825-01-8edc8f.csv"
+    [1] "/tmp/RtmpCd15UH/model_4c7df895fdf82ba61c6604cbf28ec9b5-profile-202612171845-01-8ed9bd.csv"
 
 These can be saved to a more permanent location with the
 [`$save_profile_files()`](https://mc-stan.org/cmdstanr/reference/fit-method-save_output_files.html)

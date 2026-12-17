@@ -38,35 +38,35 @@ A list with elements
 fit_mcmc <- cmdstanr_example("logistic", method = "sample")
 fit_mcmc$time()
 #> $total
-#> [1] 0.5234938
+#> [1] 0.5074608
 #> 
 #> $chains
 #>   chain_id warmup sampling total
 #> 1        1  0.009    0.037 0.046
 #> 2        2  0.009    0.036 0.045
-#> 3        3  0.009    0.036 0.045
-#> 4        4  0.009    0.036 0.045
+#> 3        3  0.009    0.035 0.044
+#> 4        4  0.009    0.035 0.044
 #> 
 
 fit_vb <- cmdstanr_example("logistic", method = "variational")
 fit_vb$time()
 #> $total
-#> [1] 0.1262374
+#> [1] 0.121803
 #> 
 
 fit_optim <- cmdstanr_example("logistic", method = "optimize", jacobian = TRUE)
 fit_optim$time()
 #> $total
-#> [1] 0.1243088
+#> [1] 0.1214385
 #> 
 
 # use fit_optim to draw samples from laplace approximation
 fit_laplace <- cmdstanr_example("logistic", method = "laplace", mode = fit_optim)
 fit_laplace$time() # just time for drawing sample not for running optimize
 #> $total
-#> [1] 0.1247056
+#> [1] 0.1198423
 #> 
 fit_laplace$time()$total + fit_optim$time()$total # total time
-#> [1] 0.2490144
+#> [1] 0.2412808
 # }
 ```

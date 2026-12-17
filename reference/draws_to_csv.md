@@ -70,10 +70,10 @@ draws <- posterior::example_draws()
 
 draws_csv_files <- draws_to_csv(draws)
 print(draws_csv_files)
-#> [1] "/tmp/RtmpJhExzB/fittedParams-202612171815-01-759116.csv"
-#> [2] "/tmp/RtmpJhExzB/fittedParams-202612171815-02-759116.csv"
-#> [3] "/tmp/RtmpJhExzB/fittedParams-202612171815-03-759116.csv"
-#> [4] "/tmp/RtmpJhExzB/fittedParams-202612171815-04-759116.csv"
+#> [1] "/tmp/Rtmp28buzx/fittedParams-202612171836-01-758df9.csv"
+#> [2] "/tmp/Rtmp28buzx/fittedParams-202612171836-02-758df9.csv"
+#> [3] "/tmp/Rtmp28buzx/fittedParams-202612171836-03-758df9.csv"
+#> [4] "/tmp/Rtmp28buzx/fittedParams-202612171836-04-758df9.csv"
 
 # draws_csv_files <- draws_to_csv(draws,
 #                                 sampler_diagnostics = sampler_diagnostics,

@@ -923,18 +923,18 @@ fit <- mod$sample(
 # them to keep them past the R session. Replace tempdir below with a
 # directory you'll keep.
 fit$output_files()
-#> [1] "/tmp/RtmpJhExzB/bernoulli-202612171823-01-872d87.csv"
-#> [2] "/tmp/RtmpJhExzB/bernoulli-202612171823-02-872d87.csv"
-#> [3] "/tmp/RtmpJhExzB/bernoulli-202612171823-03-872d87.csv"
-#> [4] "/tmp/RtmpJhExzB/bernoulli-202612171823-04-872d87.csv"
+#> [1] "/tmp/Rtmp28buzx/bernoulli-202612171843-01-872a6a.csv"
+#> [2] "/tmp/Rtmp28buzx/bernoulli-202612171843-02-872a6a.csv"
+#> [3] "/tmp/Rtmp28buzx/bernoulli-202612171843-03-872a6a.csv"
+#> [4] "/tmp/Rtmp28buzx/bernoulli-202612171843-04-872a6a.csv"
 
 my_dir <- tempdir()
 fit$save_output_files(dir = my_dir, basename = "bernoulli")
 #> Moved 4 files and set internal paths to new locations:
-#> - /tmp/RtmpJhExzB/bernoulli-202612171823-01-0572ee.csv
-#> - /tmp/RtmpJhExzB/bernoulli-202612171823-02-0572ee.csv
-#> - /tmp/RtmpJhExzB/bernoulli-202612171823-03-0572ee.csv
-#> - /tmp/RtmpJhExzB/bernoulli-202612171823-04-0572ee.csv
+#> - /tmp/Rtmp28buzx/bernoulli-202612171843-01-056fd1.csv
+#> - /tmp/Rtmp28buzx/bernoulli-202612171843-02-056fd1.csv
+#> - /tmp/Rtmp28buzx/bernoulli-202612171843-03-056fd1.csv
+#> - /tmp/Rtmp28buzx/bernoulli-202612171843-04-056fd1.csv
 
 # Or use output_dir to have CmdStan write them there in the first place,
 # here gzip-compressed to save disk space
@@ -958,7 +958,7 @@ fit <- mod$sample(
 #> Total execution time: 0.5 seconds.
 #> 
 fit$output_files()
-#> [1] "/tmp/RtmpJhExzB/bernoulli-01.csv.gz" "/tmp/RtmpJhExzB/bernoulli-02.csv.gz"
-#> [3] "/tmp/RtmpJhExzB/bernoulli-03.csv.gz" "/tmp/RtmpJhExzB/bernoulli-04.csv.gz"
+#> [1] "/tmp/Rtmp28buzx/bernoulli-01.csv.gz" "/tmp/Rtmp28buzx/bernoulli-02.csv.gz"
+#> [3] "/tmp/Rtmp28buzx/bernoulli-03.csv.gz" "/tmp/Rtmp28buzx/bernoulli-04.csv.gz"
 # }
 ```

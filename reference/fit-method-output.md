@@ -67,17 +67,17 @@ fit_mcmc$output(1)
 #> random
 #>   seed = 923159217
 #> output
-#>   file = /tmp/RtmpJhExzB/logistic-202612171819-01-6e4167.csv
+#>   file = /tmp/Rtmp28buzx/logistic-202612171840-01-6e3e4a.csv
 #>   diagnostic_file =  (Default)
 #>   refresh = 100 (Default)
 #>   sig_figs = 8 (Default)
-#>   profile_file = /tmp/RtmpJhExzB/logistic-profile-202612171819-01-845bd7.csv
+#>   profile_file = /tmp/Rtmp28buzx/logistic-profile-202612171840-01-8458ba.csv
 #>   save_cmdstan_config = false (Default)
 #> num_threads = 1 (Default)
 #> 
 #> 
-#> Gradient evaluation took 5e-06 seconds
-#> 1000 transitions using 10 leapfrog steps per transition would take 0.05 seconds.
+#> Gradient evaluation took 6e-06 seconds
+#> 1000 transitions using 10 leapfrog steps per transition would take 0.06 seconds.
 #> Adjust your expectations accordingly!
 #> 
 #> 
@@ -104,9 +104,9 @@ fit_mcmc$output(1)
 #> Iteration: 1900 / 2000 [ 95%]  (Sampling)
 #> Iteration: 2000 / 2000 [100%]  (Sampling)
 #> 
-#>  Elapsed Time: 0.01 seconds (Warm-up)
+#>  Elapsed Time: 0.009 seconds (Warm-up)
 #>                0.037 seconds (Sampling)
-#>                0.047 seconds (Total)
+#>                0.046 seconds (Total)
 out <- fit_mcmc$output()
 str(out)
 #> List of 4
@@ -139,11 +139,11 @@ fit_optim$output()
 #> random
 #>   seed = 1024131367
 #> output
-#>   file = /tmp/RtmpJhExzB/logistic-202612171819-01-9017c6.csv
+#>   file = /tmp/Rtmp28buzx/logistic-202612171840-01-9014a9.csv
 #>   diagnostic_file =  (Default)
 #>   refresh = 100 (Default)
 #>   sig_figs = 8 (Default)
-#>   profile_file = /tmp/RtmpJhExzB/logistic-profile-202612171819-01-42fa66.csv
+#>   profile_file = /tmp/Rtmp28buzx/logistic-profile-202612171840-01-42f749.csv
 #>   save_cmdstan_config = false (Default)
 #> num_threads = 1 (Default)
 #> 
@@ -177,11 +177,11 @@ fit_vb$output()
 #> random
 #>   seed = 1076341494
 #> output
-#>   file = /tmp/RtmpJhExzB/logistic-202612171819-01-3e601e.csv
+#>   file = /tmp/Rtmp28buzx/logistic-202612171840-01-3e5d01.csv
 #>   diagnostic_file =  (Default)
 #>   refresh = 100 (Default)
 #>   sig_figs = 8 (Default)
-#>   profile_file = /tmp/RtmpJhExzB/logistic-profile-202612171819-01-35b852.csv
+#>   profile_file = /tmp/Rtmp28buzx/logistic-profile-202612171840-01-35b535.csv
 #>   save_cmdstan_config = false (Default)
 #> num_threads = 1 (Default)
 #> 
@@ -193,8 +193,8 @@ fit_vb$output()
 #> 
 #> 
 #> 
-#> Gradient evaluation took 6e-06 seconds
-#> 1000 transitions using 10 leapfrog steps per transition would take 0.06 seconds.
+#> Gradient evaluation took 5e-06 seconds
+#> 1000 transitions using 10 leapfrog steps per transition would take 0.05 seconds.
 #> Adjust your expectations accordingly!
 #> 
 #> 

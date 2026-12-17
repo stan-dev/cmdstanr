@@ -343,7 +343,7 @@ fit <- mod$sample(data = stan_data, seed = 123)
 #> 
 #> All 4 chains finished successfully.
 #> Mean chain execution time: 0.0 seconds.
-#> Total execution time: 0.6 seconds.
+#> Total execution time: 0.5 seconds.
 #> 
 fit$summary()
 #> # A tibble: 2 × 10
