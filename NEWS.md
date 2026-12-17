@@ -2,7 +2,7 @@
 
 This is a major release with enough noteworthy items that we've broken the
 release notes into sections. The **Building models** section covers the
-compilation redesign. In particular, `cmdstan_model()` now compiles the model
+compilation redesign. In particular, `cmdstan_model()` now compiles the model,
 or reuses an up-to-date executable, before it returns, and the separate
 `$compile()` method is gone (code that calls `$compile()` or passes
 `compile = FALSE` will need to change). **Data and initial values** covers
@@ -50,6 +50,8 @@ file was edited after `cmdstan_model()`, is now an error. Previously the old
 executable ran. This means the Stan file has to exist whenever the model runs.
 To run an executable without its Stan file, create the model with
 `cmdstan_model(exe_file = )`. (#1255)
+* A model object saved with an earlier version of CmdStanR can't run under
+1.0.0. Call `cmdstan_model()` again on the Stan file.
 * The new `$is_current()` method returns `FALSE` when the executable is out of
 date, so you can check before running a model, such as one stored in a saved
 fit. (#1258)
@@ -155,7 +157,7 @@ value. `init = fit` now includes tuple parameters. `write_stan_json()` gains a
 option also turns it on when another package such as brms calls CmdStanR for
 you. The feature is still experimental and may change in the future. (#1138)
 * Reading MCMC and generated quantities draws from CmdStan CSV files now uses
-less memory. (#1041, #1307)
+less memory. CmdStanR now requires posterior 1.8.0 or later. (#1041, #1307)
 * `as_cmdstan_fit()` now reads draws from the CSV files when they're first
 requested (like fits from `$sample()` do), so looking at a few variables of a
 large fit takes much less memory. (#1294)
@@ -225,6 +227,8 @@ standalone generated quantities CSV files. (#1168)
 
 ## Bug fixes
 
+* The divergence and maximum treedepth messages now show the percentage of
+transitions to one decimal place. Previously it always ended in `.0`. (#1345)
 * `$expose_functions()` can now expose a function that returns an array of
 tuples. (#1329)
 * If a fit's CSV files were in a temporary directory that no longer exists (for
@@ -248,6 +252,10 @@ CSV file from the optimization it runs first. That file is now named
 * `$laplace()` now passes `show_messages` and `show_exceptions` to the
 optimization it runs when `mode` isn't supplied.
 * `read_cmdstan_csv()` now expands `~` in file paths. (#1098)
+* `read_cmdstan_csv()` and `as_cmdstan_fit()` now return all draws as
+post-warmup draws for a CSV file that CmdStan wrote with
+`algorithm=fixed_param` and `save_warmup=1`. Previously the first `iter_warmup`
+draws were returned as warmup draws. (#1343)
 * Loading CmdStanR no longer causes `parallel::mclapply()` to leave zombie
 processes behind. (#1105)
 * Data with a `NULL` element now gives an error naming the variable. (#1129)
