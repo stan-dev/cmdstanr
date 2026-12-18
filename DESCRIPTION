@@ -1,6 +1,6 @@
 Package: cmdstanr
 Title: R Interface to 'CmdStan'
-Version: 1.0.0
+Version: 1.0.0.9000
 Date: 2026-12-17
 Authors@R:
     c(person(given = "Jonah", family = "Gabry", role = c("aut", "cre"),
